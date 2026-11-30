@@ -1,541 +1,194 @@
 <!doctype html>
 <html lang="en">
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Goon Client</title>
-	<meta name="description" content="Goon Client is a free PvE client for Minecraft Java 26.3 by Goon Nation: a frosted-glass HUD, sixteen themes, waypoints, trackers and a tuned mod pack, installed in one click.">
-	<meta name="theme-color" content="#08090c">
-	<link rel="canonical" href="https://goonnation.xyz/">
-	<link rel="icon" type="image/svg+xml" href="assets/img/mark.svg?v=0.17.1">
-	<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon.png?v=0.17.1">
-	<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-	<meta property="og:type" content="website">
-	<meta property="og:site_name" content="Goon Nation">
-	<meta property="og:title" content="Goon Client: the PvE client for Minecraft 26.3">
-	<meta property="og:description" content="A frosted-glass HUD, sixteen themes, waypoints, trackers and a tuned mod pack. Free, installed in one click.">
-	<meta property="og:url" content="https://goonnation.xyz/">
-	<meta property="og:image" content="https://goonnation.xyz/assets/img/og.jpg">
-	<meta name="twitter:card" content="summary_large_image">
-	<link rel="preload" href="assets/fonts/inter-bold.ttf" as="font" type="font/ttf" crossorigin>
-	<link rel="stylesheet" href="assets/css/site.css?v=0.18.3">
-	<script>document.documentElement.classList.add("js")</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goon Client</title>
+<meta name="description" content="A Minecraft launcher made by friends, for playing with friends. Pick your mod bundles, press Play.">
+<meta property="og:title" content="Goon Client">
+<meta property="og:description" content="Pick your mod bundles, press Play. Free for Windows and macOS.">
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<style>
+  @font-face { font-family: "Onest"; src: url("assets/fonts/onest-medium.ttf") format("truetype"); font-weight: 500 800; font-display: swap; }
+  @font-face { font-family: "Inter"; src: url("assets/fonts/inter-regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Inter"; src: url("assets/fonts/inter-bold.ttf") format("truetype"); font-weight: 600 800; font-display: swap; }
+
+  :root {
+    --ink: #07080a;
+    --panel: #111217;
+    --line: #23252d;
+    --text: #f2eef0;
+    --muted: #9a9aa6;
+    --goon: #e16b78;
+    --goon-deep: #c9505e;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--ink); color: var(--text); font: 400 17px/1.6 "Inter", system-ui, sans-serif; }
+  a { color: inherit; }
+  .wrap { width: min(1100px, 100% - 48px); margin-inline: auto; }
+
+  header { padding: 22px 0; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 12px; font: 700 18px "Onest", sans-serif; letter-spacing: .04em; text-decoration: none; }
+  .brand svg { width: 30px; height: 30px; }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 24px; font-size: 15px; }
+  nav a:hover { color: var(--text); }
+
+  .hero { padding: 90px 0 110px; position: relative; overflow: hidden; }
+  .hero::after {
+    content: ""; position: absolute; right: -180px; top: -40px; width: 640px; height: 640px;
+    background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M31 20 L70 20 L80 30 L71 39 L65 33 L36 33 L32 37 L32 64 L37 69 L64 69 L68 65 L68 57 L49 57 L49 45 L81 45 L81 70 L69 82 L30 82 L19 71 L19 31 Z' fill='%23e16b78'/%3E%3C/svg%3E");
+    opacity: .09; pointer-events: none;
+  }
+  .hero h1 { font: 800 clamp(44px, 7vw, 84px)/1.02 "Onest", sans-serif; letter-spacing: -.02em; margin: 0 0 22px; max-width: 12ch; }
+  .hero h1 span { color: var(--goon); }
+  .hero p { font-size: 20px; color: var(--muted); max-width: 34ch; margin: 0 0 36px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 14px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; border-radius: 12px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); background: var(--panel); transition: transform .15s, background .15s; }
+  .btn:hover { transform: translateY(-2px); background: #181a21; }
+  .btn.primary { background: var(--goon); border-color: var(--goon); color: #160609; }
+  .btn.primary:hover { background: #ea7c88; }
+  .btn svg { width: 20px; height: 20px; }
+  .hero .small { color: var(--muted); font-size: 14px; margin: 18px 0 0; }
+
+  section { padding: 90px 0; border-top: 1px solid var(--line); }
+  h2 { font: 700 clamp(30px, 4vw, 44px)/1.1 "Onest", sans-serif; margin: 0 0 14px; letter-spacing: -.01em; }
+  .lead { color: var(--muted); max-width: 52ch; margin: 0 0 44px; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: step; }
+  .step { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
+  .step::before { counter-increment: step; content: counter(step); display: block; font: 800 40px "Onest", sans-serif; color: var(--goon); margin-bottom: 8px; }
+  .step h3 { margin: 0 0 8px; font: 700 24px/1.2 "Onest", sans-serif; }
+  .step p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .bundles { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
+  .bundle { padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); font-weight: 600; font-size: 15px; }
+  .bundle b { color: var(--goon); font-weight: 600; }
+  .versions { color: var(--muted); font-size: 15px; }
+  .versions strong { color: var(--text); font-weight: 600; }
+
+  .faq details { border-bottom: 1px solid var(--line); padding: 18px 0; max-width: 760px; }
+  .faq summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  .faq summary::after { content: "+"; color: var(--goon); font-size: 22px; line-height: 1; }
+  .faq details[open] summary::after { content: "\2212"; }
+  .faq details p { color: var(--muted); margin: 10px 0 0; }
+
+  .final { text-align: center; }
+  .final .cta { justify-content: center; }
+
+  footer { border-top: 1px solid var(--line); padding: 30px 0 40px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer a { color: var(--muted); }
+
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--goon); outline-offset: 3px; border-radius: 6px; }
+
+  @media (max-width: 760px) {
+    nav { display: none; }
+    .hero { padding: 50px 0 70px; }
+    .hero::after { width: 360px; height: 360px; right: -140px; top: -20px; }
+    .steps { grid-template-columns: 1fr; }
+    section { padding: 64px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+</style>
 </head>
 <body>
-	<a class="skip" href="#main">Skip to content</a>
 
-	<header class="nav" id="nav">
-		<div class="wrap nav-inner">
-			<a class="brand" href="#top" aria-label="Goon Client home">
-				<img data-brand src="assets/img/mark.svg?v=0.17.1" alt="" width="36" height="36">
-				<span class="wordmark">GOON <em>CLIENT</em></span>
-			</a>
-			<ul class="nav-links" id="nav-links">
-				<li><a href="#hud">HUD</a></li>
-				<li><a href="#features">Features</a></li>
-				<li><a href="#themes">Themes</a></li>
-				<li><a href="#screenshots">Screenshots</a></li>
-				<li><a href="#wardrobe">Wardrobe</a></li>
-				<li><a href="#launcher">Launcher</a></li>
-				<li><a href="#changelog">Changelog</a></li>
-				<li><a href="#faq">FAQ</a></li>
-			</ul>
-			<a class="btn btn-primary" href="#download">Download</a>
-			<button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
-				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-			</button>
-		</div>
-	</header>
+<header>
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Goon Client home">
+      <svg viewBox="19 20 62 62" aria-hidden="true"><path d="M31 20 L70 20 L80 30 L71 39 L65 33 L36 33 L32 37 L32 64 L37 69 L64 69 L68 65 L68 57 L49 57 L49 45 L81 45 L81 70 L69 82 L30 82 L19 71 L19 31 Z" fill="#e16b78"/></svg>
+      GOON CLIENT
+    </a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#bundles">Bundles</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
 
-	<main id="main">
-		<!-- Hero -->
-		<section class="hero" id="top">
-			<div class="hero-bg" aria-hidden="true"><img src="assets/img/hero-bg.jpg" alt="" width="960" height="540"></div>
-			<div class="wrap">
-				<div class="hero-copy">
-					<span class="chip glass"><b>v<span data-version>0.19.2</span></b>Minecraft <span data-mc>26.3</span><span class="sep"></span>Fabric<span class="sep chip-extra"></span><span class="chip-extra">Free client</span></span>
-					<h1>The PvE client that<br><span class="accent">looks the part.</span></h1>
-					<p class="hero-sub">A frosted-glass HUD, sixteen themes, waypoints, trackers and a tuned mod pack. Made by friends, for playing with friends. Set up in one click.</p>
-					<div class="hero-cta" id="download">
-						<a class="btn btn-primary btn-big" href="download/GoonClient-Launcher-windows.zip" download>
-							<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5l7.5-1.05V11.5H3V5.5zm0 13l7.5 1.05V12.5H3v6zm8.5 1.2L21 21v-8.5h-9.5v7.2zm0-15.4v7.2H21V3l-9.5 1.3z"/></svg>
-							Download for Windows <span class="meta" data-size="launcher">56 MB</span>
-						</a>
-						<a class="btn btn-big" href="download/GoonClient.mrpack" download>
-							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 7.5l-9-4.5-9 4.5 9 4.5 9-4.5z"/><path d="M3 7.5v9l9 4.5 9-4.5v-9M12 12v9"/></svg>
-							Get the .mrpack <span class="meta" data-size="mrpack">29 MB</span>
-						</a>
-					</div>
-					<p class="hero-note">Needs Minecraft: Java Edition. The .mrpack works in the Modrinth App and Prism Launcher on any OS.</p>
-				</div>
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <h1>Pick your mods. <span>Press Play.</span></h1>
+      <p>A Minecraft launcher made by friends, for playing with friends. Ready-made mod bundles, set up and kept up to date for you.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/SynthetixCrypto/goon-client/releases/latest">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10.5 4.4v7.1H3zm8.5-1.2L21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zm8.5 0H21V21l-9.5-1.3z"/></svg>
+          Download for Windows
+        </a>
+        <a class="btn" href="https://github.com/SynthetixCrypto/goon-client/releases/latest">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.8zM14.1 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.6-1.3z"/></svg>
+          Download for macOS
+        </a>
+      </div>
+      <p class="small">Free. Needs Minecraft: Java Edition.</p>
+    </div>
+  </div>
 
-				<div class="hero-shot reveal">
-					<div class="glow" aria-hidden="true"></div>
-					<div class="frame glass">
-						<img data-theme-shot="hud" src="assets/img/shot-hud-1600.webp" srcset="assets/img/shot-hud-800.webp 800w, assets/img/shot-hud-1600.webp 1600w" sizes="(max-width: 1100px) 94vw, 1060px" alt="Goon Client in game: FPS and memory pills, the Potions, Keybinds, Cooldowns and Inventory panels, a target card and a glass hotbar" width="1600" height="900" fetchpriority="high">
-					</div>
-					<div class="float float-a" aria-hidden="true">
-						<span class="hud-pill"><img src="assets/img/hud/fps.png" alt="" width="21" height="21"><span class="div"></span>144<span class="unit">FPS</span></span>
-					</div>
-					<div class="float float-b" aria-hidden="true">
-						<span class="hud-pill"><img src="assets/img/hud/speedometer.png" alt="" width="20" height="20"><span class="div"></span>5.6<span class="unit">b/s</span></span>
-					</div>
-					<div class="float float-c" aria-hidden="true">
-						<span class="hud-pill"><img src="assets/img/hud/memory.png" alt="" width="20" height="20"><span class="div"></span>2.1<span class="unit">GB process RAM</span></span>
-					</div>
-				</div>
+  <section id="how">
+    <div class="wrap">
+      <h2>Set up in a minute</h2>
+      <p class="lead">No mod hunting, no version mismatches, no copying jars into folders.</p>
+      <div class="steps">
+        <div class="step"><h3>Sign in</h3><p>Log in with the Microsoft account you play Minecraft on.</p></div>
+        <div class="step"><h3>Pick your bundles</h3><p>Choose a Minecraft version and turn on the bundles you want.</p></div>
+        <div class="step"><h3>Press Play</h3><p>Goon Client installs everything, keeps it updated and launches the game.</p></div>
+      </div>
+    </div>
+  </section>
 
-				<div class="stats">
-					<span class="hud-pill reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg><span class="div"></span>87<span class="unit">modules</span></span>
-					<span class="hud-pill reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 7.5l-9-4.5-9 4.5 9 4.5 9-4.5z"/><path d="M3 7.5v9l9 4.5 9-4.5v-9M12 12v9"/></svg><span class="div"></span><strong data-mods>24</strong><span class="unit">mods in the pack</span></span>
-					<span class="hud-pill reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5c0-4-4-7.2-9-7.2z"/><circle cx="7.5" cy="11.5" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><span class="div"></span>16<span class="unit">themes</span></span>
-					<span class="hud-pill reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg><span class="div"></span>PvE<span class="unit">made for friends</span></span>
-				</div>
-			</div>
-		</section>
+  <section id="bundles">
+    <div class="wrap">
+      <h2>Bundles you can mix</h2>
+      <p class="lead">Each bundle is a tested set of mods. Turn on as many as you like and switch any single mod off. Every mod's settings live in one menu, and the game opens on the Goon main menu.</p>
+      <div class="bundles">
+        <span class="bundle"><b>Performance</b> more FPS</span>
+        <span class="bundle"><b>QoL</b> quality of life</span>
+        <span class="bundle"><b>HUD</b> on-screen info</span>
+        <span class="bundle"><b>Utility</b> handy tools</span>
+        <span class="bundle"><b>SkyBlock</b> on 26.x</span>
+      </div>
+      <p class="versions"><strong>Minecraft versions:</strong> 1.8.9, 1.21.1, 1.21.10, 1.21.11, 26.1.2, 26.2 and 26.3.</p>
+    </div>
+  </section>
 
-		<!-- HUD -->
-		<section class="section" id="hud">
-			<div class="wrap split">
-				<div class="reveal">
-					<span class="eyebrow">The HUD</span>
-					<h2>Glass you can actually read.</h2>
-					<p class="lede">Every panel sits on a live blur of the world behind it, with tinted glass, soft shadows and crisp type. It scales with your screen, so it looks the same at any resolution or GUI scale.</p>
-					<ul class="checks">
-						<li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><strong>Pills for the numbers.</strong> FPS, memory, ping, speed, coordinates with the Nether position, and a clock.</span></li>
-						<li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><strong>Panels for the lists.</strong> Potions, Keybinds, Cooldowns and your inventory, each with a count and clean rows.</span></li>
-						<li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><strong>A target card.</strong> Face, name, health and a smooth bar for whatever you're looking at.</span></li>
-						<li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><strong>One click to the look.</strong> Load Settings &gt; Configs &gt; Combatant for the full layout, then move anything you like.</span></li>
-					</ul>
-				</div>
-				<div class="hud-stage reveal" aria-hidden="true">
-					<img src="assets/img/hud-stage.jpg" alt="" width="960" height="720" loading="lazy">
-					<div class="stack">
-						<span class="hud-pill"><img src="assets/img/hud/fps.png" alt="" width="21" height="21"><span class="div"></span>76<span class="unit">FPS</span></span>
-						<div class="hud-panel">
-							<header>
-								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.5L5 19a1.5 1.5 0 0 0 1.3 2h11.4A1.5 1.5 0 0 0 19 19l-5-9.5V3"/><path d="M7.5 15h9"/></svg>
-								<span class="div"></span><strong>Potions</strong><span>Active:<b>3</b></span>
-							</header>
-							<hr>
-							<div class="hud-row"><i style="background:#3a1f26;color:#ff6b81"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></i><span class="div"></span>Regeneration<em>0:38</em></div>
-							<div class="hud-row"><i style="background:#2c2a1a;color:#f5c542"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M14 4l6 6M4 20l9-9M15 3l2 2-8 8-2-2z"/></svg></i><span class="div"></span>Haste II<em>1:25</em></div>
-							<div class="hud-row"><i style="background:#1d2a33;color:#7cc4ff"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 3L5 13h6l-1 8 8-10h-6l1-8z"/></svg></i><span class="div"></span>Speed II<em>1:28</em></div>
-						</div>
-						<span class="hud-pill"><img src="assets/img/hud/coords.png" alt="" width="20" height="20"><span class="div"></span><span class="unit" style="margin:0">x</span>-101 <span class="unit" style="margin:0">y</span>6 <span class="unit" style="margin:0">z</span>-236<span class="unit">[-12 -29]</span></span>
-					</div>
-				</div>
-			</div>
-		</section>
+  <section id="faq" class="faq">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <details><summary>Is it free?</summary><p>Yes. Goon Client is free and open source.</p></details>
+      <details><summary>Do I need to own Minecraft?</summary><p>Yes. You sign in with the Microsoft account that owns Minecraft: Java Edition.</p></details>
+      <details><summary>Can I add my own mods?</summary><p>Yes. You can add mods to any install, or make your own install without bundles.</p></details>
+      <details><summary>Is it safe?</summary><p>Sign-in goes straight to Microsoft, mods download from Modrinth, and the code is public on GitHub for anyone to check.</p></details>
+      <details><summary>Linux?</summary><p>Not offered right now. Windows and macOS only.</p></details>
+    </div>
+  </section>
 
-		<!-- Features -->
-		<section class="section" id="features">
-			<div class="wrap">
-				<div class="section-head reveal">
-					<span class="eyebrow">Features</span>
-					<h2>Everything survival needs on screen</h2>
-					<p>Built for servers with friends: the info you actually look at, laid out cleanly, and nothing that gets in the way.</p>
-				</div>
+  <section class="final">
+    <div class="wrap">
+      <h2>Ready to play?</h2>
+      <p class="lead" style="margin-inline:auto">Grab the launcher and you're in game in a few minutes.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/SynthetixCrypto/goon-client/releases/latest">Download for Windows</a>
+        <a class="btn" href="https://github.com/SynthetixCrypto/goon-client/releases/latest">Download for macOS</a>
+      </div>
+    </div>
+  </section>
+</main>
 
-				<div class="features">
-					<article class="feature glass reveal">
-						<div class="feature-head"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M3.5 9h17M8 4v5"/></svg></div><span class="div"></span><h3>ClickGUI and Settings</h3></div>
-						<p>Press <kbd>Right Shift</kbd> for a frosted-glass menu: category tabs across the top and icon cards in a three-column grid, search with <kbd>Ctrl</kbd>+<kbd>F</kbd>, and a Settings window for the HUD, interface, themes and saved setups.</p>
-					</article>
-					<article class="feature glass reveal">
-						<div class="feature-head"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg></div><span class="div"></span><h3>HUD editor</h3></div>
-						<p>Drag any panel and it lands exactly where you drop it, snapping to edges and other panels. Select one and every setting it has sits right beside it.</p>
-					</article>
-					<article class="feature glass reveal">
-						<div class="feature-head"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><span class="div"></span><h3>Waypoints and minimap</h3></div>
-						<p>Xaero's minimap lives in your HUD. Save spots with <kbd>/wp</kbd>, follow them on the compass and get a death waypoint automatically.</p>
-					</article>
-					<article class="feature glass reveal">
-						<div class="feature-head"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></div><span class="div"></span><h3>Spawn Overlay and farm tools</h3></div>
-						<p>Red where mobs can spawn now, amber where they can at night, plus chunk borders and spawn range rings for planning farms.</p>
-					</article>
-					<article class="feature glass reveal">
-						<div class="feature-head"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5v-15z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7h6M9 10.5h6"/></svg></div><span class="div"></span><h3>Adventure Log</h3></div>
-						<p>Press <kbd>J</kbd> for a diary of each world: deaths and what killed you, bosses, rare finds, advancements and trips, with screenshots.</p>
-					</article>
-					<article class="feature glass reveal">
-						<div class="feature-head"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M6 15l4-4 3 3 5-6"/><path d="M15 8h3v3"/></svg></div><span class="div"></span><h3>Loot Tracker</h3></div>
-						<p>Everything you pick up, with drops, XP and kills per hour. Reset it when you start a farm run.</p>
-					</article>
-					<article class="feature glass reveal">
-						<div class="feature-head"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></div><span class="div"></span><h3>Mob Info and health bars</h3></div>
-						<p>A target card with health, armour and distance for what you're looking at, plus health bars and damage numbers over hurt mobs.</p>
-					</article>
-					<article class="feature glass reveal">
-						<div class="feature-head"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l9 16H3l9-16z"/><path d="M12 10v4M12 17h.01"/></svg></div><span class="div"></span><h3>Danger Meter and Boss Prep</h3></div>
-						<p>Warnings for low health, hunger, drowning and breaking gear, and a checklist before the Wither, the Warden or a raid.</p>
-					</article>
-					<article class="feature glass reveal">
-						<div class="feature-head"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M11 8v6M8 11h6"/></svg></div><span class="div"></span><h3>Zoom, Freelook and crosshair</h3></div>
-						<p>Hold <kbd>C</kbd> to zoom and <kbd>Left Alt</kbd> to look around. Build your own crosshair: five styles, any size and colour.</p>
-					</article>
-				</div>
-			</div>
-		</section>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Goon Client. Not affiliated with Mojang or Microsoft.</span>
+    <span>
+      <a href="https://github.com/SynthetixCrypto/goon-client">Source on GitHub</a> ·
+      <a href="https://synthetixcrypto.github.io/goon-data/legal/terms">Terms</a> ·
+      <a href="https://synthetixcrypto.github.io/goon-data/legal/privacy">Privacy</a>
+    </span>
+  </div>
+</footer>
 
-        <section class="section" id="survival-tools">
-            <div class="wrap">
-                <div class="section-head reveal">
-                    <span class="eyebrow">Survival companions</span>
-                    <h2>Plan the trip. Keep the details.</h2>
-                    <p>Local tools for packing, finding supplies and understanding your sessions.</p>
-                </div>
-                <div class="features">
-                    <article class="feature glass reveal">
-                        <div class="feature-head"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7.5h.01M7 17h.01"/></svg></div><span class="div"></span><h3>Server-linked setups</h3></div>
-                        <p>Link a saved setup in Configs. It loads on your next join, and your previous settings return when you leave.</p>
-                    </article>
-                    <article class="feature glass reveal">
-                        <div class="feature-head"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v11H3zM3 8l9 5 9-5M12 13v8"/></svg></div><span class="div"></span><h3>Container Bookmarks</h3></div>
-                        <p>Search items in containers you previously opened, then copy a location or make a waypoint. Remembered contents can become stale until reopened.</p>
-                    </article>
-                    <article class="feature glass reveal">
-                        <div class="feature-head"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h17M8 16v-5M13 16V7M18 16v-8"/></svg></div><span class="div"></span><h3>Farm reports</h3></div>
-                        <p>Review your observed pickups and XP, then export CSV or Markdown. Rates use at least one minute; these are not server-wide production totals.</p>
-                    </article>
-                    <article class="feature glass reveal">
-                        <div class="feature-head"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M16 8l-3 5-5 3 3-5z"/></svg></div><span class="div"></span><h3>Expedition Planner</h3></div>
-                        <p>Build packing lists, check carried supplies, and share a trip code with friends. Preview their list before saving a new copy. Open Inventory &gt; Expedition Planner.</p>
-                    </article>
-                    <article class="feature glass reveal">
-                        <div class="feature-head"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></div><span class="div"></span><h3>Performance Notebook</h3></div>
-                        <p>Name a 60-second run, add checkpoints and review observed video-setting changes. Keep a baseline, compare frame times, then copy or export the report. Menus and focus loss are excluded from metrics.</p>
-                    </article>
-                    <article class="feature glass reveal">
-                        <div class="feature-head"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-8 9-8 9s-8-4-8-9V6zM8 12l3 3 5-6"/></svg></div><span class="div"></span><h3>Launch Checkup</h3></div>
-                        <p>Inspect local mod archives from the launcher and save a report without account details or paths. It changes no mods; Fabric still decides version compatibility at launch.</p>
-                    </article>
-
-                    <article class="feature glass reveal"><div class="feature-head"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM8 9h8M8 13h8M8 16h5"/></svg></div><span class="div"></span><h3>Flight & inventory capacity</h3></div><p>See gliding speed, rockets, elytra durability and a loaded-terrain warning. Inventory Pressure shows empty slots and room for your held item. Both start off.</p></article>
-                    <article class="feature glass reveal"><div class="feature-head"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM8 9h8M8 13h8M8 16h5"/></svg></div><span class="div"></span><h3>Build Assistant & Project Board</h3></div><p>Measure block corners, save dimensions, then plan material targets, stages and roles. Share a project code with friends; they review it before importing a new copy.</p></article>
-                    <article class="feature glass reveal"><div class="feature-head"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM8 9h8M8 13h8M8 16h5"/></svg></div><span class="div"></span><h3>Recovery Mode</h3></div><p>Return toward your latest recorded death, check spare supplies and create a recovery packing list. Guidance cannot predict item despawn or choose a safe route.</p></article>
-                    <article class="feature glass reveal"><div class="feature-head"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM8 9h8M8 13h8M8 16h5"/></svg></div><span class="div"></span><h3>Chat Workspaces & Quick Wheel</h3></div><p>Search captured session chat and save selected bookmarks locally. Customize all eight quick-wheel slots, with Builder and Adventure presets and shortcuts to your tools.</p></article>
-
-                    <article class="feature glass reveal"><div class="feature-head"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></div><span class="div"></span><h3>Session Timers & shared HUDs</h3></div><p>Pause or restart up to eight real-time reminders; they clear when you leave the world. Copy a HUD code for friends, review changes and save a new preset before loading it.</p></article>
-                    <article class="feature glass reveal"><div class="feature-head"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></div><span class="div"></span><h3>Sound Inspector &amp; Stopwatch</h3></div><p>Identify gameplay sound requests and set temporary individual levels. Time farm runs or routes with manual laps and a copyable report. Both clear on disconnect.</p></article>
-                </div>
-            </div>
-        </section>
-
-		<!-- Themes -->
-		<section class="section" id="themes">
-			<div class="wrap">
-				<div class="section-head reveal">
-					<span class="eyebrow">Themes</span>
-					<h2>Sixteen looks, one click each</h2>
-					<p>Pick a theme here and the page, logo and themed client previews switch to it, just like in the client.</p>
-				</div>
-				<div class="themes">
-					<div class="swatches glass reveal" role="group" aria-label="Theme">
-						<button class="swatch" style="--s1:#e16b78;--s2:#e07a88" data-theme="Noir" aria-pressed="true">Noir</button>
-						<button class="swatch" style="--s1:#5cc8e7;--s2:#6fd3e2" data-theme="Classic" aria-pressed="false">Classic</button>
-						<button class="swatch" style="--s1:#767c94;--s2:#b7bccb" data-theme="Legacy" aria-pressed="false">Legacy</button>
-						<button class="swatch" style="--s1:#e69a43;--s2:#f2c27a" data-theme="Amber" aria-pressed="false">Amber</button>
-						<button class="swatch" style="--s1:#9b6bff;--s2:#b397ff" data-theme="Purple" aria-pressed="false">Purple</button>
-						<button class="swatch" style="--s1:#2e64cc;--s2:#7aa8ff" data-theme="Blue" aria-pressed="false">Blue</button>
-						<button class="swatch" style="--s1:#5da7ff;--s2:#8cc6ff" data-theme="Azure" aria-pressed="false">Azure</button>
-						<button class="swatch" style="--s1:#7a5cff;--s2:#3d8bf0" data-theme="Nitro" aria-pressed="false">Nitro</button>
-						<button class="swatch" style="--s1:#ff7a45;--s2:#e05c8a" data-theme="Sunset" aria-pressed="false">Sunset</button>
-						<button class="swatch" style="--s1:#2dd9c3;--s2:#7a6cf0" data-theme="Aurora" aria-pressed="false">Aurora</button>
-						<button class="swatch" style="--s1:#43e0b2;--s2:#7febbe" data-theme="Mint" aria-pressed="false">Mint</button>
-						<button class="swatch" style="--s1:#4da3ff;--s2:#8ec6ff" data-theme="Sky" aria-pressed="false">Sky</button>
-						<button class="swatch" style="--s1:#9d8cff;--s2:#c4b9ff" data-theme="Violet" aria-pressed="false">Violet</button>
-						<button class="swatch" style="--s1:#ff6b9a;--s2:#ff9dbc" data-theme="Rose" aria-pressed="false">Rose</button>
-						<button class="swatch" style="--s1:#ff4655;--s2:#ff7d88" data-theme="Red" aria-pressed="false">Red</button>
-						<button class="swatch" style="--s1:#e6e7ea;--s2:#ffffff" data-theme="White" aria-pressed="false">White</button>
-					</div>
-					<div class="reveal">
-						<div class="frame glass">
-							<img data-theme-shot="themes" src="assets/img/shot-themes-1600.webp" srcset="assets/img/shot-themes-800.webp 800w, assets/img/shot-themes-1600.webp 1600w" sizes="(max-width: 1100px) 94vw, 800px" alt="The Themes page of the Goon Client settings window, listing each theme's colours" width="1600" height="900" loading="lazy">
-						</div>
-						<p class="themes-note">Adjustable blur and panel opacity, an animated menu background or your own picture are in the Interface page.</p>
-					</div>
-				</div>
-			</div>
-		</section>
-
-		<!-- Screenshots -->
-		<section class="section" id="screenshots">
-			<div class="wrap">
-				<div class="section-head reveal">
-					<span class="eyebrow">Screenshots</span>
-					<h2>See it in game</h2>
-					<p>Straight from the client, no edits.</p>
-				</div>
-
-				<div class="tabs glass reveal" role="tablist" aria-label="Screenshots">
-					<button class="tab" role="tab" id="tab-hud" aria-controls="viewer" aria-selected="true" data-shot="hud">In game</button>
-					<button class="tab" role="tab" id="tab-menu" aria-controls="viewer" aria-selected="false" data-shot="menu">ClickGUI</button>
-					<button class="tab" role="tab" id="tab-settings" aria-controls="viewer" aria-selected="false" data-shot="settings">Settings</button>
-					<button class="tab" role="tab" id="tab-module" aria-controls="viewer" aria-selected="false" data-shot="module">Module settings</button>
-					<button class="tab" role="tab" id="tab-editor" aria-controls="viewer" aria-selected="false" data-shot="editor">HUD editor</button>
-					<button class="tab" role="tab" id="tab-configs" aria-controls="viewer" aria-selected="false" data-shot="configs">Configs</button>
-					<button class="tab" role="tab" id="tab-title" aria-controls="viewer" aria-selected="false" data-shot="title">Main menu</button>
-					<button class="tab" role="tab" id="tab-pause" aria-controls="viewer" aria-selected="false" data-shot="pause">Pause menu</button>
-					<button class="tab" role="tab" id="tab-log" aria-controls="viewer" aria-selected="false" data-shot="log">Adventure Log</button>
-					<button class="tab" role="tab" id="tab-options" aria-controls="viewer" aria-selected="false" data-shot="options">Options</button>
-				</div>
-
-				<div class="viewer reveal" id="viewer" role="tabpanel" aria-labelledby="tab-hud">
-					<div class="frame glass">
-						<div class="stage">
-							<img class="active" data-shot="hud" data-themed src="assets/img/shot-hud-1600.webp" srcset="assets/img/shot-hud-800.webp 800w, assets/img/shot-hud-1600.webp 1600w" sizes="(max-width: 1100px) 94vw, 1060px" alt="In game with the Goon Client HUD: FPS and memory pills, Potions, Keybinds, Cooldowns and Inventory panels, a target card and the glass hotbar" width="1600" height="900" loading="lazy">
-							<img data-shot="menu" data-themed src="assets/img/shot-menu-1600.webp" srcset="assets/img/shot-menu-800.webp 800w, assets/img/shot-menu-1600.webp 1600w" sizes="(max-width: 1100px) 94vw, 1060px" alt="The ClickGUI: one centered glass box with category tabs, icon cards, Options and Enabled buttons" width="1600" height="900" loading="lazy">
-							<img data-shot="settings" data-themed src="assets/img/shot-settings-1600.webp" srcset="assets/img/shot-settings-800.webp 800w, assets/img/shot-settings-1600.webp 1600w" sizes="(max-width: 1100px) 94vw, 1060px" alt="The Settings window on its HUD page: a card with a switch for every HUD element" width="1600" height="900" loading="lazy">
-							<img data-shot="module" src="assets/img/shot-module-1600.webp" srcset="assets/img/shot-module-800.webp 800w, assets/img/shot-module-1600.webp 1600w" sizes="(max-width: 1100px) 94vw, 1060px" alt="A module's settings panel with switches, sliders and option lists" width="1600" height="900" loading="lazy">
-							<img data-shot="editor" src="assets/img/shot-editor-1600.webp" srcset="assets/img/shot-editor-800.webp 800w, assets/img/shot-editor-1600.webp 1600w" sizes="(max-width: 1100px) 94vw, 1060px" alt="The HUD editor with the Potions panel selected and its settings listed beside it" width="1600" height="900" loading="lazy">
-							<img data-shot="configs" src="assets/img/shot-configs-1600.webp" srcset="assets/img/shot-configs-800.webp 800w, assets/img/shot-configs-1600.webp 1600w" sizes="(max-width: 1100px) 94vw, 1060px" alt="The Configs page with built-in setups like Combatant, Survival, Builder and Boss run" width="1600" height="900" loading="lazy">
-							<img data-shot="title" data-themed src="assets/img/shot-title-1600.webp" srcset="assets/img/shot-title-800.webp 800w, assets/img/shot-title-1600.webp 1600w" sizes="(max-width: 1100px) 94vw, 1060px" alt="The Goon Client main menu preview" width="1600" height="900" loading="lazy">
-							<img data-shot="pause" src="assets/img/shot-pause-1600.webp" srcset="assets/img/shot-pause-800.webp 800w, assets/img/shot-pause-1600.webp 1600w" sizes="(max-width: 1100px) 94vw, 1060px" alt="The pause menu over the game, with glass buttons and a This session card" width="1600" height="900" loading="lazy">
-							<img data-shot="log" src="assets/img/shot-log-1600.webp" srcset="assets/img/shot-log-800.webp 800w, assets/img/shot-log-1600.webp 1600w" sizes="(max-width: 1100px) 94vw, 1060px" alt="The Adventure Log listing finds, a boss fight, an advancement, a death and a trip to the Nether" width="1600" height="900" loading="lazy">
-							<img data-shot="options" src="assets/img/shot-options-1600.webp" srcset="assets/img/shot-options-800.webp 800w, assets/img/shot-options-1600.webp 1600w" sizes="(max-width: 1100px) 94vw, 1060px" alt="The Goon Options hub with cards for every settings page and a field-of-view slider" width="1600" height="900" loading="lazy">
-						</div>
-					</div>
-					<p class="caption" id="caption" aria-live="polite"><strong>In game.</strong> FPS and memory pills, Potions, Keybinds, Cooldowns and Inventory panels, a target card and the glass hotbar.</p>
-				</div>
-			</div>
-		</section>
-
-		<!-- Wardrobe -->
-		<section class="section" id="wardrobe">
-			<div class="wrap">
-				<div class="section-head reveal">
-					<span class="eyebrow">Wardrobe</span>
-					<h2>Capes for the crew</h2>
-					<p>Ten original capes in the Goon look, made for this client. Equip one from the main menu and see it in third person. Save cape/visibility loadouts, preview them, then Apply. Friend sharing stays an explicit Wardrobe action when your cosmetics service is configured.</p>
-				</div>
-				<div class="frame glass reveal capes-strip">
-					<img src="assets/img/capes-2000.webp" srcset="assets/img/capes-1000.webp 1000w, assets/img/capes-2000.webp 2000w" sizes="(max-width: 1100px) 94vw, 1180px" alt="All ten Goon capes side by side: Nation Noir, Nation Mint, After Hours, Nation Gold, Glacier, Redline, Deep Blue, Rose Signal, Ghost and Ember" width="2000" height="396" loading="lazy">
-				</div>
-				<div class="frame glass reveal capes-wardrobe">
-					<img src="assets/img/shot-wardrobe-1600.webp" srcset="assets/img/shot-wardrobe-800.webp 800w, assets/img/shot-wardrobe-1600.webp 1600w" sizes="(max-width: 960px) 94vw, 860px" alt="The Goon wardrobe with cape cards and a large preview of Nation Noir" width="1600" height="900" loading="lazy">
-				</div>
-			</div>
-		</section>
-
-		<!-- Launcher -->
-		<section class="section" id="launcher">
-			<div class="wrap split">
-				<div class="launcher-shot reveal">
-					<img data-launcher-shot src="assets/img/launcher-sky.webp" alt="The Goon Client Launcher home page with a big Play button and the What's new list" width="1000" height="620" loading="lazy">
-				</div>
-				<div class="reveal">
-					<span class="eyebrow">Launcher</span>
-					<h2>Press Play. That's the setup.</h2>
-                    <p>Eight launcher themes, three backgrounds and optional motion. Sky opens by default; choose your own look in Appearance.</p>
-					<p class="lede">The Goon Client Launcher gets Minecraft <span data-mc>26.3</span>, Fabric and the whole mod pack ready for you, then starts the game.</p>
-					<ul class="checks">
-						<li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><strong>One click.</strong> Sign in with Microsoft, then Play installs the game, Fabric, Goon Client and every mod in the pack.</span></li>
-						<li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><strong>Pack updates.</strong> New versions download when you open the launcher, and every file is checked against its checksum.</span></li>
-						<li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><strong>Fast first launch.</strong> Reuses game files you already have from the Minecraft Launcher instead of downloading them again.</span></li>
-						<li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><strong>Its own folder.</strong> Goon Client lives in <code>.goonclient</code>, so your normal worlds and settings are never touched.</span></li>
-					</ul>
-					<a class="btn btn-primary" href="download/GoonClient-Launcher-windows.zip" download>
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-						Download the launcher
-					</a>
-				</div>
-			</div>
-		</section>
-
-		<!-- Pack -->
-		<section class="section" id="pack">
-			<div class="wrap">
-				<div class="section-head reveal">
-					<span class="eyebrow">Mod pack</span>
-					<h2>Fast, good-looking and ready to go</h2>
-					<p>Goon Client ships with a hand-picked Fabric pack. Every mod keeps its author's credit and licence, with links to their pages.</p>
-				</div>
-				<div class="pack">
-					<div class="pack-group glass reveal">
-						<h3>Performance</h3>
-						<ul>
-							<li><a href="https://modrinth.com/mod/sodium" target="_blank" rel="noopener">Sodium <span>rendering</span></a></li>
-							<li><a href="https://modrinth.com/mod/lithium" target="_blank" rel="noopener">Lithium <span>game logic</span></a></li>
-							<li><a href="https://modrinth.com/mod/ferrite-core" target="_blank" rel="noopener">FerriteCore <span>memory</span></a></li>
-							<li><a href="https://modrinth.com/mod/immediatelyfast" target="_blank" rel="noopener">ImmediatelyFast <span>UI and text</span></a></li>
-							<li><a href="https://modrinth.com/mod/dynamic-fps" target="_blank" rel="noopener">Dynamic FPS <span>idle saving</span></a></li>
-							<li><a href="https://modrinth.com/mod/krypton" target="_blank" rel="noopener">Krypton <span>networking</span></a></li>
-						</ul>
-					</div>
-					<div class="pack-group glass reveal">
-						<h3>Graphics</h3>
-						<ul>
-							<li><a href="https://modrinth.com/mod/iris" target="_blank" rel="noopener">Iris <span>shaders</span></a></li>
-							<li><a href="https://modrinth.com/mod/sodium-extra" target="_blank" rel="noopener">Sodium Extra <span>more options</span></a></li>
-							<li><a href="https://modrinth.com/mod/reeses-sodium-options" target="_blank" rel="noopener">Reese's Sodium Options <span>settings UI</span></a></li>
-						</ul>
-					</div>
-					<div class="pack-group glass reveal">
-						<h3>Maps</h3>
-						<ul>
-							<li><a href="https://modrinth.com/mod/xaeros-minimap" target="_blank" rel="noopener">Xaero's Minimap <span>minimap</span></a></li>
-							<li><a href="https://modrinth.com/mod/xaeros-world-map" target="_blank" rel="noopener">Xaero's World Map <span>full map</span></a></li>
-						</ul>
-					</div>
-					<div class="pack-group glass reveal">
-						<h3>Building</h3>
-						<ul>
-							<li><a href="https://modrinth.com/mod/litematica" target="_blank" rel="noopener">Litematica <span>schematics</span></a></li>
-							<li><a href="https://modrinth.com/mod/malilib" target="_blank" rel="noopener">MaLiLib <span>library</span></a></li>
-						</ul>
-					</div>
-					<div class="pack-group glass reveal">
-						<h3>Inventory</h3>
-						<ul>
-							<li><a href="https://modrinth.com/mod/mouse-tweaks" target="_blank" rel="noopener">Mouse Tweaks <span>quick moving</span></a></li>
-							<li><a href="https://modrinth.com/mod/inventory-profiles-next" target="_blank" rel="noopener">Inventory Profiles Next <span>sorting, locking</span></a></li>
-							<li><a href="https://modrinth.com/mod/appleskin" target="_blank" rel="noopener">AppleSkin <span>food info</span></a></li>
-						</ul>
-					</div>
-					<div class="pack-group glass reveal">
-						<h3>Core</h3>
-						<ul>
-							<li><a href="https://modrinth.com/mod/fabric-api" target="_blank" rel="noopener">Fabric API <span>library</span></a></li>
-							<li><a href="https://modrinth.com/mod/modmenu" target="_blank" rel="noopener">Mod Menu <span>mod list</span></a></li>
-							<li><a href="https://modrinth.com/mod/cloth-config" target="_blank" rel="noopener">Cloth Config <span>settings screens</span></a></li>
-							<li><a href="https://modrinth.com/mod/fabric-language-kotlin" target="_blank" rel="noopener">Fabric Language Kotlin <span>library</span></a></li>
-							<li><a href="https://modrinth.com/mod/placeholder-api" target="_blank" rel="noopener">Placeholder API <span>library</span></a></li>
-						</ul>
-					</div>
-				</div>
-				<p class="pack-note reveal">Shader support is included; shader packs are off by default. The launcher automatically installs <a href="https://modrinth.com/mod/entityculling" target="_blank" rel="noopener">Entity Culling</a> directly from its official Modrinth download, with checksum verification.</p>
-			</div>
-		</section>
-
-		<!-- Changelog -->
-		<section class="section" id="changelog">
-			<div class="wrap">
-				<div class="section-head reveal">
-					<span class="eyebrow">Changelog</span>
-					<h2>What's new</h2>
-					<p>The same notes we post in Discord. <span class="legend">Green is new, yellow is changed.</span></p>
-				</div>
-				<article class="changelog glass reveal">
-<!-- changelog:start -->
-					<p class="intro">Goon Client v0.19.2 — hear less, track more</p>
-					<ul>
-						<li class="add">Sound Inspector: watch 60 seconds of gameplay requests, search sound IDs/categories and copy an ID. Set up to 16 temporary exact-ID levels: mute, 25%, 50% or 100%.</li>
-						<li class="add">Session Stopwatch: time a farm run or route, pause/resume, record up to 32 laps and copy a report. Reset asks twice.</li>
-						<li class="add">Both tools are available in Settings &gt; Main &gt; Tools, Utility modules and the Quick Wheel (now 19 choices).</li>
-						<li class="change">Individual sound levels respect normal master/category volume and take precedence over Sound Control groups. Reset, disabling the module and disconnect restore the expected playback levels.</li>
-						<li class="change">Cached settings lists and timer/sound snapshots reduce repeated UI work. Sound capture is bounded, explicit and starts off.</li>
-					</ul>
-					<p class="intro">87 modules / 44 HUDs. Histories and individual sound levels are session-only; disconnect clears them. Stopwatch uses real elapsed time, including menus/focus loss, excluding manual pauses. No farm-rate prediction.</p>
-					<p class="intro">Commands: /goonclient sounds · /goonclient stopwatch</p>
-<!-- changelog:end -->
-				</article>
-			</div>
-		</section>
-
-		<!-- Sign-in and privacy -->
-		<section class="section" id="privacy">
-			<div class="wrap">
-				<div class="section-head reveal">
-					<span class="eyebrow">Sign-in and privacy</span>
-					<h2>Your account stays yours</h2>
-					<p>Microsoft handles your password. Plans and reports stay local; optional cape sharing and Discord Presence are described below.</p>
-				</div>
-				<div class="trust">
-					<article class="feature glass reveal">
-						<div class="feature-head"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16.5 6.5l3 3M14 9l2 2"/></svg></div><span class="div"></span><h3>Microsoft sign-in</h3></div>
-						<p>You sign in on Microsoft's own website with a short code. Goon Client never sees or stores your password.</p>
-					</article>
-					<article class="feature glass reveal">
-						<div class="feature-head"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></div><span class="div"></span><h3>Stays on your PC</h3></div>
-						<p>Sign-in tokens are saved only on your computer and only ever sent to Microsoft, Xbox Live and Minecraft.</p>
-					</article>
-					<article class="feature glass reveal">
-						<div class="feature-head"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 6.1c.5-.1.9-.1 1.4-.1 5 0 9 6 9 6a17 17 0 0 1-2.6 3.3M6.6 6.6C4.2 8.2 3 12 3 12s4 6 9 6c1.5 0 2.9-.5 4.1-1.2"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></div><span class="div"></span><h3>No tracking</h3></div>
-						<p>No analytics, no ads, no telemetry, in the client, the launcher or this site. <a href="privacy.html">Read the details</a>.</p>
-					</article>
-				</div>
-			</div>
-		</section>
-
-		<!-- FAQ -->
-		<section class="section" id="faq">
-			<div class="wrap">
-				<div class="section-head reveal">
-					<span class="eyebrow">FAQ</span>
-					<h2>Questions</h2>
-				</div>
-				<div class="faq">
-					<details class="glass reveal">
-						<summary>How do I install it?</summary>
-						<p>Download the launcher, unzip it anywhere and run <strong>Goon Client Launcher</strong>. Press Play: it installs everything and starts the game. If you'd rather use the Modrinth App or Prism Launcher, download the .mrpack and import it there instead.</p>
-					</details>
-					<details class="glass reveal">
-						<summary>How do I get the HUD from the screenshots?</summary>
-						<p>Open the menu with <kbd>Right Shift</kbd>, go to Settings, then Configs, and load <strong>Combatant</strong>. It switches on the pills and panels shown here and keeps your theme. Undo brings back what you had.</p>
-					</details>
-					<details class="glass reveal">
-						<summary>Do I need to own Minecraft?</summary>
-						<p>Yes. Goon Client runs on Minecraft: Java Edition and you sign in with your own Microsoft account, the same one you use for the normal Minecraft Launcher.</p>
-					</details>
-					<details class="glass reveal">
-						<summary>Is it allowed on servers?</summary>
-						<p>Goon Client is made for survival quality of life, not for getting an edge in PvP. Still, every server has its own rules, and some don't allow things like minimaps or fullbright. Check your server's rules and turn off anything they don't allow.</p>
-					</details>
-					<details class="glass reveal">
-						<summary>Will it mess with my normal Minecraft?</summary>
-						<p>No. Goon Client keeps its own game folder, so your vanilla worlds, settings and resource packs stay exactly as they are.</p>
-					</details>
-					<details class="glass reveal">
-						<summary>Does it work on Mac or Linux?</summary>
-						<p>The launcher is Windows only for now. On Mac and Linux, import the .mrpack into the <a href="https://modrinth.com/app" target="_blank" rel="noopener">Modrinth App</a> or <a href="https://prismlauncher.org" target="_blank" rel="noopener">Prism Launcher</a> and you get the same client and mods.</p>
-					</details>
-					<details class="glass reveal">
-						<summary>Windows says the launcher is from an unknown publisher.</summary>
-						<p>The launcher isn't code-signed yet, so Windows SmartScreen may warn you the first time. Click <strong>More info</strong>, then <strong>Run anyway</strong>. Only download it from this site.</p>
-					</details>
-				</div>
-			</div>
-		</section>
-
-		<!-- Final CTA -->
-		<section>
-			<div class="wrap">
-				<div class="cta glass reveal">
-					<img data-brand src="assets/img/mark.svg?v=0.17.1" alt="" width="68" height="68">
-					<h2>Ready to play?</h2>
-					<p>Grab the launcher and you'll be in game in a couple of minutes.</p>
-					<div class="hero-cta">
-						<a class="btn btn-primary btn-big" href="download/GoonClient-Launcher-windows.zip" download>
-							<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5l7.5-1.05V11.5H3V5.5zm0 13l7.5 1.05V12.5H3v6zm8.5 1.2L21 21v-8.5h-9.5v7.2zm0-15.4v7.2H21V3l-9.5 1.3z"/></svg>
-							Download for Windows
-						</a>
-						<a class="btn btn-big" href="download/GoonClient.mrpack" download>Get the .mrpack</a>
-					</div>
-				</div>
-			</div>
-		</section>
-	</main>
-
-	<footer>
-		<div class="wrap">
-			<div class="foot">
-				<a class="brand" href="#top">
-					<img data-brand src="assets/img/mark.svg?v=0.17.1" alt="" width="36" height="36">
-					<span class="wordmark">GOON <em>CLIENT</em></span>
-				</a>
-				<nav class="foot-links" aria-label="Footer">
-					<a href="#features">Features</a>
-					<a href="#changelog">Changelog</a>
-					<a href="licenses.html">Licenses and credits</a>
-					<a href="privacy.html">Privacy and sign-in</a>
-					<a href="#download">Download</a>
-				</nav>
-			</div>
-			<p class="legal">&copy; <span data-year>2026</span> Goon Nation. NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT. Minecraft is a trademark of Mojang AB. Mods in the pack belong to their authors.</p>
-		</div>
-	</footer>
-
-	<script src="assets/js/site.js?v=0.18.3-final" defer></script>
 </body>
 </html>
