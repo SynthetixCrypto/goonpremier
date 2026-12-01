@@ -10,7 +10,7 @@
 	<link rel="icon" type="image/svg+xml" href="assets/img/goon-mark.svg">
 	<link rel="icon" href="favicon.ico" sizes="any">
 	<link rel="apple-touch-icon" href="assets/img/launcher-icon-512.png">
-	<link rel="stylesheet" href="assets/css/site.css?v=2.0.0">
+	<link rel="stylesheet" href="assets/css/site.css?v=2.1.0">
 	<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -22,10 +22,10 @@
 				<svg viewBox="0 0 173 32" aria-hidden="true"><use href="assets/img/icons.svg#wordmark"/></svg>
 			</a>
 			<ul class="nav-links">
-				<li><a href="./#how">How it works</a></li>
-				<li><a href="./#bundles">Bundles</a></li>
-				<li><a href="./#versions">Versions</a></li>
-				<li><a href="./#faq">FAQ</a></li>
+				<li><a href="./#mods"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-layers-three-01"/></svg>Mods</a></li>
+				<li><a href="./#how"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-play"/></svg>How it works</a></li>
+				<li><a href="./#versions"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-cube-01"/></svg>Versions</a></li>
+				<li><a href="./#faq"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-help-circle"/></svg>FAQ</a></li>
 			</ul>
 			<div class="nav-actions">
 				<a class="btn btn-ghost nav-gh" href="https://github.com/SynthetixCrypto/goon-client" aria-label="Goon Client on GitHub">
@@ -91,21 +91,37 @@
 	</main>
 
 	<footer class="footer">
-		<div class="wrap footer-inner">
-			<a class="brand" href="./" aria-label="Goon Client home">
-				<svg viewBox="0 0 173 32" aria-hidden="true"><use href="assets/img/icons.svg#wordmark"/></svg>
-			</a>
-			<ul class="footer-links">
-				<li><a href="https://github.com/SynthetixCrypto/goon-client">Source on GitHub</a></li>
-				<li><a href="https://github.com/SynthetixCrypto/goon-client/releases">Releases</a></li>
-				<li><a href="privacy.html" aria-current="page">Privacy</a></li>
-				<li><a href="https://synthetixcrypto.github.io/goon-data/legal/terms">Terms</a></li>
-				<li><a href="licenses.html">Licenses</a></li>
-			</ul>
-			<p class="footer-legal">© <span data-year>2026</span> Goon Client. Made by friends, for playing with friends. Not affiliated with Mojang or Microsoft.</p>
+		<div class="wrap footer-grid">
+			<div class="footer-brand">
+				<a class="brand" href="./" aria-label="Goon Client home">
+					<svg viewBox="0 0 173 32" aria-hidden="true"><use href="assets/img/icons.svg#wordmark"/></svg>
+				</a>
+				<p>Made by friends, for playing with friends.</p>
+			</div>
+			<nav class="footer-col" aria-label="Goon Client">
+				<h2>Goon Client</h2>
+				<ul>
+					<li><a href="./#download">Download</a></li>
+					<li><a href="https://github.com/SynthetixCrypto/goon-client/releases">Releases</a></li>
+					<li><a href="https://github.com/SynthetixCrypto/goon-client">Source code</a></li>
+					<li><a href="https://github.com/SynthetixCrypto/goon-client/issues">Report a bug</a></li>
+				</ul>
+			</nav>
+			<nav class="footer-col" aria-label="Legal">
+				<h2>Legal</h2>
+				<ul>
+					<li><a href="https://synthetixcrypto.github.io/goon-data/legal/terms">Terms</a></li>
+					<li><a href="privacy.html">Privacy</a></li>
+					<li><a href="licenses.html">Licenses</a></li>
+				</ul>
+			</nav>
+		</div>
+		<div class="wrap footer-base">
+			<p>© <span data-year>2026</span> Goon Client</p>
+			<p>Not affiliated with Mojang or Microsoft.</p>
 		</div>
 	</footer>
 
-	<script src="assets/js/site.js?v=2.0.0" defer></script>
+	<script src="assets/js/site.js?v=2.1.0" defer></script>
 </body>
 </html>

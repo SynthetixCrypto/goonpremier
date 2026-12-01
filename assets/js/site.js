@@ -1,4 +1,4 @@
-// Goon Client site: navbar, download buttons, the launcher's dot field, the bundle picker illustration,
+// Goon Client site: navbar, split download buttons, the tilted hero window, the dot field, the bundle picker,
 // the setup-step parts and the package list.
 // No tracking, no cookies, no dependencies.
 (function () {
@@ -28,16 +28,51 @@
 	}
 
 	var os = detectOS();
-	document.querySelectorAll("[data-downloads]").forEach(function (group) {
-		var win = group.querySelector('[data-os="windows"]');
-		var mac = group.querySelector('[data-os="mac"]');
-		if (!win || !mac) return;
+	// Split download buttons: label the main button for this OS, the arrow opens the full list
+	var dls = Array.prototype.slice.call(document.querySelectorAll("[data-dl]"));
+	dls.forEach(function (dl) {
+		var label = dl.querySelector("[data-dl-label]");
+		var icon = dl.querySelector(".dl-main use");
 		if (os === "mac") {
-			group.insertBefore(mac, win);
-			mac.classList.add("btn-primary");
-			win.classList.remove("btn-primary");
+			label.textContent = "Download for macOS";
+			icon.setAttribute("href", icon.getAttribute("href").replace("#i-windows", "#i-apple"));
 		}
+		var more = dl.querySelector(".dl-more");
+		var menu = dl.querySelector(".dl-menu");
+		function setOpen(open, focusFirst) {
+			menu.hidden = !open;
+			more.setAttribute("aria-expanded", open ? "true" : "false");
+			if (open && focusFirst) menu.querySelector("a").focus();
+		}
+		more.addEventListener("click", function (e) {
+			e.stopPropagation();
+			dls.forEach(function (other) {
+				if (other !== dl) {
+					other.querySelector(".dl-menu").hidden = true;
+					other.querySelector(".dl-more").setAttribute("aria-expanded", "false");
+				}
+			});
+			setOpen(menu.hidden, e.detail === 0);
+		});
+		dl.addEventListener("keydown", function (e) {
+			if (e.key === "Escape" && !menu.hidden) {
+				setOpen(false);
+				more.focus();
+			}
+		});
+		dl.addEventListener("focusout", function (e) {
+			if (!dl.contains(e.relatedTarget)) setOpen(false);
+		});
 	});
+	document.addEventListener("click", function (e) {
+		dls.forEach(function (dl) {
+			if (!dl.contains(e.target)) {
+				dl.querySelector(".dl-menu").hidden = true;
+				dl.querySelector(".dl-more").setAttribute("aria-expanded", "false");
+			}
+		});
+	});
+
 	document.querySelectorAll("[data-os-note]").forEach(function (note) {
 		if (os === "linux") {
 			note.textContent = "Linux isn't supported yet. Goon Client runs on Windows and macOS.";
@@ -47,6 +82,24 @@
 			note.hidden = false;
 		}
 	});
+
+	// ---------- Hero window: tilted back, stands up as it scrolls into view ----------
+	var tiltEl = document.querySelector("[data-tilt]");
+	if (tiltEl && !reduceMotion.matches) {
+		var ticking = false;
+		function updateTilt() {
+			ticking = false;
+			var vh = window.innerHeight;
+			var top = tiltEl.getBoundingClientRect().top;
+			var t = Math.max(0, Math.min(1, (top - vh * 0.12) / (vh * 0.55)));
+			tiltEl.style.setProperty("--tilt", (t * 20).toFixed(2) + "deg");
+		}
+		window.addEventListener("scroll", function () {
+			if (!ticking) { ticking = true; requestAnimationFrame(updateTilt); }
+		}, { passive: true });
+		window.addEventListener("resize", updateTilt);
+		updateTilt();
+	}
 
 	// ---------- The launcher's dot field (onboarding ParallaxGrid) ----------
 	// Same numbers as the app: 26px lattice, 1.6px dots, 14px drift toward the cursor, 0.7 peak alpha.
