@@ -5,7 +5,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Goon Client: pick your bundles, press Play</title>
 	<meta name="description" content="A free Minecraft: Java Edition launcher made by friends, for playing with friends. Pick ready-made mod bundles, press Play. For Windows and macOS.">
-	<meta name="theme-color" content="#11171c">
+	<meta name="theme-color" content="#0e1621">
 	<link rel="canonical" href="https://goonnation.xyz/">
 	<link rel="icon" type="image/svg+xml" href="assets/img/goon-mark.svg">
 	<link rel="icon" href="favicon.ico" sizes="any">
@@ -19,7 +19,8 @@
 	<meta name="twitter:card" content="summary">
 	<link rel="preload" href="assets/fonts/Poppins-Bold.ttf" as="font" type="font/ttf" crossorigin>
 	<link rel="preload" href="assets/fonts/Poppins-Light.ttf" as="font" type="font/ttf" crossorigin>
-	<link rel="stylesheet" href="assets/css/site.css?v=2.1.0">
+	<link rel="preload" href="assets/fonts/Outfit-Bold.ttf" as="font" type="font/ttf" crossorigin>
+	<link rel="stylesheet" href="assets/css/site.css?v=2.4.0">
 	<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -28,20 +29,21 @@
 	<header class="nav">
 		<div class="wrap nav-inner">
 			<a class="brand" href="./" aria-label="Goon Client home">
-				<svg viewBox="0 0 173 32" aria-hidden="true"><use href="assets/img/icons.svg#wordmark"/></svg>
+				<svg viewBox="0 0 173 32" aria-hidden="true"><use href="assets/img/icons.svg?v=3#wordmark"/></svg>
 			</a>
 			<ul class="nav-links">
-				<li><a href="#mods"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-layers-three-01"/></svg>Mods</a></li>
-				<li><a href="#how"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-play"/></svg>How it works</a></li>
-				<li><a href="#versions"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-cube-01"/></svg>Versions</a></li>
-				<li><a href="#faq"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-help-circle"/></svg>FAQ</a></li>
+				<li><a href="#tour"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-layout-top"/></svg>Tour</a></li>
+				<li><a href="#mods"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-layers-three-01"/></svg>Mods</a></li>
+				<li><a href="#how"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-play"/></svg>How it works</a></li>
+				<li><a href="#versions"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-cube-01"/></svg>Versions</a></li>
+				<li><a href="#faq"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-help-circle"/></svg>FAQ</a></li>
 			</ul>
 			<div class="nav-actions">
 				<a class="btn btn-ghost nav-gh" href="https://github.com/SynthetixCrypto/goon-client" aria-label="Goon Client on GitHub">
-					<svg class="i i-fill" viewBox="0 0 16 16" aria-hidden="true"><use href="assets/img/icons.svg#i-github"/></svg>
+					<svg class="i i-fill" viewBox="0 0 16 16" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-github"/></svg>
 				</a>
 				<a class="btn btn-primary nav-dl" href="#download" aria-label="Download">
-					<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-download-01"/></svg>
+					<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-download-01"/></svg>
 					<span>Download</span>
 				</a>
 			</div>
@@ -56,18 +58,18 @@
 				<div class="hero-cta in in-3">
 					<div class="dl" data-dl>
 						<a class="btn btn-lg btn-primary dl-main" href="https://github.com/SynthetixCrypto/goon-client/releases/latest" data-dl-main>
-							<svg class="i i-fill" aria-hidden="true"><use href="assets/img/icons.svg#i-windows"/></svg><span data-dl-label>Download for Windows</span>
+							<svg class="i i-fill" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-windows"/></svg><span data-dl-label>Download for Windows</span>
 						</a>
 						<button type="button" class="btn btn-lg btn-primary dl-more" aria-label="More download options" aria-expanded="false" aria-controls="dl-menu-top">
-							<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-chevron-down"/></svg>
+							<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-chevron-down"/></svg>
 						</button>
 						<ul class="dl-menu" id="dl-menu-top" hidden>
-							<li><a href="https://github.com/SynthetixCrypto/goon-client/releases/latest"><svg class="i i-fill" aria-hidden="true"><use href="assets/img/icons.svg#i-windows"/></svg><span>Windows<small>Installer</small></span></a></li>
-							<li><a href="https://github.com/SynthetixCrypto/goon-client/releases/latest"><svg class="i i-fill" aria-hidden="true"><use href="assets/img/icons.svg#i-apple"/></svg><span>macOS<small>Apple Silicon and Intel</small></span></a></li>
-							<li><a href="https://github.com/SynthetixCrypto/goon-client/releases"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-link-external-01"/></svg><span>All releases<small>Older versions and notes</small></span></a></li>
+							<li><a href="https://github.com/SynthetixCrypto/goon-client/releases/latest"><svg class="i i-fill" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-windows"/></svg><span>Windows<small>Installer</small></span></a></li>
+							<li><a href="https://github.com/SynthetixCrypto/goon-client/releases/latest"><svg class="i i-fill" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-apple"/></svg><span>macOS<small>Apple Silicon and Intel</small></span></a></li>
+							<li><a href="https://github.com/SynthetixCrypto/goon-client/releases"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-link-external-01"/></svg><span>All releases<small>Older versions and notes</small></span></a></li>
 						</ul>
 					</div>
-					<a class="btn btn-lg btn-outline" href="https://github.com/SynthetixCrypto/goon-client"><svg class="i i-fill" aria-hidden="true"><use href="assets/img/icons.svg#i-github"/></svg>View on GitHub</a>
+					<a class="btn btn-lg btn-outline" href="https://github.com/SynthetixCrypto/goon-client"><svg class="i i-fill" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-github"/></svg>View on GitHub</a>
 				</div>
 				<p class="hero-note in in-3">Windows and macOS (Apple Silicon and Intel). Needs <strong>Minecraft: Java Edition</strong>.</p>
 				<p class="os-note" data-os-note hidden></p>
@@ -77,9 +79,9 @@
 				<figure class="demo" data-picker>
 					<div class="win">
 						<div class="win-bar">
-							<svg class="mark" viewBox="0 0 62 62" aria-hidden="true"><use href="assets/img/icons.svg#g-mark"/></svg>
+							<svg class="mark" viewBox="0 0 62 62" aria-hidden="true"><use href="assets/img/icons.svg?v=3#g-mark"/></svg>
 							<span class="win-title">Goon Client</span>
-							<span class="win-account"><span class="av"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-users-01"/></svg></span><span>Signed in with Microsoft</span></span>
+							<span class="win-account"><span class="av"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-users-01"/></svg></span><span>Signed in with Microsoft</span></span>
 						</div>
 						<div class="win-body">
 							<div class="win-head">
@@ -97,27 +99,27 @@
 							</div>
 							<ul class="bundle-list">
 								<li class="bundle-row is-on" data-bundle="Performance">
-									<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-rocket-02"/></svg></span>
+									<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-rocket-02"/></svg></span>
 									<span><span class="bundle-name" id="b-perf">Performance</span><br><span class="bundle-desc">Smoother frames, shaders <span class="count-wrap"><span aria-hidden="true">·</span> <span data-count>44 packages</span></span></span></span>
 									<button type="button" class="toggle" role="switch" aria-checked="true" aria-labelledby="b-perf"></button>
 								</li>
 								<li class="bundle-row is-on" data-bundle="QoL">
-									<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-face-smile"/></svg></span>
+									<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-face-smile"/></svg></span>
 									<span><span class="bundle-name" id="b-qol">QoL</span><br><span class="bundle-desc">Small fixes and comforts <span class="count-wrap"><span aria-hidden="true">·</span> <span data-count>70 packages</span></span></span></span>
 									<button type="button" class="toggle" role="switch" aria-checked="true" aria-labelledby="b-qol"></button>
 								</li>
 								<li class="bundle-row is-on" data-bundle="HUD">
-									<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-layout-top"/></svg></span>
+									<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-layout-top"/></svg></span>
 									<span><span class="bundle-name" id="b-hud">HUD</span><br><span class="bundle-desc">Armor, hunger and info on screen <span class="count-wrap"><span aria-hidden="true">·</span> <span data-count>16 packages</span></span></span></span>
 									<button type="button" class="toggle" role="switch" aria-checked="true" aria-labelledby="b-hud"></button>
 								</li>
 								<li class="bundle-row is-on" data-bundle="Utility">
-									<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-sliders-04"/></svg></span>
+									<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-sliders-04"/></svg></span>
 									<span><span class="bundle-name" id="b-util">Utility</span><br><span class="bundle-desc">Zoom, hitboxes, crash help <span class="count-wrap"><span aria-hidden="true">·</span> <span data-count>37 packages</span></span></span></span>
 									<button type="button" class="toggle" role="switch" aria-checked="true" aria-labelledby="b-util"></button>
 								</li>
 								<li class="bundle-row" data-bundle="SkyBlock">
-									<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-cube-01"/></svg></span>
+									<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-cube-01"/></svg></span>
 									<span>
 										<span class="bundle-name" id="b-sb">SkyBlock</span><br><span class="bundle-desc">For Hypixel SkyBlock <span class="count-wrap"><span aria-hidden="true">·</span> <span data-count>13 packages</span></span></span>
 										<span class="bundle-warn">Your FPS will be significantly worse with SkyBlock mods. Don't install unless you play Hypixel SkyBlock.</span>
@@ -131,19 +133,159 @@
 									<div class="track" hidden><span></span></div>
 								</div>
 								<button type="button" class="btn btn-lg btn-primary play">
-									<svg class="i play-ico" aria-hidden="true"><use href="assets/img/icons.svg#i-play"/></svg>
-									<svg class="i spin" aria-hidden="true"><use href="assets/img/icons.svg#i-loading-02"/></svg>
+									<svg class="i play-ico" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-play"/></svg>
+									<svg class="i spin" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-loading-02"/></svg>
 									<span data-play-label>Play 26.3</span>
 								</button>
 							</div>
 						</div>
 					</div>
 					<figcaption>
-						<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-info-circle"/></svg>
+						<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-info-circle"/></svg>
 						<span>An illustration of the launcher, not a screenshot. Try it: switch versions and flip bundles. Package counts are from the current bundle lists.</span>
 					</figcaption>
 				</figure>
 				</div>
+			</div>
+		</section>
+
+		<section class="section" id="tour">
+			<div class="wrap">
+				<div class="section-head center">
+					<h2>See what you're getting</h2>
+					<p>The launcher gets you in. This is what Goon Client looks like once you're there.</p>
+				</div>
+				<div class="tour-tabs" role="tablist" aria-label="Goon Client screens">
+					<button type="button" role="tab" class="tour-tab" id="tour-tab-menu" aria-controls="tour-menu" aria-selected="true"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-layout-top"/></svg><span>Main menu</span></button>
+					<button type="button" role="tab" class="tour-tab" id="tour-tab-config" aria-controls="tour-config" aria-selected="false" tabindex="-1"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-sliders-04"/></svg><span>Goon Config</span></button>
+					<button type="button" role="tab" class="tour-tab" id="tour-tab-loading" aria-controls="tour-loading" aria-selected="false" tabindex="-1"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-refresh-cw-01"/></svg><span>Loading screen</span></button>
+				</div>
+				<div class="tour-stage">
+					<div class="tour-frame">
+						<div class="tour-panel on" role="tabpanel" id="tour-menu" aria-labelledby="tour-tab-menu">
+							<div class="screen mm" aria-hidden="true">
+								<div class="world"></div>
+								<div class="mm-glow"></div>
+								<div class="mm-controls">
+									<span class="glass sq"><svg class="mi" aria-hidden="true"><use href="assets/img/icons.svg?v=3#m-minecraft-block"/></svg></span>
+									<span class="glass sq"><svg class="mi" aria-hidden="true"><use href="assets/img/icons.svg?v=3#m-maximize-02"/></svg></span>
+									<span class="glass sq danger"><svg class="mi" aria-hidden="true"><use href="assets/img/icons.svg?v=3#m-x-close"/></svg></span>
+								</div>
+								<div class="mm-center">
+									<img class="mm-logo" src="assets/img/client/menu-logo.svg" alt="">
+									<p class="mm-title">GOON CLIENT</p>
+									<div class="mm-buttons">
+										<span class="glass pill"><svg class="mi" aria-hidden="true"><use href="assets/img/icons.svg?v=3#m-user-01"/></svg>Singleplayer</span>
+										<span class="glass pill"><svg class="mi" aria-hidden="true"><use href="assets/img/icons.svg?v=3#m-users-01"/></svg>Multiplayer</span>
+										<span class="glass pill"><svg class="mi" aria-hidden="true"><use href="assets/img/icons.svg?v=3#m-globe-01"/></svg>Realms</span>
+										<div class="mm-row">
+											<span class="glass pill"><svg class="mi" aria-hidden="true"><use href="assets/img/icons.svg?v=3#m-settings-02"/></svg>Settings</span>
+											<span class="glass pill"><svg class="mi" aria-hidden="true"><use href="assets/img/icons.svg?v=3#m-settings-04"/></svg>Mods</span>
+										</div>
+									</div>
+								</div>
+								<div class="mm-foot">
+									<span class="mm-brand"><svg class="mm-g" viewBox="0 0 62 62"><use href="assets/img/icons.svg?v=3#g-mark"/></svg><b>GOON CLIENT</b><span>Fabric 26.3</span></span>
+									<span class="mm-copy">Copyright Mojang AB. Do not distribute!</span>
+								</div>
+							</div>
+							<p class="tour-cap">The game opens on Goon Client's own title screen: glass buttons over your blurred panorama, with quick buttons for the vanilla menu, fullscreen and quit.</p>
+						</div>
+						<div class="tour-panel" role="tabpanel" id="tour-config" aria-labelledby="tour-tab-config">
+							<div class="screen gc">
+								<div class="world dim" aria-hidden="true"></div>
+								<div class="gc-win">
+									<aside class="gc-side" aria-hidden="true">
+										<p class="gc-brand"><svg class="gc-g" viewBox="0 0 62 62"><use href="assets/img/icons.svg?v=3#g-mark"/></svg>Goon Config</p>
+										<span class="gc-item"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-layout-top"/></svg>Edit HUD</span>
+										<span class="gc-item"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-search-md"/></svg>Search</span>
+										<p class="gc-group">Mods &amp; Options</p>
+										<span class="gc-item on"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-sliders-04"/></svg>Mods</span>
+										<span class="gc-item"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-users-01"/></svg>Profiles</span>
+										<span class="gc-item"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-key-01"/></svg>Keybinds</span>
+										<p class="gc-group">Personalization</p>
+										<span class="gc-item"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-brush-01"/></svg>Themes</span>
+										<span class="gc-item"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-settings-01"/></svg>Preferences</span>
+										<p class="gc-group">Goon Config</p>
+										<span class="gc-item"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-info-circle"/></svg>Changelog and credits</span>
+									</aside>
+									<div class="gc-main">
+										<div class="gc-top" aria-hidden="true">
+											<span class="gc-nav"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-arrow-left"/></svg><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-arrow-right"/></svg></span>
+											<span class="gc-title">Mods</span>
+											<span class="gc-search"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-search-md"/></svg>Filter mods</span>
+											<span class="gc-close"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-x"/></svg></span>
+										</div>
+										<div class="gc-chips" role="group" aria-label="Mod categories"><button type="button" class="gc-chip on" data-filter="all" tabindex="-1">All</button><button type="button" class="gc-chip" data-filter="favorites" tabindex="-1">Favorites</button><button type="button" class="gc-chip" data-filter="hypixel" tabindex="-1">Hypixel</button><button type="button" class="gc-chip" data-filter="performance" tabindex="-1">Performance</button><button type="button" class="gc-chip" data-filter="visuals" tabindex="-1">Visuals</button><button type="button" class="gc-chip" data-filter="hud" tabindex="-1">HUD</button><button type="button" class="gc-chip" data-filter="utility" tabindex="-1">Utility</button><button type="button" class="gc-chip" data-filter="qol" tabindex="-1">Quality of Life</button><button type="button" class="gc-chip" data-filter="other" tabindex="-1">Other</button></div>
+										<div class="gc-grid">
+										<button type="button" class="gc-card on" data-cat="qol" aria-pressed="true" tabindex="-1">
+											<span class="gc-card-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-message-text-square-01"/></svg></span>
+											<span class="gc-card-name">Chatting</span>
+										</button>
+										<button type="button" class="gc-card on" data-cat="performance" aria-pressed="true" tabindex="-1">
+											<span class="gc-card-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-rocket-02"/></svg></span>
+											<span class="gc-card-name">Sodium</span>
+										</button>
+										<button type="button" class="gc-card on" data-cat="visuals" aria-pressed="true" tabindex="-1">
+											<span class="gc-card-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-brush-01"/></svg></span>
+											<span class="gc-card-name">Iris Shaders</span>
+										</button>
+										<button type="button" class="gc-card on" data-cat="hud" aria-pressed="true" tabindex="-1">
+											<span class="gc-card-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-layout-top"/></svg></span>
+											<span class="gc-card-name">AppleSkin</span>
+										</button>
+										<button type="button" class="gc-card on" data-cat="utility" aria-pressed="true" tabindex="-1">
+											<span class="gc-card-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-search-md"/></svg></span>
+											<span class="gc-card-name">Zoomify</span>
+										</button>
+										<button type="button" class="gc-card" data-cat="utility" aria-pressed="false" tabindex="-1">
+											<span class="gc-card-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-eye"/></svg></span>
+											<span class="gc-card-name">Jade</span>
+										</button>
+										<button type="button" class="gc-card on" data-cat="hud" aria-pressed="true" tabindex="-1">
+											<span class="gc-card-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-layout-top"/></svg></span>
+											<span class="gc-card-name">EvergreenHUD</span>
+										</button>
+										<button type="button" class="gc-card on" data-cat="visuals" aria-pressed="true" tabindex="-1">
+											<span class="gc-card-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-cube-01"/></svg></span>
+											<span class="gc-card-name">3D Skin Layers</span>
+										</button>
+										<button type="button" class="gc-card on" data-cat="utility" aria-pressed="true" tabindex="-1">
+											<span class="gc-card-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-alert-triangle"/></svg></span>
+											<span class="gc-card-name">CrashPatch</span>
+										</button>
+										<button type="button" class="gc-card" data-cat="utility" aria-pressed="false" tabindex="-1">
+											<span class="gc-card-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-sliders-04"/></svg></span>
+											<span class="gc-card-name">Controlify</span>
+										</button>
+										<button type="button" class="gc-card on" data-cat="other" aria-pressed="true" tabindex="-1">
+											<span class="gc-card-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-users-01"/></svg></span>
+											<span class="gc-card-name">Simple Voice Chat</span>
+										</button>
+										<button type="button" class="gc-card" data-cat="hud" aria-pressed="false" tabindex="-1">
+											<span class="gc-card-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-layout-top"/></svg></span>
+											<span class="gc-card-name">VanillaHUD</span>
+										</button>
+										<button type="button" class="gc-card" data-cat="hypixel" aria-pressed="false" tabindex="-1">
+											<span class="gc-card-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-globe-01"/></svg></span>
+											<span class="gc-card-name">Hypixel AutoTip</span>
+										</button>
+										</div>
+									</div>
+								</div>
+							</div>
+							<p class="tour-cap">Settings for most of your mods in one menu. Filter by category and switch mods on or off. Try clicking the cards.</p>
+						</div>
+						<div class="tour-panel" role="tabpanel" id="tour-loading" aria-labelledby="tour-tab-loading">
+							<div class="screen ls" aria-hidden="true">
+								<img class="ls-logo" src="assets/img/client/loading-banner.png?v=2" alt="">
+								<div class="ls-bar"><span></span></div>
+							</div>
+							<p class="tour-cap">While Minecraft loads, the Mojang logo is swapped for the Goon logo on a near-black screen.</p>
+						</div>
+					</div>
+				</div>
+				<p class="tour-note"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-info-circle"/></svg>Mockups recreated from Goon Client's source code, not screenshots. In game, your own Minecraft panorama sits behind the menu.</p>
 			</div>
 		</section>
 
@@ -166,9 +308,9 @@
 			</div>
 			<div class="wrap">
 				<ul class="blurbs">
-					<li><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-layers-three-01"/></svg><h3>Picked to fit together</h3><p>Every bundle is a set of mods chosen and configured as a group, so they don't fight each other and you don't have to sort out versions.</p></li>
-					<li><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-settings-01"/></svg><h3>One settings menu</h3><p>Goon Config puts the settings for most of your mods in one place instead of a dozen separate screens.</p></li>
-					<li><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-sliders-04"/></svg><h3>Still your choice</h3><p>Turn bundles on or off, switch off any single mod, or drop in your own. It's your instance.</p></li>
+					<li><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-layers-three-01"/></svg><h3>Picked to fit together</h3><p>Every bundle is a set of mods chosen and configured as a group, so they don't fight each other and you don't have to sort out versions.</p></li>
+					<li><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-settings-01"/></svg><h3>One settings menu</h3><p>Goon Config puts the settings for most of your mods in one place instead of a dozen separate screens.</p></li>
+					<li><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-sliders-04"/></svg><h3>Still your choice</h3><p>Turn bundles on or off, switch off any single mod, or drop in your own. It's your instance.</p></li>
 				</ul>
 			</div>
 		</section>
@@ -183,7 +325,7 @@
 					<li>
 						<div class="part part-account" data-part="account">
 							<p class="part-label">Account</p>
-							<button type="button" class="btn btn-primary part-signin"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-users-01"/></svg><span data-signin-label>Add Account</span></button>
+							<button type="button" class="btn btn-primary part-signin"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-users-01"/></svg><span data-signin-label>Add Account</span></button>
 						</div>
 						<h3>Sign in</h3>
 						<p>Log in with the Microsoft account you play Minecraft on. You type your password on Microsoft's page, never in the launcher.</p>
@@ -191,7 +333,7 @@
 					<li>
 						<div class="part" data-part="toggle">
 							<div class="bundle-row is-on part-row">
-								<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-rocket-02"/></svg></span>
+								<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-rocket-02"/></svg></span>
 								<span><span class="bundle-name" id="part-perf">Performance</span><br><span class="bundle-desc">44 packages</span></span>
 								<button type="button" class="toggle" role="switch" aria-checked="true" aria-labelledby="part-perf"></button>
 							</div>
@@ -202,7 +344,7 @@
 					<li>
 						<div class="part part-play" data-part="play">
 							<div class="part-play-status"><span data-part-status>Ready to play</span><div class="track"><span></span></div></div>
-							<button type="button" class="btn btn-primary"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-play"/></svg>Play</button>
+							<button type="button" class="btn btn-primary"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-play"/></svg>Play</button>
 						</div>
 						<h3>Press Play</h3>
 						<p>Goon Client downloads everything, keeps it updated and starts the game.</p>
@@ -220,23 +362,23 @@
 				<div class="pk">
 					<div class="pk-tabs" role="tablist" aria-label="Bundles on Minecraft 26.3">
 						<button type="button" role="tab" class="pk-tab" id="pk-tab-performance" aria-controls="pk-performance" aria-selected="true">
-							<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-rocket-02"/></svg></span>
+							<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-rocket-02"/></svg></span>
 							<span class="pk-tab-text"><span class="pk-tab-name">Performance</span><span class="pk-tab-count">44 packages</span></span>
 						</button>
 						<button type="button" role="tab" class="pk-tab" id="pk-tab-qol" aria-controls="pk-qol" aria-selected="false" tabindex="-1">
-							<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-face-smile"/></svg></span>
+							<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-face-smile"/></svg></span>
 							<span class="pk-tab-text"><span class="pk-tab-name">QoL</span><span class="pk-tab-count">70 packages</span></span>
 						</button>
 						<button type="button" role="tab" class="pk-tab" id="pk-tab-hud" aria-controls="pk-hud" aria-selected="false" tabindex="-1">
-							<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-layout-top"/></svg></span>
+							<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-layout-top"/></svg></span>
 							<span class="pk-tab-text"><span class="pk-tab-name">HUD</span><span class="pk-tab-count">16 packages</span></span>
 						</button>
 						<button type="button" role="tab" class="pk-tab" id="pk-tab-utility" aria-controls="pk-utility" aria-selected="false" tabindex="-1">
-							<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-sliders-04"/></svg></span>
+							<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-sliders-04"/></svg></span>
 							<span class="pk-tab-text"><span class="pk-tab-name">Utility</span><span class="pk-tab-count">37 packages</span></span>
 						</button>
 						<button type="button" role="tab" class="pk-tab" id="pk-tab-skyblock" aria-controls="pk-skyblock" aria-selected="false" tabindex="-1">
-							<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-cube-01"/></svg></span>
+							<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-cube-01"/></svg></span>
 							<span class="pk-tab-text"><span class="pk-tab-name">SkyBlock</span><span class="pk-tab-count">13 packages</span></span>
 						</button>
 					</div>
@@ -342,9 +484,9 @@
 					</div>
 				</div>
 				<div class="bundles-note">
-					<span><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-settings-01"/></svg>Settings for most mods in one menu</span>
-					<span><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-refresh-cw-01"/></svg>Bundles update when you press Play</span>
-					<span><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-terminal"/></svg>Lists shown are for 26.3; each version has its own</span>
+					<span><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-settings-01"/></svg>Settings for most mods in one menu</span>
+					<span><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-refresh-cw-01"/></svg>Bundles update when you press Play</span>
+					<span><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-terminal"/></svg>Lists shown are for 26.3; each version has its own</span>
 				</div>
 			</div>
 		</section>
@@ -382,9 +524,9 @@
 					<p>The launcher gets you in. Once you're there, the game carries the same look.</p>
 				</div>
 				<ul class="blurbs">
-					<li><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-brush-01"/></svg><h3>Goon main menu</h3><p>The game opens on Goon Client's own title screen and loading screen, with the G mark on the way in.</p></li>
-					<li><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-settings-01"/></svg><h3>Goon Config</h3><p>Settings for most of your mods live in one menu. Find a setting, change it, get back to playing.</p></li>
-					<li><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-refresh-cw-01"/></svg><h3>Always up to date</h3><p>Bundles update when you press Play, so you're never stuck hunting for the version that matches.</p></li>
+					<li><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-brush-01"/></svg><h3>Goon main menu</h3><p>The game opens on Goon Client's own title screen and loading screen, with the G mark on the way in.</p></li>
+					<li><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-settings-01"/></svg><h3>Goon Config</h3><p>Settings for most of your mods live in one menu. Find a setting, change it, get back to playing.</p></li>
+					<li><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-refresh-cw-01"/></svg><h3>Always up to date</h3><p>Bundles update when you press Play, so you're never stuck hunting for the version that matches.</p></li>
 				</ul>
 			</div>
 		</section>
@@ -396,31 +538,31 @@
 				</div>
 				<div class="faq">
 					<details>
-						<summary>Is it free?<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-chevron-down"/></svg></summary>
+						<summary>Is it free?<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-chevron-down"/></svg></summary>
 						<div class="answer"><p>Yes. Goon Client is free and open source under the GPL-3.0 license. There's nothing to buy.</p></div>
 					</details>
 					<details>
-						<summary>Do I need to own Minecraft?<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-chevron-down"/></svg></summary>
+						<summary>Do I need to own Minecraft?<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-chevron-down"/></svg></summary>
 						<div class="answer"><p>Yes. You sign in with the Microsoft account that owns Minecraft: Java Edition.</p></div>
 					</details>
 					<details>
-						<summary>Is it safe?<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-chevron-down"/></svg></summary>
+						<summary>Is it safe?<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-chevron-down"/></svg></summary>
 						<div class="answer"><p>You sign in on Microsoft's own page, so the launcher never sees your password. Minecraft downloads from Mojang, and mods download from Modrinth.</p><p>All of the code is public on <a href="https://github.com/SynthetixCrypto/goon-client">GitHub</a> for anyone to read.</p></div>
 					</details>
 					<details>
-						<summary>Can I add my own mods?<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-chevron-down"/></svg></summary>
+						<summary>Can I add my own mods?<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-chevron-down"/></svg></summary>
 						<div class="answer"><p>Yes. Add mods to any instance, switch off any mod a bundle brought in, or make an instance with no bundles at all.</p></div>
 					</details>
 					<details>
-						<summary>Are there friends, chat or cosmetics?<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-chevron-down"/></svg></summary>
+						<summary>Are there friends, chat or cosmetics?<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-chevron-down"/></svg></summary>
 						<div class="answer"><p>Not right now. Those need a server, and Goon Client doesn't run one. There are no Goon Client accounts either; your Microsoft account is all you need.</p></div>
 					</details>
 					<details>
-						<summary>What about Linux?<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-chevron-down"/></svg></summary>
+						<summary>What about Linux?<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-chevron-down"/></svg></summary>
 						<div class="answer"><p>Not offered yet. Goon Client runs on Windows and on macOS, on both Intel and Apple Silicon.</p></div>
 					</details>
 					<details>
-						<summary>Where did the old Goon Client go?<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-chevron-down"/></svg></summary>
+						<summary>Where did the old Goon Client go?<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-chevron-down"/></svg></summary>
 						<div class="answer"><p>The old Goon Client (the 26.3 mod with the glass HUD and its own launcher) is retired. This launcher replaces it.</p></div>
 					</details>
 				</div>
@@ -429,24 +571,24 @@
 
 		<section class="close">
 			<div class="wrap">
-				<svg class="big-g" viewBox="0 0 62 62" aria-hidden="true"><use href="assets/img/icons.svg#g-mark"/></svg>
+				<svg class="big-g" viewBox="0 0 62 62" aria-hidden="true"><use href="assets/img/icons.svg?v=3#g-mark"/></svg>
 				<h2>Don't take our word for it. <span class="light">Read the code.</span></h2>
 				<p>Every line of Goon Client is public on GitHub, and it's free to use under the GPL-3.0 license. Grab it, sign in and press Play.</p>
 				<div class="hero-cta">
 					<div class="dl" data-dl>
 						<a class="btn btn-lg btn-primary dl-main" href="https://github.com/SynthetixCrypto/goon-client/releases/latest" data-dl-main>
-							<svg class="i i-fill" aria-hidden="true"><use href="assets/img/icons.svg#i-windows"/></svg><span data-dl-label>Download for Windows</span>
+							<svg class="i i-fill" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-windows"/></svg><span data-dl-label>Download for Windows</span>
 						</a>
 						<button type="button" class="btn btn-lg btn-primary dl-more" aria-label="More download options" aria-expanded="false" aria-controls="dl-menu-bottom">
-							<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-chevron-down"/></svg>
+							<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-chevron-down"/></svg>
 						</button>
 						<ul class="dl-menu" id="dl-menu-bottom" hidden>
-							<li><a href="https://github.com/SynthetixCrypto/goon-client/releases/latest"><svg class="i i-fill" aria-hidden="true"><use href="assets/img/icons.svg#i-windows"/></svg><span>Windows<small>Installer</small></span></a></li>
-							<li><a href="https://github.com/SynthetixCrypto/goon-client/releases/latest"><svg class="i i-fill" aria-hidden="true"><use href="assets/img/icons.svg#i-apple"/></svg><span>macOS<small>Apple Silicon and Intel</small></span></a></li>
-							<li><a href="https://github.com/SynthetixCrypto/goon-client/releases"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-link-external-01"/></svg><span>All releases<small>Older versions and notes</small></span></a></li>
+							<li><a href="https://github.com/SynthetixCrypto/goon-client/releases/latest"><svg class="i i-fill" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-windows"/></svg><span>Windows<small>Installer</small></span></a></li>
+							<li><a href="https://github.com/SynthetixCrypto/goon-client/releases/latest"><svg class="i i-fill" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-apple"/></svg><span>macOS<small>Apple Silicon and Intel</small></span></a></li>
+							<li><a href="https://github.com/SynthetixCrypto/goon-client/releases"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-link-external-01"/></svg><span>All releases<small>Older versions and notes</small></span></a></li>
 						</ul>
 					</div>
-					<a class="btn btn-lg btn-outline" href="https://github.com/SynthetixCrypto/goon-client"><svg class="i i-fill" aria-hidden="true"><use href="assets/img/icons.svg#i-github"/></svg>View on GitHub</a>
+					<a class="btn btn-lg btn-outline" href="https://github.com/SynthetixCrypto/goon-client"><svg class="i i-fill" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-github"/></svg>View on GitHub</a>
 				</div>
 			</div>
 		</section>
@@ -456,7 +598,7 @@
 		<div class="wrap footer-grid">
 			<div class="footer-brand">
 				<a class="brand" href="./" aria-label="Goon Client home">
-					<svg viewBox="0 0 173 32" aria-hidden="true"><use href="assets/img/icons.svg#wordmark"/></svg>
+					<svg viewBox="0 0 173 32" aria-hidden="true"><use href="assets/img/icons.svg?v=3#wordmark"/></svg>
 				</a>
 				<p>Made by friends, for playing with friends.</p>
 			</div>
@@ -484,6 +626,6 @@
 		</div>
 	</footer>
 
-	<script src="assets/js/site.js?v=2.1.0" defer></script>
+	<script src="assets/js/site.js?v=2.3.0" defer></script>
 </body>
 </html>

@@ -39,7 +39,7 @@ Made by friends, for playing with friends: one launcher, pick the bundles you wa
 ## Brand Commitments
 
 - Name: Goon Client. Domain goonnation.xyz.
-- Goon mark: the cut-corner "G" in pink #e16b78 (launcher icon and in-game logo).
+- Goon mark: the cut-corner "G". On the website it is blue #2668f0 with a navy ground (user decision 2026-11-30); the launcher icon art is still pink #e16b78.
 - Voice: casual, friendly, small crew; "made by friends, for playing with friends".
 - The site must not mention OneClient, OneConfig, Polyfrost or any upstream project by name; credit for upstream work lives in the GitHub repositories, not on the site.
 

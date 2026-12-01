@@ -143,7 +143,7 @@
 				for (var x = startX; x < w + SPACING; x += SPACING) {
 					var falloff = 1 - Math.min(Math.hypot(x - midX, y - midY) / reach, 1);
 					if (falloff <= 0) continue;
-					ctx.fillStyle = "rgba(117,120,131," + (PEAK * falloff * falloff).toFixed(3) + ")";
+					ctx.fillStyle = "rgba(108,120,144," + (PEAK * falloff * falloff).toFixed(3) + ")";
 					ctx.beginPath();
 					ctx.arc(x + ox, y + oy, DOT, 0, 6.2832);
 					ctx.fill();
@@ -421,6 +421,55 @@
 			if (e.key === "Home") next = pkTabs[0];
 			if (e.key === "End") next = pkTabs[pkTabs.length - 1];
 			if (next) { e.preventDefault(); selectPk(next, true); }
+		});
+	});
+
+	// ---------- Tour: tabs between the recreated in-game screens ----------
+	var tourTabs = Array.prototype.slice.call(document.querySelectorAll(".tour-tab"));
+	function selectTour(tab, focus) {
+		tourTabs.forEach(function (t) {
+			var on = t === tab;
+			t.setAttribute("aria-selected", on ? "true" : "false");
+			t.tabIndex = on ? 0 : -1;
+			var panel = document.getElementById(t.getAttribute("aria-controls"));
+			if (panel) panel.classList.toggle("on", on);
+		});
+		if (focus) tab.focus();
+	}
+	tourTabs.forEach(function (tab, i) {
+		tab.addEventListener("click", function () { selectTour(tab, false); });
+		tab.addEventListener("keydown", function (e) {
+			var next = null;
+			if (e.key === "ArrowRight") next = tourTabs[(i + 1) % tourTabs.length];
+			if (e.key === "ArrowLeft") next = tourTabs[(i - 1 + tourTabs.length) % tourTabs.length];
+			if (next) { e.preventDefault(); selectTour(next, true); }
+		});
+	});
+
+	// Links like #tour-config open that screen directly
+	var hashTab = document.getElementById("tour-tab-" + (location.hash.match(/^#tour-(\w+)$/) || [])[1]);
+	if (hashTab) selectTour(hashTab, false);
+
+	// Goon Config mockup: category chips filter the cards, cards switch mods on and off
+	var gcCards = Array.prototype.slice.call(document.querySelectorAll(".gc-card"));
+	var gcChips = Array.prototype.slice.call(document.querySelectorAll(".gc-chip"));
+	gcChips.forEach(function (chip) {
+		chip.tabIndex = 0;
+		chip.addEventListener("click", function () {
+			var f = chip.getAttribute("data-filter");
+			gcChips.forEach(function (c) { c.classList.toggle("on", c === chip); });
+			gcCards.forEach(function (card) {
+				var cat = card.getAttribute("data-cat");
+				card.hidden = !(f === "all" || (f === "favorites" ? card.classList.contains("on") : cat === f));
+			});
+		});
+	});
+	gcCards.forEach(function (card) {
+		card.tabIndex = 0;
+		card.addEventListener("click", function () {
+			var on = !card.classList.contains("on");
+			card.classList.toggle("on", on);
+			card.setAttribute("aria-pressed", on ? "true" : "false");
 		});
 	});
 
