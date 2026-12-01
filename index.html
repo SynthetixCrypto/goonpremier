@@ -1,194 +1,450 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Goon Client</title>
-<meta name="description" content="A Minecraft launcher made by friends, for playing with friends. Pick your mod bundles, press Play.">
-<meta property="og:title" content="Goon Client">
-<meta property="og:description" content="Pick your mod bundles, press Play. Free for Windows and macOS.">
-<link rel="icon" href="favicon.ico">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<style>
-  @font-face { font-family: "Onest"; src: url("assets/fonts/onest-medium.ttf") format("truetype"); font-weight: 500 800; font-display: swap; }
-  @font-face { font-family: "Inter"; src: url("assets/fonts/inter-regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
-  @font-face { font-family: "Inter"; src: url("assets/fonts/inter-bold.ttf") format("truetype"); font-weight: 600 800; font-display: swap; }
-
-  :root {
-    --ink: #07080a;
-    --panel: #111217;
-    --line: #23252d;
-    --text: #f2eef0;
-    --muted: #9a9aa6;
-    --goon: #e16b78;
-    --goon-deep: #c9505e;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--ink); color: var(--text); font: 400 17px/1.6 "Inter", system-ui, sans-serif; }
-  a { color: inherit; }
-  .wrap { width: min(1100px, 100% - 48px); margin-inline: auto; }
-
-  header { padding: 22px 0; }
-  header .wrap { display: flex; align-items: center; justify-content: space-between; }
-  .brand { display: flex; align-items: center; gap: 12px; font: 700 18px "Onest", sans-serif; letter-spacing: .04em; text-decoration: none; }
-  .brand svg { width: 30px; height: 30px; }
-  nav a { color: var(--muted); text-decoration: none; margin-left: 24px; font-size: 15px; }
-  nav a:hover { color: var(--text); }
-
-  .hero { padding: 90px 0 110px; position: relative; overflow: hidden; }
-  .hero::after {
-    content: ""; position: absolute; right: -180px; top: -40px; width: 640px; height: 640px;
-    background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M31 20 L70 20 L80 30 L71 39 L65 33 L36 33 L32 37 L32 64 L37 69 L64 69 L68 65 L68 57 L49 57 L49 45 L81 45 L81 70 L69 82 L30 82 L19 71 L19 31 Z' fill='%23e16b78'/%3E%3C/svg%3E");
-    opacity: .09; pointer-events: none;
-  }
-  .hero h1 { font: 800 clamp(44px, 7vw, 84px)/1.02 "Onest", sans-serif; letter-spacing: -.02em; margin: 0 0 22px; max-width: 12ch; }
-  .hero h1 span { color: var(--goon); }
-  .hero p { font-size: 20px; color: var(--muted); max-width: 34ch; margin: 0 0 36px; }
-  .cta { display: flex; flex-wrap: wrap; gap: 14px; }
-  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; border-radius: 12px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); background: var(--panel); transition: transform .15s, background .15s; }
-  .btn:hover { transform: translateY(-2px); background: #181a21; }
-  .btn.primary { background: var(--goon); border-color: var(--goon); color: #160609; }
-  .btn.primary:hover { background: #ea7c88; }
-  .btn svg { width: 20px; height: 20px; }
-  .hero .small { color: var(--muted); font-size: 14px; margin: 18px 0 0; }
-
-  section { padding: 90px 0; border-top: 1px solid var(--line); }
-  h2 { font: 700 clamp(30px, 4vw, 44px)/1.1 "Onest", sans-serif; margin: 0 0 14px; letter-spacing: -.01em; }
-  .lead { color: var(--muted); max-width: 52ch; margin: 0 0 44px; }
-
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: step; }
-  .step { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
-  .step::before { counter-increment: step; content: counter(step); display: block; font: 800 40px "Onest", sans-serif; color: var(--goon); margin-bottom: 8px; }
-  .step h3 { margin: 0 0 8px; font: 700 24px/1.2 "Onest", sans-serif; }
-  .step p { margin: 0; color: var(--muted); font-size: 15px; }
-
-  .bundles { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
-  .bundle { padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); font-weight: 600; font-size: 15px; }
-  .bundle b { color: var(--goon); font-weight: 600; }
-  .versions { color: var(--muted); font-size: 15px; }
-  .versions strong { color: var(--text); font-weight: 600; }
-
-  .faq details { border-bottom: 1px solid var(--line); padding: 18px 0; max-width: 760px; }
-  .faq summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
-  .faq summary::after { content: "+"; color: var(--goon); font-size: 22px; line-height: 1; }
-  .faq details[open] summary::after { content: "\2212"; }
-  .faq details p { color: var(--muted); margin: 10px 0 0; }
-
-  .final { text-align: center; }
-  .final .cta { justify-content: center; }
-
-  footer { border-top: 1px solid var(--line); padding: 30px 0 40px; color: var(--muted); font-size: 14px; }
-  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-  footer a { color: var(--muted); }
-
-  a:focus-visible, summary:focus-visible { outline: 2px solid var(--goon); outline-offset: 3px; border-radius: 6px; }
-
-  @media (max-width: 760px) {
-    nav { display: none; }
-    .hero { padding: 50px 0 70px; }
-    .hero::after { width: 360px; height: 360px; right: -140px; top: -20px; }
-    .steps { grid-template-columns: 1fr; }
-    section { padding: 64px 0; }
-  }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
-</style>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Goon Client: pick your bundles, press Play</title>
+	<meta name="description" content="A free Minecraft: Java Edition launcher made by friends, for playing with friends. Pick ready-made mod bundles, press Play. For Windows and macOS.">
+	<meta name="theme-color" content="#11171c">
+	<link rel="canonical" href="https://goonnation.xyz/">
+	<link rel="icon" type="image/svg+xml" href="assets/img/goon-mark.svg">
+	<link rel="icon" href="favicon.ico" sizes="any">
+	<link rel="apple-touch-icon" href="assets/img/launcher-icon-512.png">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Goon Client">
+	<meta property="og:title" content="Goon Client">
+	<meta property="og:description" content="Pick your mod bundles, press Play. A free Minecraft launcher for Windows and macOS.">
+	<meta property="og:url" content="https://goonnation.xyz/">
+	<meta property="og:image" content="https://goonnation.xyz/assets/img/launcher-icon-512.png">
+	<meta name="twitter:card" content="summary">
+	<link rel="preload" href="assets/fonts/Poppins-Bold.ttf" as="font" type="font/ttf" crossorigin>
+	<link rel="stylesheet" href="assets/css/site.css?v=2.0.0">
+	<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
+	<a class="skip" href="#main">Skip to content</a>
 
-<header>
-  <div class="wrap">
-    <a class="brand" href="./" aria-label="Goon Client home">
-      <svg viewBox="19 20 62 62" aria-hidden="true"><path d="M31 20 L70 20 L80 30 L71 39 L65 33 L36 33 L32 37 L32 64 L37 69 L64 69 L68 65 L68 57 L49 57 L49 45 L81 45 L81 70 L69 82 L30 82 L19 71 L19 31 Z" fill="#e16b78"/></svg>
-      GOON CLIENT
-    </a>
-    <nav>
-      <a href="#how">How it works</a>
-      <a href="#bundles">Bundles</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-  </div>
-</header>
+	<header class="nav">
+		<div class="wrap nav-inner">
+			<a class="brand" href="./" aria-label="Goon Client home">
+				<svg viewBox="0 0 173 32" aria-hidden="true"><use href="assets/img/icons.svg#wordmark"/></svg>
+			</a>
+			<ul class="nav-links">
+				<li><a href="#how">How it works</a></li>
+				<li><a href="#bundles">Bundles</a></li>
+				<li><a href="#versions">Versions</a></li>
+				<li><a href="#faq">FAQ</a></li>
+			</ul>
+			<div class="nav-actions">
+				<a class="btn btn-ghost nav-gh" href="https://github.com/SynthetixCrypto/goon-client" aria-label="Goon Client on GitHub">
+					<svg class="i i-fill" viewBox="0 0 16 16" aria-hidden="true"><use href="assets/img/icons.svg#i-github"/></svg>
+				</a>
+				<a class="btn btn-primary nav-dl" href="#download" aria-label="Download">
+					<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-download-01"/></svg>
+					<span>Download</span>
+				</a>
+			</div>
+		</div>
+	</header>
 
-<main>
-  <div class="hero">
-    <div class="wrap">
-      <h1>Pick your mods. <span>Press Play.</span></h1>
-      <p>A Minecraft launcher made by friends, for playing with friends. Ready-made mod bundles, set up and kept up to date for you.</p>
-      <div class="cta">
-        <a class="btn primary" href="https://github.com/SynthetixCrypto/goon-client/releases/latest">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10.5 4.4v7.1H3zm8.5-1.2L21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zm8.5 0H21V21l-9.5-1.3z"/></svg>
-          Download for Windows
-        </a>
-        <a class="btn" href="https://github.com/SynthetixCrypto/goon-client/releases/latest">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.8zM14.1 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.6-1.3z"/></svg>
-          Download for macOS
-        </a>
-      </div>
-      <p class="small">Free. Needs Minecraft: Java Edition.</p>
-    </div>
-  </div>
+	<main id="main">
+		<section class="hero" id="download">
+			<canvas class="field" data-cx="0.72" data-cy="0.48" data-reach="0.55" aria-hidden="true"></canvas>
+			<div class="wrap hero-grid">
+				<div class="hero-copy">
+					<h1 class="write-on">Pick your bundles. <span class="accent">Press&nbsp;Play.</span></h1>
+					<p class="hero-sub">A Minecraft launcher made by friends, for playing with friends. Ready-made mod bundles, set up and kept up to date for you.</p>
+					<div>
+						<div class="hero-cta" data-downloads>
+							<a class="btn btn-lg btn-primary" data-os="windows" href="https://github.com/SynthetixCrypto/goon-client/releases/latest">
+								<svg class="i i-fill" aria-hidden="true"><use href="assets/img/icons.svg#i-windows"/></svg>
+								Download for Windows
+							</a>
+							<a class="btn btn-lg" data-os="mac" href="https://github.com/SynthetixCrypto/goon-client/releases/latest">
+								<svg class="i i-fill" aria-hidden="true"><use href="assets/img/icons.svg#i-apple"/></svg>
+								Download for macOS
+							</a>
+						</div>
+						<p class="os-note" data-os-note hidden></p>
+						<ul class="hero-meta">
+							<li><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-check"/></svg>Free and open source</li>
+							<li><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-check"/></svg>Intel and Apple Silicon Macs</li>
+							<li><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-check"/></svg>Needs Minecraft: Java Edition</li>
+						</ul>
+					</div>
+				</div>
 
-  <section id="how">
-    <div class="wrap">
-      <h2>Set up in a minute</h2>
-      <p class="lead">No mod hunting, no version mismatches, no copying jars into folders.</p>
-      <div class="steps">
-        <div class="step"><h3>Sign in</h3><p>Log in with the Microsoft account you play Minecraft on.</p></div>
-        <div class="step"><h3>Pick your bundles</h3><p>Choose a Minecraft version and turn on the bundles you want.</p></div>
-        <div class="step"><h3>Press Play</h3><p>Goon Client installs everything, keeps it updated and launches the game.</p></div>
-      </div>
-    </div>
-  </section>
+				<figure class="demo" data-picker>
+					<div class="win">
+						<div class="win-bar">
+							<svg class="mark" viewBox="0 0 62 62" aria-hidden="true"><use href="assets/img/icons.svg#g-mark"/></svg>
+							<span class="win-title">Goon Client</span>
+							<span class="win-account"><span class="av"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-users-01"/></svg></span><span>Signed in with Microsoft</span></span>
+						</div>
+						<div class="win-body">
+							<div class="win-head">
+								<p class="win-h">Choose your bundles</p>
+								<span class="loader" data-loader>Minecraft 26.3 · Fabric</span>
+							</div>
+							<div class="seg" role="group" aria-label="Minecraft version">
+								<button type="button" data-v="1.8.9" aria-pressed="false">1.8.9</button>
+								<button type="button" data-v="1.21.1" aria-pressed="false">1.21.1</button>
+								<button type="button" data-v="1.21.10" aria-pressed="false">1.21.10</button>
+								<button type="button" data-v="1.21.11" aria-pressed="false">1.21.11</button>
+								<button type="button" data-v="26.1.2" aria-pressed="false">26.1.2</button>
+								<button type="button" data-v="26.2" aria-pressed="false">26.2</button>
+								<button type="button" data-v="26.3" aria-pressed="true">26.3</button>
+							</div>
+							<ul class="bundle-list">
+								<li class="bundle-row is-on" data-bundle="Performance">
+									<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-rocket-02"/></svg></span>
+									<span><span class="bundle-name" id="b-perf">Performance</span><br><span class="bundle-desc">Smoother frames, shaders <span class="count-wrap"><span aria-hidden="true">·</span> <span data-count>44 packages</span></span></span></span>
+									<button type="button" class="toggle" role="switch" aria-checked="true" aria-labelledby="b-perf"></button>
+								</li>
+								<li class="bundle-row is-on" data-bundle="QoL">
+									<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-face-smile"/></svg></span>
+									<span><span class="bundle-name" id="b-qol">QoL</span><br><span class="bundle-desc">Small fixes and comforts <span class="count-wrap"><span aria-hidden="true">·</span> <span data-count>70 packages</span></span></span></span>
+									<button type="button" class="toggle" role="switch" aria-checked="true" aria-labelledby="b-qol"></button>
+								</li>
+								<li class="bundle-row is-on" data-bundle="HUD">
+									<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-layout-top"/></svg></span>
+									<span><span class="bundle-name" id="b-hud">HUD</span><br><span class="bundle-desc">Armor, hunger and info on screen <span class="count-wrap"><span aria-hidden="true">·</span> <span data-count>16 packages</span></span></span></span>
+									<button type="button" class="toggle" role="switch" aria-checked="true" aria-labelledby="b-hud"></button>
+								</li>
+								<li class="bundle-row is-on" data-bundle="Utility">
+									<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-sliders-04"/></svg></span>
+									<span><span class="bundle-name" id="b-util">Utility</span><br><span class="bundle-desc">Zoom, hitboxes, crash help <span class="count-wrap"><span aria-hidden="true">·</span> <span data-count>37 packages</span></span></span></span>
+									<button type="button" class="toggle" role="switch" aria-checked="true" aria-labelledby="b-util"></button>
+								</li>
+								<li class="bundle-row" data-bundle="SkyBlock">
+									<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-cube-01"/></svg></span>
+									<span>
+										<span class="bundle-name" id="b-sb">SkyBlock</span><br><span class="bundle-desc">For Hypixel SkyBlock <span class="count-wrap"><span aria-hidden="true">·</span> <span data-count>13 packages</span></span></span>
+										<span class="bundle-warn">Your FPS will be significantly worse with SkyBlock mods. Don't install unless you play Hypixel SkyBlock.</span>
+									</span>
+									<button type="button" class="toggle" role="switch" aria-checked="false" aria-labelledby="b-sb"></button>
+								</li>
+							</ul>
+							<div class="win-foot">
+								<div class="win-status">
+									<span data-status aria-live="polite"><strong>4 of 5</strong> selected. Bundles can be changed later.</span>
+									<div class="track" hidden><span></span></div>
+								</div>
+								<button type="button" class="btn btn-lg btn-primary play">
+									<svg class="i play-ico" aria-hidden="true"><use href="assets/img/icons.svg#i-play"/></svg>
+									<svg class="i spin" aria-hidden="true"><use href="assets/img/icons.svg#i-loading-02"/></svg>
+									<span data-play-label>Play 26.3</span>
+								</button>
+							</div>
+						</div>
+					</div>
+					<figcaption>
+						<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-info-circle"/></svg>
+						<span>An illustration of the launcher, not a screenshot. Try it: switch versions and flip bundles. Package counts are from the current bundle lists.</span>
+					</figcaption>
+				</figure>
+			</div>
+		</section>
 
-  <section id="bundles">
-    <div class="wrap">
-      <h2>Bundles you can mix</h2>
-      <p class="lead">Each bundle is a tested set of mods. Turn on as many as you like and switch any single mod off. Every mod's settings live in one menu, and the game opens on the Goon main menu.</p>
-      <div class="bundles">
-        <span class="bundle"><b>Performance</b> more FPS</span>
-        <span class="bundle"><b>QoL</b> quality of life</span>
-        <span class="bundle"><b>HUD</b> on-screen info</span>
-        <span class="bundle"><b>Utility</b> handy tools</span>
-        <span class="bundle"><b>SkyBlock</b> on 26.x</span>
-      </div>
-      <p class="versions"><strong>Minecraft versions:</strong> 1.8.9, 1.21.1, 1.21.10, 1.21.11, 26.1.2, 26.2 and 26.3.</p>
-    </div>
-  </section>
+		<section class="section" id="how">
+			<div class="wrap">
+				<div class="section-head">
+					<h2>Set up once. After that it's one button.</h2>
+					<p>No hunting for mods, no version mismatches, no copying jars into folders.</p>
+				</div>
+				<ol class="setup">
+					<li>
+						<div class="part part-account" data-part="account">
+							<p class="part-label">Account</p>
+							<button type="button" class="btn btn-primary part-signin"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-users-01"/></svg><span data-signin-label>Add Account</span></button>
+						</div>
+						<h3>Sign in</h3>
+						<p>Log in with the Microsoft account you play Minecraft on. You type your password on Microsoft's page, never in the launcher.</p>
+					</li>
+					<li>
+						<div class="part" data-part="toggle">
+							<div class="bundle-row is-on part-row">
+								<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-rocket-02"/></svg></span>
+								<span><span class="bundle-name" id="part-perf">Performance</span><br><span class="bundle-desc">44 packages</span></span>
+								<button type="button" class="toggle" role="switch" aria-checked="true" aria-labelledby="part-perf"></button>
+							</div>
+						</div>
+						<h3>Pick your bundles</h3>
+						<p>Choose a Minecraft version and turn on the bundles you want. Change your mind any time.</p>
+					</li>
+					<li>
+						<div class="part part-play" data-part="play">
+							<div class="part-play-status"><span data-part-status>Ready to play</span><div class="track"><span></span></div></div>
+							<button type="button" class="btn btn-primary"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-play"/></svg>Play</button>
+						</div>
+						<h3>Press Play</h3>
+						<p>Goon Client downloads everything, keeps it updated and starts the game.</p>
+					</li>
+				</ol>
+			</div>
+		</section>
 
-  <section id="faq" class="faq">
-    <div class="wrap">
-      <h2>Questions</h2>
-      <details><summary>Is it free?</summary><p>Yes. Goon Client is free and open source.</p></details>
-      <details><summary>Do I need to own Minecraft?</summary><p>Yes. You sign in with the Microsoft account that owns Minecraft: Java Edition.</p></details>
-      <details><summary>Can I add my own mods?</summary><p>Yes. You can add mods to any install, or make your own install without bundles.</p></details>
-      <details><summary>Is it safe?</summary><p>Sign-in goes straight to Microsoft, mods download from Modrinth, and the code is public on GitHub for anyone to check.</p></details>
-      <details><summary>Linux?</summary><p>Not offered right now. Windows and macOS only.</p></details>
-    </div>
-  </section>
+		<section class="section" id="bundles">
+			<div class="wrap">
+				<div class="section-head">
+					<h2>Bundles you can mix</h2>
+					<p>Each bundle is a set of mods that are installed and configured together. Turn on as many as you like, and switch any single mod off. Here is what each one brings on 26.3.</p>
+				</div>
+				<div class="pk">
+					<div class="pk-tabs" role="tablist" aria-label="Bundles on Minecraft 26.3">
+						<button type="button" role="tab" class="pk-tab" id="pk-tab-performance" aria-controls="pk-performance" aria-selected="true">
+							<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-rocket-02"/></svg></span>
+							<span class="pk-tab-text"><span class="pk-tab-name">Performance</span><span class="pk-tab-count">44 packages</span></span>
+						</button>
+						<button type="button" role="tab" class="pk-tab" id="pk-tab-qol" aria-controls="pk-qol" aria-selected="false" tabindex="-1">
+							<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-face-smile"/></svg></span>
+							<span class="pk-tab-text"><span class="pk-tab-name">QoL</span><span class="pk-tab-count">70 packages</span></span>
+						</button>
+						<button type="button" role="tab" class="pk-tab" id="pk-tab-hud" aria-controls="pk-hud" aria-selected="false" tabindex="-1">
+							<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-layout-top"/></svg></span>
+							<span class="pk-tab-text"><span class="pk-tab-name">HUD</span><span class="pk-tab-count">16 packages</span></span>
+						</button>
+						<button type="button" role="tab" class="pk-tab" id="pk-tab-utility" aria-controls="pk-utility" aria-selected="false" tabindex="-1">
+							<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-sliders-04"/></svg></span>
+							<span class="pk-tab-text"><span class="pk-tab-name">Utility</span><span class="pk-tab-count">37 packages</span></span>
+						</button>
+						<button type="button" role="tab" class="pk-tab" id="pk-tab-skyblock" aria-controls="pk-skyblock" aria-selected="false" tabindex="-1">
+							<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-cube-01"/></svg></span>
+							<span class="pk-tab-text"><span class="pk-tab-name">SkyBlock</span><span class="pk-tab-count">13 packages</span></span>
+						</button>
+					</div>
+					<div class="pk-panel" role="tabpanel" id="pk-performance" aria-labelledby="pk-tab-performance">
+						<div class="pk-head"><h3>Performance</h3><p>Mods that help the game run smoother, plus shader support.</p></div>
+						<ul class="pk-list">
+								<li>Sodium</li>
+								<li>Sodium Extra</li>
+								<li>Lithium</li>
+								<li>Iris Shaders</li>
+								<li>Entity Culling</li>
+								<li>ImmediatelyFast</li>
+								<li>FerriteCore</li>
+								<li>ModernFix</li>
+								<li>C2ME</li>
+								<li>ScalableLux</li>
+								<li>Particle Core</li>
+								<li>Optimized Block Entities</li>
+								<li>Cull Fewer Leaves</li>
+								<li>Fast Server Pings</li>
+								<li>Very Many Players</li>
+								<li>Language Reload</li>
+								<li>Debugify</li>
+								<li>Structure Layout Optimizer</li>
+								<li>Windows Priority Boost</li>
+								<li>macOS Input Fixes</li>
+						</ul>
+						<p class="pk-more">Plus 24 more packages, mostly the libraries these mods need.</p>
+					</div>
+					<div class="pk-panel" role="tabpanel" id="pk-qol" aria-labelledby="pk-tab-qol" data-hidden>
+						<div class="pk-head"><h3>QoL</h3><p>Small fixes and comforts for everyday play.</p></div>
+						<ul class="pk-list">
+								<li>3D Skin Layers</li>
+								<li>Continuity</li>
+								<li>LambDynamicLights</li>
+								<li>LambdaBetterGrass</li>
+								<li>Entity Model Features</li>
+								<li>Entity Texture Features</li>
+								<li>Animatica Refabricated</li>
+								<li>Flashback</li>
+								<li>ItemPhysic Lite</li>
+								<li>Wavey Capes</li>
+								<li>Smooth Scrolling Refurbished</li>
+								<li>Smooth Skies</li>
+								<li>Status Effect Bars</li>
+								<li>Effect Timer Plus</li>
+								<li>Better Selection</li>
+								<li>Blur+</li>
+								<li>Controlling</li>
+								<li>Searchables</li>
+								<li>Tooltip Scroll</li>
+								<li>TNT Countdown</li>
+								<li>OptiGUI</li>
+								<li>Skyboxify</li>
+								<li>wWaypoints</li>
+								<li>Simple Nick Hider</li>
+						</ul>
+						<p class="pk-more">Plus 46 more packages, mostly the libraries these mods need.</p>
+					</div>
+					<div class="pk-panel" role="tabpanel" id="pk-hud" aria-labelledby="pk-tab-hud" data-hidden>
+						<div class="pk-head"><h3>HUD</h3><p>Your armor, hunger and status, readable at a glance.</p></div>
+						<ul class="pk-list">
+								<li>AppleSkin</li>
+								<li>Detail Armor Bar Reconstructed</li>
+								<li>uku's Armor HUD</li>
+								<li>EclipseUI</li>
+						</ul>
+						<p class="pk-more">Plus 12 more packages, mostly the libraries these mods need.</p>
+					</div>
+					<div class="pk-panel" role="tabpanel" id="pk-utility" aria-labelledby="pk-tab-utility" data-hidden>
+						<div class="pk-head"><h3>Utility</h3><p>Handy tools for building, exploring and playing on servers.</p></div>
+						<ul class="pk-list">
+								<li>Zoomify</li>
+								<li>Jade</li>
+								<li>Shulker Box Tooltip</li>
+								<li>Simple Voice Chat</li>
+								<li>Controlify</li>
+								<li>Gamma Utils (Fullbright)</li>
+								<li>Not Enough Crashes</li>
+								<li>spark</li>
+								<li>Better Statistics Screen</li>
+								<li>Better Command Block UI</li>
+								<li>Better Night Vision</li>
+								<li>Custom Block Highlight</li>
+								<li>Raise Sound Limit Simplified</li>
+								<li>Resourcify</li>
+								<li>Remember My Txt</li>
+								<li>Respackopts</li>
+						</ul>
+						<p class="pk-more">Plus 21 more packages, mostly the libraries these mods need.</p>
+					</div>
+					<div class="pk-panel" role="tabpanel" id="pk-skyblock" aria-labelledby="pk-tab-skyblock" data-hidden>
+						<div class="pk-head"><h3>SkyBlock</h3><p>Hypixel SkyBlock mods. Off by default, on 26.x only.</p></div>
+						<ul class="pk-list">
+								<li>SkyCubed</li>
+								<li>SkyOcean</li>
+								<li>Catharsis</li>
+								<li>Legacy Skyblock</li>
+								<li>SkyBlock Item List</li>
+								<li>SkyBlock Profile Viewer</li>
+						</ul>
+						<p class="pk-more">Plus 7 more packages, mostly the libraries these mods need.</p>
+					</div>
+				</div>
+				<div class="bundles-note">
+					<span><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-settings-01"/></svg>Settings for most mods in one menu</span>
+					<span><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-refresh-cw-01"/></svg>Bundles update when you press Play</span>
+					<span><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-terminal"/></svg>Lists shown are for 26.3; each version has its own</span>
+				</div>
+			</div>
+		</section>
 
-  <section class="final">
-    <div class="wrap">
-      <h2>Ready to play?</h2>
-      <p class="lead" style="margin-inline:auto">Grab the launcher and you're in game in a few minutes.</p>
-      <div class="cta">
-        <a class="btn primary" href="https://github.com/SynthetixCrypto/goon-client/releases/latest">Download for Windows</a>
-        <a class="btn" href="https://github.com/SynthetixCrypto/goon-client/releases/latest">Download for macOS</a>
-      </div>
-    </div>
-  </section>
-</main>
+		<section class="section" id="versions">
+			<div class="wrap">
+				<div class="section-head">
+					<h2>Seven versions, one launcher</h2>
+					<p>From 1.8.9 PvP to the newest release. Each version has its own instance, so your setups never mix.</p>
+				</div>
+				<div class="table-scroll">
+					<table class="versions">
+						<thead>
+							<tr><th scope="col">Minecraft</th><th scope="col">Loader</th><th scope="col">Bundles</th></tr>
+						</thead>
+						<tbody>
+							<tr><td>26.3</td><td><span class="loader-name"><span class="dot fabric"></span>Fabric</span></td><td><div class="chips"><span class="chip">Performance</span><span class="chip">QoL</span><span class="chip">HUD</span><span class="chip">Utility</span><span class="chip sb">SkyBlock</span></div></td></tr>
+							<tr><td>26.2</td><td><span class="loader-name"><span class="dot fabric"></span>Fabric</span></td><td><div class="chips"><span class="chip">Performance</span><span class="chip">QoL</span><span class="chip">HUD</span><span class="chip">Utility</span><span class="chip sb">SkyBlock</span></div></td></tr>
+							<tr><td>26.1.2</td><td><span class="loader-name"><span class="dot fabric"></span>Fabric</span></td><td><div class="chips"><span class="chip">Performance</span><span class="chip">QoL</span><span class="chip">HUD</span><span class="chip">Utility</span><span class="chip sb">SkyBlock</span></div></td></tr>
+							<tr><td>1.21.11</td><td><span class="loader-name"><span class="dot fabric"></span>Fabric</span></td><td><div class="chips"><span class="chip">Performance</span><span class="chip">QoL</span><span class="chip">HUD</span><span class="chip">Utility</span></div></td></tr>
+							<tr><td>1.21.10</td><td><span class="loader-name"><span class="dot fabric"></span>Fabric</span></td><td><div class="chips"><span class="chip">Performance</span><span class="chip">QoL</span><span class="chip">HUD</span><span class="chip">Utility</span></div></td></tr>
+							<tr><td>1.21.1</td><td><span class="loader-name"><span class="dot fabric"></span>Fabric</span></td><td><div class="chips"><span class="chip">Performance</span><span class="chip">QoL</span><span class="chip">HUD</span><span class="chip">Utility</span></div></td></tr>
+							<tr><td>1.8.9</td><td><span class="loader-name"><span class="dot ornithe"></span>Ornithe</span></td><td><div class="chips"><span class="chip">Performance</span><span class="chip">QoL</span><span class="chip">HUD</span><span class="chip">Utility</span></div></td></tr>
+						</tbody>
+					</table>
+				</div>
+				<p class="versions-foot">The launcher installs the right loader and Java for each version. You don't need to install either yourself.</p>
+			</div>
+		</section>
 
-<footer>
-  <div class="wrap">
-    <span>© 2026 Goon Client. Not affiliated with Mojang or Microsoft.</span>
-    <span>
-      <a href="https://github.com/SynthetixCrypto/goon-client">Source on GitHub</a> ·
-      <a href="https://synthetixcrypto.github.io/goon-data/legal/terms">Terms</a> ·
-      <a href="https://synthetixcrypto.github.io/goon-data/legal/privacy">Privacy</a>
-    </span>
-  </div>
-</footer>
+		<section class="section" id="ingame">
+			<div class="wrap ingame">
+				<div class="section-head">
+					<h2>Feels like Goon Client in game, too</h2>
+					<p>The launcher gets you in. Once you're there, the game carries the same look.</p>
+				</div>
+				<ul class="feature-list">
+					<li>
+						<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-brush-01"/></svg>
+						<div><h3>Goon main menu and loading screen</h3><p>The game opens on Goon Client's own title screen, with the G mark on the way in.</p></div>
+					</li>
+					<li>
+						<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-settings-01"/></svg>
+						<div><h3>Goon Config</h3><p>Settings for most of your mods live in one menu instead of a dozen separate screens.</p></div>
+					</li>
+					<li>
+						<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-layers-three-01"/></svg>
+						<div><h3>Your own mods still welcome</h3><p>Add mods to any instance, or make an instance with no bundles at all.</p></div>
+					</li>
+				</ul>
+			</div>
+		</section>
 
+		<section class="section" id="faq">
+			<div class="wrap">
+				<div class="section-head">
+					<h2>Questions</h2>
+				</div>
+				<div class="faq">
+					<details>
+						<summary>Is it free?<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-chevron-down"/></svg></summary>
+						<div class="answer"><p>Yes. Goon Client is free and open source under the GPL-3.0 license. There's nothing to buy.</p></div>
+					</details>
+					<details>
+						<summary>Do I need to own Minecraft?<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-chevron-down"/></svg></summary>
+						<div class="answer"><p>Yes. You sign in with the Microsoft account that owns Minecraft: Java Edition.</p></div>
+					</details>
+					<details>
+						<summary>Is it safe?<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-chevron-down"/></svg></summary>
+						<div class="answer"><p>You sign in on Microsoft's own page, so the launcher never sees your password. Minecraft downloads from Mojang, and mods download from Modrinth.</p><p>All of the code is public on <a href="https://github.com/SynthetixCrypto/goon-client">GitHub</a> for anyone to read.</p></div>
+					</details>
+					<details>
+						<summary>Can I add my own mods?<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-chevron-down"/></svg></summary>
+						<div class="answer"><p>Yes. Add mods to any instance, switch off any mod a bundle brought in, or make an instance with no bundles at all.</p></div>
+					</details>
+					<details>
+						<summary>Are there friends, chat or cosmetics?<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-chevron-down"/></svg></summary>
+						<div class="answer"><p>Not right now. Those need a server, and Goon Client doesn't run one. There are no Goon Client accounts either; your Microsoft account is all you need.</p></div>
+					</details>
+					<details>
+						<summary>What about Linux?<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-chevron-down"/></svg></summary>
+						<div class="answer"><p>Not offered yet. Goon Client runs on Windows and on macOS, on both Intel and Apple Silicon.</p></div>
+					</details>
+					<details>
+						<summary>Where did the old Goon Client go?<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-chevron-down"/></svg></summary>
+						<div class="answer"><p>The old Goon Client (the 26.3 mod with the glass HUD and its own launcher) is retired. This launcher replaces it.</p></div>
+					</details>
+				</div>
+			</div>
+		</section>
+
+		<section class="close">
+			<canvas class="field" data-cx="0.5" data-cy="0.4" data-reach="0.42" aria-hidden="true"></canvas>
+			<div class="wrap">
+				<svg class="big-g" viewBox="0 0 62 62" aria-hidden="true"><use href="assets/img/icons.svg#g-mark"/></svg>
+				<h2>Ready when you are</h2>
+				<p>Grab the launcher, sign in, and press Play.</p>
+				<div class="hero-cta" data-downloads>
+					<a class="btn btn-lg btn-primary" data-os="windows" href="https://github.com/SynthetixCrypto/goon-client/releases/latest">
+						<svg class="i i-fill" aria-hidden="true"><use href="assets/img/icons.svg#i-windows"/></svg>
+						Download for Windows
+					</a>
+					<a class="btn btn-lg" data-os="mac" href="https://github.com/SynthetixCrypto/goon-client/releases/latest">
+						<svg class="i i-fill" aria-hidden="true"><use href="assets/img/icons.svg#i-apple"/></svg>
+						Download for macOS
+					</a>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer class="footer">
+		<div class="wrap footer-inner">
+			<a class="brand" href="./" aria-label="Goon Client home">
+				<svg viewBox="0 0 173 32" aria-hidden="true"><use href="assets/img/icons.svg#wordmark"/></svg>
+			</a>
+			<ul class="footer-links">
+				<li><a href="https://github.com/SynthetixCrypto/goon-client">Source on GitHub</a></li>
+				<li><a href="https://github.com/SynthetixCrypto/goon-client/releases">Releases</a></li>
+				<li><a href="privacy.html">Privacy</a></li>
+				<li><a href="https://synthetixcrypto.github.io/goon-data/legal/terms">Terms</a></li>
+				<li><a href="licenses.html">Licenses</a></li>
+			</ul>
+			<p class="footer-legal">© <span data-year>2026</span> Goon Client. Made by friends, for playing with friends. Not affiliated with Mojang or Microsoft.</p>
+		</div>
+	</footer>
+
+	<script src="assets/js/site.js?v=2.0.0" defer></script>
 </body>
 </html>

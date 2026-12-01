@@ -3,29 +3,45 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Page Not Found</title>
+	<title>Page not found | Goon Client</title>
 	<meta name="robots" content="noindex">
-	<meta name="theme-color" content="#08090c">
-	<link rel="icon" type="image/svg+xml" href="/assets/img/mark.svg">
-	<link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon.png">
-	<link rel="stylesheet" href="/assets/css/site.css?v=0.18.3">
+	<meta name="theme-color" content="#11171c">
+	<link rel="icon" type="image/svg+xml" href="/assets/img/goon-mark.svg">
+	<link rel="icon" href="/favicon.ico" sizes="any">
+	<link rel="stylesheet" href="/assets/css/site.css?v=2.0.0">
+	<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 	<header class="nav scrolled">
 		<div class="wrap nav-inner">
 			<a class="brand" href="/" aria-label="Goon Client home">
-				<img src="/assets/img/mark.svg" alt="" width="36" height="36">
-				<span class="wordmark">GOON <em>CLIENT</em></span>
+				<svg viewBox="0 0 173 32" aria-hidden="true"><use href="/assets/img/icons.svg#wordmark"/></svg>
 			</a>
+			<div class="nav-actions">
+				<a class="btn btn-ghost nav-gh" href="https://github.com/SynthetixCrypto/goon-client" aria-label="Goon Client on GitHub">
+					<svg class="i i-fill" viewBox="0 0 16 16" aria-hidden="true"><use href="/assets/img/icons.svg#i-github"/></svg>
+				</a>
+				<a class="btn btn-primary nav-dl" href="/#download" aria-label="Download">
+					<svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-download-01"/></svg>
+					<span>Download</span>
+				</a>
+			</div>
 		</div>
 	</header>
-	<main class="wrap notfound">
+
+	<main class="wrap lost">
+		<canvas class="field" data-cx="0.5" data-cy="0.45" data-reach="0.45" aria-hidden="true"></canvas>
 		<div>
-			<img src="/assets/img/mark.svg" alt="" width="84" height="84">
-			<h1>4<em>0</em>4</h1>
+			<svg class="big-g" viewBox="0 0 62 62" aria-hidden="true"><use href="/assets/img/icons.svg#g-mark"/></svg>
+			<h1>Page not found</h1>
 			<p>This page wandered off into the Nether. Here's the way home.</p>
-			<a class="btn btn-primary" href="/">Back to Goon Client</a>
+			<a class="btn btn-lg btn-primary" href="/">
+				<svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow-right"/></svg>
+				Back to Goon Client
+			</a>
 		</div>
 	</main>
+
+	<script src="/assets/js/site.js?v=2.0.0" defer></script>
 </body>
 </html>

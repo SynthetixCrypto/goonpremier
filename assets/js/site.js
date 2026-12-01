@@ -1,213 +1,379 @@
-// Goon Client site: nav, screenshot tabs, themes and scroll reveals. No tracking, no dependencies.
+// Goon Client site: navbar, download buttons, the launcher's dot field, the bundle picker illustration,
+// the setup-step parts and the package list.
+// No tracking, no cookies, no dependencies.
 (function () {
 	"use strict";
 
-	var root = document.documentElement;
+	var doc = document.documentElement;
+	var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-	function store(key, value) {
-		try {
-			if (value === undefined) {
-				return window.localStorage.getItem(key);
-			}
-			window.localStorage.setItem(key, value);
-		} catch (e) {
-			// Storage blocked (private window etc.): the page still works, it just won't remember
-		}
-		return null;
-	}
-
-	// ---------- Nav ----------
-	var nav = document.getElementById("nav");
-	var toggle = document.getElementById("nav-toggle");
-
+	// ---------- Navbar hairline once the page moves ----------
+	var nav = document.querySelector(".nav");
 	function onScroll() {
-		if (nav) nav.classList.toggle("scrolled", window.scrollY > 12);
+		if (nav) nav.classList.toggle("scrolled", window.scrollY > 8);
 	}
-
 	window.addEventListener("scroll", onScroll, { passive: true });
 	onScroll();
 
-	if (toggle && nav) {
-		toggle.addEventListener("click", function () {
-			var open = nav.classList.toggle("open");
-			toggle.setAttribute("aria-expanded", open ? "true" : "false");
-			toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-		});
-		nav.querySelectorAll(".nav-links a").forEach(function (link) {
-			link.addEventListener("click", function () {
-				nav.classList.remove("open");
-				toggle.setAttribute("aria-expanded", "false");
-				toggle.setAttribute("aria-label", "Open menu");
+	// ---------- Download buttons: lead with the visitor's OS ----------
+	function detectOS() {
+		var uaData = navigator.userAgentData;
+		var platform = ((uaData && uaData.platform) || navigator.platform || "").toLowerCase();
+		var ua = navigator.userAgent.toLowerCase();
+		if (/iphone|ipad|ipod|android/.test(ua)) return "mobile";
+		if (platform.indexOf("mac") > -1 || /mac os x/.test(ua)) return "mac";
+		if (platform.indexOf("win") > -1 || /windows/.test(ua)) return "windows";
+		if (/linux|cros|x11/.test(platform + " " + ua)) return "linux";
+		return "windows";
+	}
+
+	var os = detectOS();
+	document.querySelectorAll("[data-downloads]").forEach(function (group) {
+		var win = group.querySelector('[data-os="windows"]');
+		var mac = group.querySelector('[data-os="mac"]');
+		if (!win || !mac) return;
+		if (os === "mac") {
+			group.insertBefore(mac, win);
+			mac.classList.add("btn-primary");
+			win.classList.remove("btn-primary");
+		}
+	});
+	document.querySelectorAll("[data-os-note]").forEach(function (note) {
+		if (os === "linux") {
+			note.textContent = "Linux isn't supported yet. Goon Client runs on Windows and macOS.";
+			note.hidden = false;
+		} else if (os === "mobile") {
+			note.textContent = "Goon Client is a desktop app. Open this page on your Windows PC or Mac to download it.";
+			note.hidden = false;
+		}
+	});
+
+	// ---------- The launcher's dot field (onboarding ParallaxGrid) ----------
+	// Same numbers as the app: 26px lattice, 1.6px dots, 14px drift toward the cursor, 0.7 peak alpha.
+	var SPACING = 26, DOT = 1.6, DRIFT = 14, PEAK = 0.7, STEP = 0.12;
+	var pointer = { x: 0, y: 0 };
+	var fields = [];
+
+	window.addEventListener("pointermove", function (e) {
+		pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+		pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
+		fields.forEach(function (f) { f.wake(); });
+	}, { passive: true });
+
+	function Field(canvas) {
+		var ctx = canvas.getContext("2d");
+		var cur = { x: 0, y: 0 };
+		var w = 0, h = 0, dpr = 1, raf = 0, visible = true;
+		var cx = parseFloat(canvas.getAttribute("data-cx") || "0.5");
+		var cy = parseFloat(canvas.getAttribute("data-cy") || "0.5");
+		var reachScale = parseFloat(canvas.getAttribute("data-reach") || "0.5");
+
+		function size() {
+			var rect = canvas.getBoundingClientRect();
+			dpr = Math.min(window.devicePixelRatio || 1, 2);
+			w = rect.width; h = rect.height;
+			canvas.width = Math.round(w * dpr);
+			canvas.height = Math.round(h * dpr);
+			draw();
+		}
+
+		function draw() {
+			if (!w || !h) return;
+			ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+			ctx.clearRect(0, 0, w, h);
+			var midX = w * cx, midY = h * cy;
+			var reach = Math.max(w, h) * reachScale;
+			var ox = cur.x * DRIFT, oy = cur.y * DRIFT;
+			var startX = midX - Math.ceil(midX / SPACING) * SPACING - SPACING;
+			var startY = midY - Math.ceil(midY / SPACING) * SPACING - SPACING;
+			for (var y = startY; y < h + SPACING; y += SPACING) {
+				for (var x = startX; x < w + SPACING; x += SPACING) {
+					var falloff = 1 - Math.min(Math.hypot(x - midX, y - midY) / reach, 1);
+					if (falloff <= 0) continue;
+					ctx.fillStyle = "rgba(117,120,131," + (PEAK * falloff * falloff).toFixed(3) + ")";
+					ctx.beginPath();
+					ctx.arc(x + ox, y + oy, DOT, 0, 6.2832);
+					ctx.fill();
+				}
+			}
+		}
+
+		function tick() {
+			raf = 0;
+			var dx = pointer.x - cur.x, dy = pointer.y - cur.y;
+			if (Math.abs(dx) < 0.002 && Math.abs(dy) < 0.002) return;
+			cur.x += dx * STEP; cur.y += dy * STEP;
+			draw();
+			raf = requestAnimationFrame(tick);
+		}
+
+		this.wake = function () {
+			if (reduceMotion.matches || !visible || raf) return;
+			raf = requestAnimationFrame(tick);
+		};
+
+		if ("IntersectionObserver" in window) {
+			new IntersectionObserver(function (entries) {
+				visible = entries[0].isIntersecting;
+			}).observe(canvas);
+		}
+		if ("ResizeObserver" in window) {
+			new ResizeObserver(size).observe(canvas);
+		} else {
+			window.addEventListener("resize", size);
+		}
+		size();
+	}
+
+	document.querySelectorAll("canvas.field").forEach(function (canvas) {
+		if (canvas.getContext) fields.push(new Field(canvas));
+	});
+
+	// ---------- Bundle picker illustration ----------
+	// Package counts come from the current bundle lists; SkyBlock ships on 26.x and is off by default.
+	var VERSIONS = {
+		"1.8.9":   { loader: "Ornithe", counts: { Performance: 17, QoL: 53, HUD: 7, Utility: 15 } },
+		"1.21.1":  { loader: "Fabric", counts: { Performance: 44, QoL: 72, HUD: 16, Utility: 37 } },
+		"1.21.10": { loader: "Fabric", counts: { Performance: 43, QoL: 73, HUD: 15, Utility: 35 } },
+		"1.21.11": { loader: "Fabric", counts: { Performance: 45, QoL: 74, HUD: 15, Utility: 38 } },
+		"26.1.2":  { loader: "Fabric", counts: { Performance: 43, QoL: 70, HUD: 16, Utility: 39, SkyBlock: 22 } },
+		"26.2":    { loader: "Fabric", counts: { Performance: 44, QoL: 71, HUD: 16, Utility: 39, SkyBlock: 17 } },
+		"26.3":    { loader: "Fabric", counts: { Performance: 44, QoL: 70, HUD: 16, Utility: 37, SkyBlock: 13 } }
+	};
+
+	var picker = document.querySelector("[data-picker]");
+	if (picker) {
+		var seg = picker.querySelector(".seg");
+		var segButtons = Array.prototype.slice.call(picker.querySelectorAll(".seg button"));
+
+		function segEdges() {
+			var max = seg.scrollWidth - seg.clientWidth;
+			seg.classList.toggle("scrolls", max > 1);
+			seg.classList.toggle("at-start", seg.scrollLeft <= 1);
+			seg.classList.toggle("at-end", seg.scrollLeft >= max - 1);
+		}
+
+		// Scroll only the strip (scrollIntoView would also move the page)
+		function revealActive() {
+			var active = seg.querySelector('[aria-pressed="true"]');
+			if (!active) return;
+			var left = active.offsetLeft - seg.clientLeft;
+			var right = left + active.offsetWidth;
+			var max = seg.scrollWidth - seg.clientWidth;
+			var target = seg.scrollLeft;
+			if (left < seg.scrollLeft + 24) target = left - 24;
+			else if (right > seg.scrollLeft + seg.clientWidth - 24) target = right - seg.clientWidth + 24;
+			// Snap to the ends so the first and last versions never sit under the edge fade
+			if (target < 24) target = 0;
+			if (target > max - 24) target = max;
+			seg.scrollLeft = target;
+			segEdges();
+		}
+		seg.addEventListener("scroll", segEdges, { passive: true });
+		window.addEventListener("resize", revealActive);
+		// Poppins and JetBrains Mono change the strip's widths once they load
+		if (document.fonts && document.fonts.ready) document.fonts.ready.then(revealActive);
+		window.addEventListener("load", revealActive);
+		var rows = Array.prototype.slice.call(picker.querySelectorAll(".bundle-row"));
+		var loaderEl = picker.querySelector("[data-loader]");
+		var statusEl = picker.querySelector("[data-status]");
+		var trackEl = picker.querySelector(".track");
+		var fillEl = trackEl ? trackEl.querySelector("span") : null;
+		var playBtn = picker.querySelector(".play");
+		var playLabel = playBtn ? playBtn.querySelector("[data-play-label]") : null;
+		var choices = {};
+		var version = "26.3";
+		var running = false;
+		var timers = [];
+
+		function choicesFor(v) {
+			if (!choices[v]) {
+				choices[v] = {};
+				Object.keys(VERSIONS[v].counts).forEach(function (b) { choices[v][b] = b !== "SkyBlock"; });
+			}
+			return choices[v];
+		}
+
+		function idleStatus() {
+			var picks = choicesFor(version);
+			var names = Object.keys(picks);
+			var on = names.filter(function (b) { return picks[b]; }).length;
+			statusEl.innerHTML = on === 0
+				? "<strong>Nothing selected.</strong> Bundles can be changed later."
+				: "<strong>" + on + " of " + names.length + "</strong> selected. Bundles can be changed later.";
+		}
+
+		function render() {
+			var data = VERSIONS[version];
+			var picks = choicesFor(version);
+			segButtons.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === version ? "true" : "false"); });
+			if (loaderEl) loaderEl.textContent = "Minecraft " + version + " · " + data.loader;
+			rows.forEach(function (row) {
+				var name = row.getAttribute("data-bundle");
+				var count = data.counts[name];
+				row.hidden = count === undefined;
+				if (count === undefined) return;
+				var on = !!picks[name];
+				row.classList.toggle("is-on", on);
+				row.querySelector(".toggle").setAttribute("aria-checked", on ? "true" : "false");
+				row.querySelector("[data-count]").textContent = count + " packages";
 			});
+			if (playLabel) playLabel.textContent = "Play " + version;
+			if (!running) idleStatus();
+			revealActive();
+		}
+
+		segButtons.forEach(function (b, i) {
+			b.addEventListener("click", function () {
+				if (running) return;
+				version = b.getAttribute("data-v");
+				render();
+			});
+			b.addEventListener("keydown", function (e) {
+				var next = null;
+				if (e.key === "ArrowRight") next = segButtons[(i + 1) % segButtons.length];
+				if (e.key === "ArrowLeft") next = segButtons[(i - 1 + segButtons.length) % segButtons.length];
+				if (next) { e.preventDefault(); next.focus(); next.click(); }
+			});
+		});
+
+		rows.forEach(function (row) {
+			var toggle = row.querySelector(".toggle");
+			toggle.addEventListener("click", function () {
+				if (running) return;
+				var picks = choicesFor(version);
+				var name = row.getAttribute("data-bundle");
+				picks[name] = !picks[name];
+				render();
+			});
+		});
+
+		function stage(text, pct, delay) {
+			timers.push(setTimeout(function () {
+				statusEl.innerHTML = text;
+				if (fillEl) fillEl.style.transform = "scaleX(" + pct / 100 + ")";
+			}, delay));
+		}
+
+		if (playBtn) {
+			playBtn.addEventListener("click", function () {
+				if (running) return;
+				running = true;
+				var picks = choicesFor(version);
+				var on = Object.keys(picks).filter(function (b) { return picks[b]; }).length;
+				var quick = reduceMotion.matches ? 0.35 : 1;
+				playBtn.disabled = true;
+				playBtn.classList.add("busy");
+				picker.classList.add("is-running");
+				if (trackEl) trackEl.hidden = false;
+				if (fillEl) fillEl.style.transform = "scaleX(0)";
+				stage("<strong>Downloading</strong> Minecraft " + version, 34, 60);
+				stage(on ? "<strong>Installing</strong> " + on + (on === 1 ? " bundle" : " bundles") : "<strong>Setting up</strong> Goon Client", 78, 1100 * quick);
+				stage("<strong>Launching</strong> the game", 100, 2100 * quick);
+				timers.push(setTimeout(function () {
+					playBtn.classList.remove("busy");
+					if (playLabel) playLabel.textContent = "Playing";
+					statusEl.innerHTML = "<strong>In game.</strong> Have fun.";
+					if (trackEl) trackEl.hidden = true;
+				}, 3000 * quick));
+				timers.push(setTimeout(function () {
+					running = false;
+					playBtn.disabled = false;
+					picker.classList.remove("is-running");
+					render();
+				}, 5200 * quick));
+			});
+		}
+
+		render();
+	}
+
+	// ---------- Setup steps: the launcher parts work ----------
+	var signin = document.querySelector(".part-signin");
+	if (signin) {
+		var signinLabel = signin.querySelector("[data-signin-label]");
+		signin.addEventListener("click", function () {
+			if (signin.classList.contains("busy")) return;
+			if (signin.classList.contains("done")) {
+				signin.classList.remove("done");
+				signinLabel.textContent = "Add Account";
+				return;
+			}
+			signin.classList.add("busy");
+			signinLabel.textContent = "Signing in...";
+			setTimeout(function () {
+				signin.classList.remove("busy");
+				signin.classList.add("done");
+				signinLabel.textContent = "Signed in";
+			}, reduceMotion.matches ? 300 : 1300);
 		});
 	}
 
-	// ---------- Screenshot tabs ----------
-	var captions = {
-		hud: "<strong>In game.</strong> FPS and memory pills, Potions, Keybinds, Cooldowns and Inventory panels, a target card and automatic panel spacing and the glass hotbar.",
-		menu: "<strong>ClickGUI.</strong> Press Right Shift for one glass window with category tabs and icon cards. Options opens settings; Enabled switches the module; Ctrl+F searches.",
-		settings: "<strong>Settings.</strong> The HUD page: a card with a switch for every element, next to pages for the interface, themes and saved setups.",
-		module: "<strong>Module settings.</strong> Every module has its own panel of switches, sliders and option lists, with its shortcut key at the top.",
-		editor: "<strong>HUD editor.</strong> Drag panels anywhere and scroll to resize. Select one and all its settings sit right beside it.",
-		configs: "<strong>Configs.</strong> Save your setup, load a built-in one like Combatant, Survival, Builder or Boss run, undo if you change your mind, or link a setup to a world or server.",
-		title: "<strong>Main menu.</strong> The Goon mark, glass buttons over the animated background (or your own picture) and a compact tools dock.",
-		pause: "<strong>Pause menu.</strong> Back to the game, Goon Client, your Adventure Log and the usual options, plus what you've done this session.",
-		log: "<strong>Adventure Log.</strong> Press J for everything that happened in this world: deaths and what killed you, bosses, rare finds, advancements and trips.",
-		options: "<strong>Goon Options.</strong> A settings hub with cards for every page, a field-of-view slider and the low-resource preset."
-	};
-	var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
-	var viewer = document.getElementById("viewer");
-	var caption = document.getElementById("caption");
+	document.querySelectorAll('[data-part="toggle"] .toggle').forEach(function (t) {
+		t.addEventListener("click", function () {
+			var on = t.getAttribute("aria-checked") !== "true";
+			t.setAttribute("aria-checked", on ? "true" : "false");
+			t.closest(".bundle-row").classList.toggle("is-on", on);
+		});
+	});
 
-	function select(tab, focus) {
-		if (!viewer) return;
-		var shot = tab.getAttribute("data-shot");
-		tabs.forEach(function (t) {
+	var partPlay = document.querySelector('[data-part="play"]');
+	if (partPlay) {
+		var pBtn = partPlay.querySelector("button");
+		var pStatus = partPlay.querySelector("[data-part-status]");
+		var pFill = partPlay.querySelector(".track span");
+		pBtn.addEventListener("click", function () {
+			if (pBtn.disabled) return;
+			pBtn.disabled = true;
+			var k = reduceMotion.matches ? 0.35 : 1;
+			var steps = [["Downloading...", 0.35, 0], ["Installing bundles...", 0.8, 900], ["Launching...", 1, 1800], ["In game", 1, 2600]];
+			steps.forEach(function (st) {
+				setTimeout(function () {
+					pStatus.textContent = st[0];
+					pFill.style.transform = "scaleX(" + st[1] + ")";
+				}, st[2] * k);
+			});
+			setTimeout(function () {
+				pStatus.textContent = "Ready to play";
+				pFill.style.transform = "scaleX(0)";
+				pBtn.disabled = false;
+			}, 4200 * k);
+		});
+	}
+
+	// ---------- Package list tabs ----------
+	var pkTabs = Array.prototype.slice.call(document.querySelectorAll(".pk-tab"));
+	function selectPk(tab, focus) {
+		pkTabs.forEach(function (t) {
 			var on = t === tab;
 			t.setAttribute("aria-selected", on ? "true" : "false");
 			t.tabIndex = on ? 0 : -1;
+			var panel = document.getElementById(t.getAttribute("aria-controls"));
+			if (panel) {
+				if (on) panel.removeAttribute("data-hidden");
+				else panel.setAttribute("data-hidden", "");
+			}
 		});
-		viewer.querySelectorAll(".stage img").forEach(function (img) {
-			img.classList.toggle("active", img.getAttribute("data-shot") === shot);
-		});
-		viewer.setAttribute("aria-labelledby", tab.id);
-		if (caption) caption.innerHTML = captions[shot] || "";
-        showShots(selectedTheme);
-		if (focus) {
-			tab.focus();
-		}
+		if (focus) tab.focus();
 	}
-
-	tabs.forEach(function (tab, i) {
-		tab.tabIndex = tab.getAttribute("aria-selected") === "true" ? 0 : -1;
-		tab.addEventListener("click", function () {
-			select(tab, false);
-		});
+	pkTabs.forEach(function (tab, i) {
+		tab.addEventListener("click", function () { selectPk(tab, false); });
 		tab.addEventListener("keydown", function (e) {
+			var vertical = window.matchMedia("(min-width: 861px)").matches;
+			var nextKey = vertical ? "ArrowDown" : "ArrowRight";
+			var prevKey = vertical ? "ArrowUp" : "ArrowLeft";
 			var next = null;
-			if (e.key === "ArrowRight") {
-				next = tabs[(i + 1) % tabs.length];
-			} else if (e.key === "ArrowLeft") {
-				next = tabs[(i - 1 + tabs.length) % tabs.length];
-			} else if (e.key === "Home") {
-				next = tabs[0];
-			} else if (e.key === "End") {
-				next = tabs[tabs.length - 1];
-			}
-			if (next) {
-				e.preventDefault();
-				select(next, true);
-			}
+			if (e.key === nextKey) next = pkTabs[(i + 1) % pkTabs.length];
+			if (e.key === prevKey) next = pkTabs[(i - 1 + pkTabs.length) % pkTabs.length];
+			if (e.key === "Home") next = pkTabs[0];
+			if (e.key === "End") next = pkTabs[pkTabs.length - 1];
+			if (next) { e.preventDefault(); selectPk(next, true); }
 		});
 	});
 
-	// ---------- Themes (the client's sixteen); themed screenshots follow along ----------
-	var swatches = Array.prototype.slice.call(document.querySelectorAll(".swatch"));
-
-	// Themed screenshots exist once per theme: shot-hud-1600.webp (Noir), shot-hud-mint-1600.webp, ...
-	function shotFile(key, theme, size) {
-		var suffix = theme && theme !== "Noir" ? "-" + theme.toLowerCase() : "";
-		return "assets/img/shot-" + key + suffix + "-" + size + ".webp?v=0.18.3";
-	}
-
-    var selectedTheme = "Noir";
-    var themedImages = Array.prototype.slice.call(document.querySelectorAll("img[data-themed], img[data-theme-shot], img[data-launcher-shot]"));
-    var launcherPalettes = { Noir:"Noir", Sky:"Sky", Aurora:"Aurora", Violet:"Violet", Mint:"Mint", Amber:"Amber", Rose:"Rose", White:"White", Classic:"Sky", Azure:"Sky", Blue:"Sky", Legacy:"White", Purple:"Violet", Nitro:"Violet", Sunset:"Rose", Red:"Rose" };
-    function showShots(theme) {
-        selectedTheme = theme;
-        themedImages.forEach(function (img) {
-            var launcher = img.hasAttribute("data-launcher-shot");
-            var key = img.getAttribute("data-theme-shot") || img.getAttribute("data-shot");
-            var palette = launcherPalettes[theme] || "Sky";
-            var src = launcher ? "assets/img/launcher-" + palette.toLowerCase() + ".webp?v=0.18.3" : shotFile(key, theme, 1600);
-            var srcset = launcher ? "" : shotFile(key, theme, 800) + " 800w, " + src + " 1600w";
-            // Inactive tour images wait until their tab opens. Preserve the displayed image while loading.
-            var visible = launcher || img.classList.contains("active") || img.hasAttribute("data-theme-shot");
-            img.dataset.requestedSrc = src;
-            if (!visible || img.getAttribute("src") === src || img.dataset.loadingSrc === src) return;
-            img.dataset.loadingSrc = src;
-            var next = new Image();
-            next.sizes = img.sizes;
-            next.onload = function () {
-                if (img.dataset.loadingSrc === src) delete img.dataset.loadingSrc;
-                if (img.dataset.requestedSrc !== src) return;
-                if (srcset) img.srcset = srcset; else img.removeAttribute("srcset");
-                img.src = src;
-                if (launcher) img.alt = "Goon Client Launcher in the " + palette + " palette: Play, release notes and shortcuts";
-            };
-            next.onerror = function () { if (img.dataset.loadingSrc === src) delete img.dataset.loadingSrc; };
-            if (srcset) next.srcset = srcset;
-            next.src = src;
-        });
-    }
-
-	// Light accents (White, Mint, Classic...) get dark text on accent buttons
-	function onAccent(hex) {
-		var c = hex.trim().replace("#", "");
-		var channel = function (i) {
-			var v = parseInt(c.substr(i, 2), 16) / 255;
-			return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
-		};
-		var luminance = 0.2126 * channel(0) + 0.7152 * channel(2) + 0.0722 * channel(4);
-		// Choose whichever label has the higher contrast against this accent.
-        return (luminance + 0.05) / 0.05 >= 1.05 / (luminance + 0.05) ? "#000" : "#fff";
-	}
-
-	function applyTheme(swatch) {
-		var style = swatch.style;
-		root.style.setProperty("--a1", style.getPropertyValue("--s1"));
-		root.style.setProperty("--a2", style.getPropertyValue("--s2"));
-		root.style.setProperty("--on-accent", onAccent(style.getPropertyValue("--s1")));
-		swatches.forEach(function (s) {
-			s.setAttribute("aria-pressed", s === swatch ? "true" : "false");
-		});
-		var theme = swatch.getAttribute("data-theme");
-        document.querySelectorAll("img[data-brand]").forEach(function (img) {
-            img.src = "assets/img/mark-" + theme.toLowerCase() + ".svg?v=0.17.1";
-        });
-        showShots(theme);
-	}
-
-	swatches.forEach(function (swatch) {
-		swatch.addEventListener("click", function () {
-			applyTheme(swatch);
-			store("goon-theme", swatch.getAttribute("data-theme"));
-		});
-	});
-
-	var initial = swatches.find(function (s) { return s.getAttribute("aria-pressed") === "true"; });
-    if (initial) applyTheme(initial);
-	var saved = store("goon-theme");
-	if (saved) {
-		swatches.forEach(function (swatch) {
-			if (swatch.getAttribute("data-theme") === saved) {
-				applyTheme(swatch);
-			}
-		});
-	}
-
-	// ---------- Reveal on scroll ----------
-	var reveals = document.querySelectorAll(".reveal");
-	if ("IntersectionObserver" in window) {
-		var observer = new IntersectionObserver(function (entries) {
-			entries.forEach(function (entry) {
-				if (entry.isIntersecting) {
-					entry.target.classList.add("in");
-					observer.unobserve(entry.target);
-				}
-			});
-		}, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-		reveals.forEach(function (el) {
-			observer.observe(el);
-		});
-	} else {
-		reveals.forEach(function (el) {
-			el.classList.add("in");
-		});
-	}
-
-	// ---------- Footer year ----------
 	document.querySelectorAll("[data-year]").forEach(function (el) {
 		el.textContent = String(new Date().getFullYear());
 	});
+
+	doc.classList.add("ready");
 })();

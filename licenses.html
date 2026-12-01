@@ -3,84 +3,80 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Licenses and Credits | Goon Client</title>
-	<meta name="description" content="Goon Client license notices and contributor credits.">
-	<meta name="theme-color" content="#08090c">
+	<title>Licenses | Goon Client</title>
+	<meta name="description" content="Goon Client license and third-party notices.">
+	<meta name="theme-color" content="#11171c">
 	<link rel="canonical" href="https://goonnation.xyz/licenses.html">
-	<link rel="icon" type="image/svg+xml" href="assets/img/mark.svg?v=0.17.1">
-	<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon.png?v=0.17.1">
-	<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-	<meta property="og:type" content="article">
-	<meta property="og:site_name" content="Goon Nation">
-	<meta property="og:title" content="Goon Client: licenses and credits">
-	<meta property="og:description" content="License notices and credits for Goon Client.">
-	<meta property="og:image" content="https://goonnation.xyz/assets/img/og.jpg">
-	<link rel="stylesheet" href="assets/css/site.css?v=0.18.3">
+	<link rel="icon" type="image/svg+xml" href="assets/img/goon-mark.svg">
+	<link rel="icon" href="favicon.ico" sizes="any">
+	<link rel="apple-touch-icon" href="assets/img/launcher-icon-512.png">
+	<link rel="stylesheet" href="assets/css/site.css?v=2.0.0">
 	<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 	<a class="skip" href="#main">Skip to content</a>
 
-	<header class="nav" id="nav">
+	<header class="nav">
 		<div class="wrap nav-inner">
 			<a class="brand" href="./" aria-label="Goon Client home">
-				<img data-brand src="assets/img/mark.svg?v=0.17.1" alt="" width="36" height="36">
-				<span class="wordmark">GOON <em>CLIENT</em></span>
+				<svg viewBox="0 0 173 32" aria-hidden="true"><use href="assets/img/icons.svg#wordmark"/></svg>
 			</a>
-			<ul class="nav-links" id="nav-links">
-				<li><a href="./#hud">HUD</a></li>
-				<li><a href="./#features">Features</a></li>
-				<li><a href="./#themes">Themes</a></li>
-				<li><a href="./#screenshots">Screenshots</a></li>
-				<li><a href="./#launcher">Launcher</a></li>
-				<li><a href="./#changelog">Changelog</a></li>
+			<ul class="nav-links">
+				<li><a href="./#how">How it works</a></li>
+				<li><a href="./#bundles">Bundles</a></li>
+				<li><a href="./#versions">Versions</a></li>
 				<li><a href="./#faq">FAQ</a></li>
 			</ul>
-			<a class="btn btn-primary" href="./#download">Download</a>
-			<button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
-				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-			</button>
+			<div class="nav-actions">
+				<a class="btn btn-ghost nav-gh" href="https://github.com/SynthetixCrypto/goon-client" aria-label="Goon Client on GitHub">
+					<svg class="i i-fill" viewBox="0 0 16 16" aria-hidden="true"><use href="assets/img/icons.svg#i-github"/></svg>
+				</a>
+				<a class="btn btn-primary nav-dl" href="./#download" aria-label="Download">
+					<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg#i-download-01"/></svg>
+					<span>Download</span>
+				</a>
+			</div>
 		</div>
 	</header>
 
-		<main id="main" class="wrap">
+	<main id="main" class="wrap">
 		<article class="doc">
-			<h1>Licenses and credits</h1>
-			<p class="lede">Contributor credits and software notices for Goon Client.</p>
-			<section class="glass">
-				<h2>Goon Client</h2>
-				<p>Goon Client is licensed under GPL-3.0-only. Read the <a href="LICENSE.txt">license</a> and <a href="NOTICE.txt">component notices</a>.</p>
-			</section>
-			<section class="glass">
-				<h2>Combatant Client</h2>
-				<p>Parts of the HUD and glass interface are adapted from <a href="https://github.com/pivosos2007/combatant-client" target="_blank" rel="noopener">Combatant Client</a>, copyright 2026 pivosos2007, under GPL-3.0-only. The notices identify the adapted files and assets.</p>
-			</section>
-			<section class="glass">
-				<h2>Bundled components</h2>
-				<p>Bundled mods retain their original authors and licenses. Exact versions, project links and license identifiers are listed in BUNDLED_MODS.txt and goon-bundle.json inside the client jar. Fonts retain their accompanying license notices.</p>
-			</section>
-			<p><a href="./">Back to Goon Client</a></p>
+			<h1>Licenses</h1>
+			<p class="lede">Goon Client is free software. Here's what that covers and where the credits live.</p>
+
+			<h2>Goon Client</h2>
+			<p>The Goon Client launcher is licensed under the GNU General Public License, version 3. You can read the <a href="LICENSE.txt">full license</a>, and the source code is on <a href="https://github.com/SynthetixCrypto/goon-client">GitHub</a>. Credits and notices for the work Goon Client builds on are kept in its repositories.</p>
+
+			<h2>Bundled mods</h2>
+			<p>Every mod in a bundle keeps its original authors and its own license. The launcher downloads each one from its official source, and you can see who made a mod from its page in the launcher.</p>
+
+			<h2>Fonts on this site</h2>
+			<ul>
+				<li><strong>Poppins</strong>, under the <a href="assets/fonts/OFL-Poppins.txt">SIL Open Font License 1.1</a>.</li>
+				<li><strong>JetBrains Mono</strong>, under the <a href="assets/fonts/OFL-JetBrainsMono.txt">SIL Open Font License 1.1</a>.</li>
+			</ul>
+
+			<h2>Trademarks</h2>
+			<p>Minecraft is a trademark of Mojang Synergies AB. Goon Client is not affiliated with, endorsed by or sponsored by Mojang or Microsoft.</p>
 		</article>
 	</main>
 
-	<footer>
-		<div class="wrap">
-			<div class="foot">
-				<a class="brand" href="./">
-					<img data-brand src="assets/img/mark.svg?v=0.17.1" alt="" width="36" height="36">
-				<span class="wordmark">GOON <em>CLIENT</em></span>
-				</a>
-				<nav class="foot-links" aria-label="Footer">
-					<a href="./#features">Features</a>
-					<a href="./#changelog">Changelog</a>
-					<a href="privacy.html">Privacy and sign-in</a>
-					<a href="./#download">Download</a>
-				</nav>
-			</div>
-			<p class="legal">&copy; <span data-year>2026</span> Goon Nation. NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT. Minecraft is a trademark of Mojang AB. Mods in the pack belong to their authors and are downloaded from Modrinth.</p>
+	<footer class="footer">
+		<div class="wrap footer-inner">
+			<a class="brand" href="./" aria-label="Goon Client home">
+				<svg viewBox="0 0 173 32" aria-hidden="true"><use href="assets/img/icons.svg#wordmark"/></svg>
+			</a>
+			<ul class="footer-links">
+				<li><a href="https://github.com/SynthetixCrypto/goon-client">Source on GitHub</a></li>
+				<li><a href="https://github.com/SynthetixCrypto/goon-client/releases">Releases</a></li>
+				<li><a href="privacy.html">Privacy</a></li>
+				<li><a href="https://synthetixcrypto.github.io/goon-data/legal/terms">Terms</a></li>
+				<li><a href="licenses.html" aria-current="page">Licenses</a></li>
+			</ul>
+			<p class="footer-legal">© <span data-year>2026</span> Goon Client. Made by friends, for playing with friends. Not affiliated with Mojang or Microsoft.</p>
 		</div>
 	</footer>
 
-	<script src="assets/js/site.js?v=0.18.3-final" defer></script>
+	<script src="assets/js/site.js?v=2.0.0" defer></script>
 </body>
 </html>

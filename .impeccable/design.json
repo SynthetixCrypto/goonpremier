@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T00:00:00Z",
+  "title": "Design System: Goon Client",
+  "extensions": {
+    "colorMeta": {
+      "goon-pink": { "role": "primary", "displayName": "G Mark Pink", "canonical": "#e16b78", "tonalRamp": ["#3a1419", "#5e2129", "#86303b", "#b0434f", "#e16b78", "#ec8b96", "#f3a7b0", "#fbe2e5"] },
+      "goon-pink-hover": { "role": "primary", "displayName": "Pink Lift", "canonical": "#ec8b96", "tonalRamp": ["#3a1419", "#5e2129", "#86303b", "#b0434f", "#e16b78", "#ec8b96", "#f3a7b0", "#fbe2e5"] },
+      "goon-ink": { "role": "primary", "displayName": "Night Ink", "canonical": "#161e36", "tonalRamp": ["#0b0f1c", "#161e36", "#232d4c", "#343f63", "#4b567c", "#687296", "#9199b6", "#c5cade"] },
+      "page": { "role": "neutral", "displayName": "Page", "canonical": "#11171c", "tonalRamp": ["#0b0f13", "#11171c", "#151c22", "#1a2229", "#1e262b", "#252d32", "#2a343c", "#36424b"] },
+      "elevated": { "role": "neutral", "displayName": "Elevated", "canonical": "#151c22", "tonalRamp": ["#0b0f13", "#11171c", "#151c22", "#1a2229", "#1e262b", "#252d32", "#2a343c", "#36424b"] },
+      "card": { "role": "neutral", "displayName": "Card", "canonical": "#1a2229", "tonalRamp": ["#0b0f13", "#11171c", "#151c22", "#1a2229", "#1e262b", "#252d32", "#2a343c", "#36424b"] },
+      "component": { "role": "neutral", "displayName": "Component", "canonical": "#1e262b", "tonalRamp": ["#0b0f13", "#11171c", "#151c22", "#1a2229", "#1e262b", "#252d32", "#2a343c", "#36424b"] },
+      "component-hover": { "role": "neutral", "displayName": "Component Hover", "canonical": "#252d32", "tonalRamp": ["#0b0f13", "#11171c", "#151c22", "#1a2229", "#1e262b", "#252d32", "#2a343c", "#36424b"] },
+      "line": { "role": "neutral", "displayName": "Hairline", "canonical": "rgba(255, 255, 255, .10)" },
+      "line-strong": { "role": "neutral", "displayName": "Strong Hairline", "canonical": "rgba(255, 255, 255, .17)" },
+      "text": { "role": "neutral", "displayName": "Lavender White", "canonical": "#d5dbff", "tonalRamp": ["#2b2f45", "#454b6b", "#636a8f", "#8f93a3", "#b9bfdf", "#d5dbff", "#eef0ff", "#ffffff"] },
+      "heading": { "role": "neutral", "displayName": "Heading White", "canonical": "#eef0ff", "tonalRamp": ["#2b2f45", "#454b6b", "#636a8f", "#8f93a3", "#b9bfdf", "#d5dbff", "#eef0ff", "#ffffff"] },
+      "text-secondary": { "role": "neutral", "displayName": "Slate Secondary", "canonical": "#8f93a3", "tonalRamp": ["#22242b", "#3a3d47", "#575a66", "#757883", "#8f93a3", "#a9adbb", "#c4c7d2", "#e1e3ea"] },
+      "text-tertiary": { "role": "neutral", "displayName": "Slate As Shipped", "canonical": "#757883", "tonalRamp": ["#22242b", "#3a3d47", "#575a66", "#757883", "#8f93a3", "#a9adbb", "#c4c7d2", "#e1e3ea"] },
+      "doc-body": { "role": "neutral", "displayName": "Document Body", "canonical": "#b9bfdf", "tonalRamp": ["#2b2f45", "#454b6b", "#636a8f", "#8f93a3", "#b9bfdf", "#d5dbff", "#eef0ff", "#ffffff"] },
+      "warn": { "role": "tertiary", "displayName": "Caution Amber", "canonical": "#f0b45a", "tonalRamp": ["#3a2709", "#5f4012", "#875d1d", "#b3802e", "#f0b45a", "#f4c67f", "#f8d9a8", "#fcefd8"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero h1 only, max 11ch, with the write-on reveal. Document and 404 h1s use the same weight and tracking at smaller clamps." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles; the closing download headline steps up to clamp(36px, 4.6vw, 60px)." },
+      "title": { "displayName": "Title", "purpose": "Setup steps, feature titles, package panel and document h2 (20 to 24px)." },
+      "body": { "displayName": "Body", "purpose": "Default copy in lavender white." },
+      "lead": { "displayName": "Lead", "purpose": "Paragraphs under section heads, the closer and the 404, in slate secondary (hero sub is 19px)." },
+      "label": { "displayName": "Label", "purpose": "Buttons, nav links, bundle names, captions and table headers (12 to 14px, 500 to 600)." },
+      "mono": { "displayName": "Mono", "purpose": "Version strings only: segmented version options and the versions table column; inline code." }
+    },
+    "shadows": [
+      { "name": "window-lift", "value": "0 40px 80px -30px rgba(0, 0, 0, .75), 0 12px 28px -12px rgba(0, 0, 0, .55)", "purpose": "The launcher window illustration only." },
+      { "name": "segment-selected", "value": "0 1px 2px rgba(0, 0, 0, .4)", "purpose": "Active option in the segmented control." },
+      { "name": "nav-glass", "value": "backdrop-filter: blur(14px) saturate(1.2); background: rgba(17, 23, 28, .86)", "purpose": "Sticky navbar; a hairline bottom border appears once scrolled." },
+      { "name": "focus-ring", "value": "outline: 2px solid #e16b78; outline-offset: 3px", "purpose": "Every focus-visible state." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(.16, 1, .3, 1)", "purpose": "Toggle handle, button press, FAQ chevron." },
+      { "name": "control-state", "value": "150ms to 200ms", "purpose": "Color, fill and border changes on buttons, links, tabs, rows, toggles (toggle 180ms)." },
+      { "name": "write-on", "value": "1700ms cubic-bezier(.45, 0, .55, 1); mask linear-gradient(90deg, #000 calc(var(--write) - 12%), transparent var(--write)), --write 0% to 112%", "purpose": "The launcher welcome-screen reveal on the hero h1. The single authored entrance; off under reduced motion." },
+      { "name": "dot-field", "value": "26px lattice, 1.6px dots, 14px drift, 0.7 peak alpha, 0.12 easing step, rgb(117,120,131)", "purpose": "Canvas port of the launcher's ParallaxGrid behind the hero and 404; still under reduced motion." },
+      { "name": "progress", "value": "transform scaleX .3s linear", "purpose": "Progress track fill during simulated installs." },
+      { "name": "spin", "value": ".9s linear infinite", "purpose": "Loading icon inside busy buttons." }
+    ],
+    "breakpoints": [
+      { "name": "stack-hero", "value": "1020px" },
+      { "name": "tablet", "value": "860px" },
+      { "name": "phone", "value": "560px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The download and Play action: G Mark Pink with Night Ink.",
+      "html": "<button class=\"ds-btn ds-btn-primary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3\"/></svg>Download</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 14px; border: 1px solid rgba(255,255,255,.10); border-radius: 8px; background: #1e262b; color: #d5dbff; font: 500 14px/1.2 Poppins, system-ui, sans-serif; cursor: pointer; transition: background-color .16s, border-color .16s, transform .16s cubic-bezier(.16,1,.3,1); } .ds-btn-primary { background: #e16b78; border-color: #e16b78; color: #161e36; font-weight: 600; } .ds-btn-primary:hover { background: #ec8b96; border-color: #ec8b96; } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid #e16b78; outline-offset: 3px; }"
+    },
+    {
+      "name": "Large Primary Button",
+      "kind": "button",
+      "refersTo": "button-large",
+      "description": "Hero download and the picker's Play: 52px tall, 10px radius, 17px type.",
+      "html": "<button class=\"ds-btn-lg\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 4l14 8-14 8z\"/></svg>Play</button>",
+      "css": ".ds-btn-lg { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 28px; border: 1px solid #e16b78; border-radius: 10px; background: #e16b78; color: #161e36; font: 600 17px/1.2 Poppins, system-ui, sans-serif; cursor: pointer; transition: background-color .16s, transform .16s cubic-bezier(.16,1,.3,1); } .ds-btn-lg:hover { background: #ec8b96; border-color: #ec8b96; } .ds-btn-lg:active { transform: translateY(1px); } .ds-btn-lg:focus-visible { outline: 2px solid #e16b78; outline-offset: 3px; }"
+    },
+    {
+      "name": "Default Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Secondary actions such as the other-OS download.",
+      "html": "<button class=\"ds-btn-default\">Download for macOS</button>",
+      "css": ".ds-btn-default { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 14px; border: 1px solid rgba(255,255,255,.10); border-radius: 8px; background: #1e262b; color: #d5dbff; font: 500 14px/1.2 Poppins, system-ui, sans-serif; cursor: pointer; transition: background-color .16s, border-color .16s; } .ds-btn-default:hover { background: #252d32; border-color: rgba(255,255,255,.17); } .ds-btn-default:focus-visible { outline: 2px solid #e16b78; outline-offset: 3px; }"
+    },
+    {
+      "name": "Toggle",
+      "kind": "custom",
+      "refersTo": "toggle",
+      "description": "The launcher switch, 40x22, handle slides 18px in 180ms.",
+      "html": "<button class=\"ds-toggle\" role=\"switch\" aria-checked=\"true\" aria-label=\"Performance\"></button> <button class=\"ds-toggle\" role=\"switch\" aria-checked=\"false\" aria-label=\"SkyBlock\"></button>",
+      "css": ".ds-toggle { position: relative; width: 40px; height: 22px; padding: 0; border: 1px solid rgba(255,255,255,.17); border-radius: 11px; background: #1e262b; cursor: pointer; transition: background-color .18s, border-color .18s; } .ds-toggle::after { content: \"\"; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 8px; background: #757883; transition: transform .18s cubic-bezier(.16,1,.3,1), background-color .18s; } .ds-toggle[aria-checked=\"true\"] { background: #e16b78; border-color: #e16b78; } .ds-toggle[aria-checked=\"true\"]::after { transform: translateX(18px); background: #161e36; } .ds-toggle:focus-visible { outline: 2px solid #e16b78; outline-offset: 3px; }"
+    },
+    {
+      "name": "Segmented Version Control",
+      "kind": "chip",
+      "refersTo": "segmented-control",
+      "description": "Minecraft version picker: 36px track, 30px mono options.",
+      "html": "<div class=\"ds-seg\" role=\"group\" aria-label=\"Minecraft version\"><button aria-pressed=\"true\">26.3</button><button aria-pressed=\"false\">26.2</button><button aria-pressed=\"false\">1.21.11</button><button aria-pressed=\"false\">1.8.9</button></div>",
+      "css": ".ds-seg { display: flex; gap: 2px; padding: 3px; border-radius: 9px; background: #11171c; border: 1px solid rgba(255,255,255,.10); } .ds-seg button { flex: 1 0 auto; height: 30px; padding: 0 10px; border: 0; border-radius: 6px; background: transparent; color: #8f93a3; font: 500 12px/1 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color .18s, color .18s; } .ds-seg button:hover { color: #d5dbff; } .ds-seg button[aria-pressed=\"true\"] { background: #252d32; color: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.4); } .ds-seg button:focus-visible { outline: 2px solid #e16b78; outline-offset: 3px; }"
+    },
+    {
+      "name": "Bundle Row",
+      "kind": "card",
+      "refersTo": "bundle-row",
+      "description": "Signature launcher row: icon well, name and description, toggle. Pink-edged when on.",
+      "html": "<div class=\"ds-row ds-on\"><span class=\"ds-ico\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 2l9 5v10l-9 5-9-5V7z\"/></svg></span><span><span class=\"ds-name\">Performance</span><br><span class=\"ds-desc\">Smoother frames, shaders</span></span><span class=\"ds-sw\"></span></div>",
+      "css": ".ds-row { display: grid; grid-template-columns: 36px minmax(0,1fr) auto; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; background: #1a2229; border: 1px solid rgba(255,255,255,.10); font-family: Poppins, system-ui, sans-serif; color: #d5dbff; transition: border-color .2s; } .ds-row.ds-on { border-color: rgba(225,107,120,.32); } .ds-ico { width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center; background: #1e262b; color: #8f93a3; } .ds-on .ds-ico { background: rgba(225,107,120,.16); color: #e16b78; } .ds-name { font-size: 14px; font-weight: 600; } .ds-desc { font-size: 12px; color: #8f93a3; } .ds-sw { width: 40px; height: 22px; border-radius: 11px; background: #e16b78; position: relative; } .ds-sw::after { content: \"\"; position: absolute; top: 3px; left: 21px; width: 16px; height: 16px; border-radius: 8px; background: #161e36; }"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Bundle names in the versions table; SkyBlock takes the pink tint.",
+      "html": "<span class=\"ds-chip\">Performance</span> <span class=\"ds-chip ds-chip-sb\">SkyBlock</span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; height: 24px; padding: 0 9px; border-radius: 6px; background: #1e262b; color: #d5dbff; font: 500 12px/1 Poppins, system-ui, sans-serif; } .ds-chip-sb { background: rgba(225,107,120,.16); color: #f3a7b0; }"
+    },
+    {
+      "name": "Navbar",
+      "kind": "nav",
+      "refersTo": "navbar",
+      "description": "Sticky 80px launcher navbar on translucent page with blur.",
+      "html": "<nav class=\"ds-nav\"><strong class=\"ds-brand\"><span>G</span>oon Client</strong><a href=\"#\">Bundles</a><a href=\"#\">Versions</a><a href=\"#\">FAQ</a><button class=\"ds-dl\">Download</button></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 4px; height: 80px; padding: 0 24px; background: rgba(17,23,28,.86); backdrop-filter: blur(14px) saturate(1.2); border-bottom: 1px solid rgba(255,255,255,.10); font-family: Poppins, system-ui, sans-serif; } .ds-brand { margin-right: auto; color: #d5dbff; font-weight: 700; } .ds-brand span { color: #e16b78; } .ds-nav a { padding: 7px 12px; border-radius: 8px; color: #8f93a3; font-size: 14px; font-weight: 500; text-decoration: none; transition: color .15s, background-color .15s; } .ds-nav a:hover { color: #d5dbff; background: rgba(255,255,255,.05); } .ds-nav a:focus-visible, .ds-dl:focus-visible { outline: 2px solid #e16b78; outline-offset: 3px; } .ds-dl { margin-left: 12px; min-height: 36px; padding: 6px 14px; border: 0; border-radius: 8px; background: #e16b78; color: #161e36; font: 600 14px/1.2 Poppins, sans-serif; cursor: pointer; } .ds-dl:hover { background: #ec8b96; }"
+    },
+    {
+      "name": "Progress Track",
+      "kind": "custom",
+      "refersTo": "progress-track",
+      "description": "6px install progress with a pink fill scaling from the left.",
+      "html": "<div class=\"ds-status\"><strong>Installing Performance</strong> 3 of 5<div class=\"ds-track\"><span></span></div></div>",
+      "css": ".ds-status { font: 400 12px/1.4 Poppins, system-ui, sans-serif; color: #8f93a3; } .ds-status strong { color: #d5dbff; font-weight: 600; } .ds-track { height: 6px; margin-top: 8px; width: 240px; border-radius: 3px; background: #1e262b; overflow: hidden; } .ds-track span { display: block; height: 100%; border-radius: 3px; background: #e16b78; transform: scaleX(.6); transform-origin: left center; transition: transform .3s linear; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Launcher's Front Door",
+    "overview": "The site is assembled from the Goon Client launcher's own parts: its \"Dark\" theme surfaces, its Poppins type, its toggles, segmented version control, progress track, 80px navbar and icon set. A visitor should recognise the app before they install it. Nothing here is a marketing skin over the product; where the page needs proof, it shows a live, labelled reconstruction of a launcher screen rather than a picture of one.\n\nDensity is calm and app-like: dark tonal layers separated by 10% white hairlines, one pink accent taken from the G mark, and type that does the work without decoration. Motion is limited to what the launcher itself does: the welcome-screen write-on of the headline, the cursor-following dot field, and the small state transitions of real controls. The site rejects the generic gamer landing page: no neon, no glow, no hero screenshot in a laptop frame.",
+    "keyCharacteristics": [
+      "Launcher \"Dark\" palette, tonal layering from page to component, 10% white hairlines.",
+      "One accent: the G mark pink, always carrying dark ink, never white text.",
+      "Poppins 400 to 700 for everything; JetBrains Mono only for version strings.",
+      "Controls reproduce launcher dimensions exactly (40x22 toggle, 36px segmented control, 80px navbar).",
+      "Proof is interactive reconstruction of launcher UI, never fabricated screenshots or numbers."
+    ],
+    "rules": [
+      { "name": "The Dark Ink Rule", "body": "Anything filled with G Mark Pink carries Night Ink. White on pink is never used; hover lightens the pink so the pairing keeps its contrast.", "section": "colors" },
+      { "name": "The One Accent Rule", "body": "Pink is the only chromatic accent. Loader dots (Fabric, Ornithe) and the caution amber are data and status colors, not decoration.", "section": "colors" },
+      { "name": "The Lifted Secondary Rule", "body": "Secondary text uses the lifted slate. The launcher's shipped slate stays on non-text marks.", "section": "colors" },
+      { "name": "The Version-Only Mono Rule", "body": "JetBrains Mono appears only where a version string or code is shown. Labels, numbers in prose and counts stay in Poppins.", "section": "typography" },
+      { "name": "The No Uppercase Rule", "body": "Type is sentence case throughout; there is no tracked uppercase label tier.", "section": "typography" },
+      { "name": "The Tone Before Shadow Rule", "body": "Separate surfaces with a tonal step and a hairline. A soft shadow appears only on a launcher window or a launcher control that casts one in the app.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do build new surfaces from launcher parts: page/elevated/card/component steps, 10% hairlines, the toggle, segmented control, bundle row and progress track at their launcher dimensions.",
+      "Do put Night Ink (#161e36) on every pink fill and lighten to #ec8b96 on hover.",
+      "Do use the lifted slate (#8f93a3) for secondary text and keep the shipped slate (#757883) on marks and decoration.",
+      "Do keep JetBrains Mono to version strings and code.",
+      "Do use icons from the launcher icon sprite at 2px stroke; draw the G mark in pink.",
+      "Do show proof as interactive, labelled reconstructions of launcher UI.",
+      "Do honour reduced motion: the write-on, dot-field drift and transitions all switch off."
+    ],
+    "donts": [
+      "Don't use neon, glow effects or a hero screenshot in a laptop or device frame.",
+      "Don't fabricate screenshots, download counts, FPS numbers, user counts or testimonials.",
+      "Don't name upstream projects anywhere on the site.",
+      "Don't put white text on pink or introduce a second accent hue.",
+      "Don't add authored entrance animations beyond the headline write-on.",
+      "Don't add tracked uppercase labels or eyebrow text above headings.",
+      "Don't lift ordinary cards with shadows; the window lift belongs to launcher windows."
+    ]
+  }
+}
