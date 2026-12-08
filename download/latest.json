@@ -1,9 +1,0 @@
-{
-    "version": "0.19.2",
-    "minecraft": "26.3",
-    "mrpack": "https://goonnation.xyz/download/GoonClient.mrpack?v=0.19.2",
-    "sha512": "b42eec49b27a3793ab7c53d0d1adcd2e1864c4a48151ae50ba03fbafd64e0dcef5fea70f9d57629bbbf62024bee48e7cc6a68c5583132ea7d91fd464930600ea",
-    "size": 30474177,
-    "minLauncher": "0.9.0",
-    "page": "https://goonnation.xyz/#download"
-}

@@ -1,631 +1,834 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Goon Client: pick your bundles, press Play</title>
-	<meta name="description" content="A free Minecraft: Java Edition launcher made by friends, for playing with friends. Pick ready-made mod bundles, press Play. For Windows and macOS.">
-	<meta name="theme-color" content="#0e1621">
-	<link rel="canonical" href="https://goonnation.xyz/">
-	<link rel="icon" type="image/svg+xml" href="assets/img/goon-mark.svg">
-	<link rel="icon" href="favicon.ico" sizes="any">
-	<link rel="apple-touch-icon" href="assets/img/launcher-icon-512.png">
-	<meta property="og:type" content="website">
-	<meta property="og:site_name" content="Goon Client">
-	<meta property="og:title" content="Goon Client">
-	<meta property="og:description" content="Pick your mod bundles, press Play. A free Minecraft launcher for Windows and macOS.">
-	<meta property="og:url" content="https://goonnation.xyz/">
-	<meta property="og:image" content="https://goonnation.xyz/assets/img/launcher-icon-512.png">
-	<meta name="twitter:card" content="summary">
-	<link rel="preload" href="assets/fonts/Poppins-Bold.ttf" as="font" type="font/ttf" crossorigin>
-	<link rel="preload" href="assets/fonts/Poppins-Light.ttf" as="font" type="font/ttf" crossorigin>
-	<link rel="preload" href="assets/fonts/Outfit-Bold.ttf" as="font" type="font/ttf" crossorigin>
-	<link rel="stylesheet" href="assets/css/site.css?v=2.4.0">
-	<script>document.documentElement.classList.add("js")</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goon Nation</title>
+<meta name="description" content="Official home of Goon Nation. Gated community for the superior. Est. March 20, 2025.">
+<meta name="theme-color" content="#0b0c0f">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://goonnation.xyz/">
+<meta property="og:title" content="Goon Nation">
+<meta property="og:description" content="Gated community for the superior. Est. March 20, 2025.">
+<meta property="og:image" content="https://goonnation.xyz/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body>
-	<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-	<header class="nav">
-		<div class="wrap nav-inner">
-			<a class="brand" href="./" aria-label="Goon Client home">
-				<svg viewBox="0 0 173 32" aria-hidden="true"><use href="assets/img/icons.svg?v=3#wordmark"/></svg>
-			</a>
-			<ul class="nav-links">
-				<li><a href="#tour"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-layout-top"/></svg>Tour</a></li>
-				<li><a href="#mods"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-layers-three-01"/></svg>Mods</a></li>
-				<li><a href="#how"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-play"/></svg>How it works</a></li>
-				<li><a href="#versions"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-cube-01"/></svg>Versions</a></li>
-				<li><a href="#faq"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-help-circle"/></svg>FAQ</a></li>
-			</ul>
-			<div class="nav-actions">
-				<a class="btn btn-ghost nav-gh" href="https://github.com/SynthetixCrypto/goon-client" aria-label="Goon Client on GitHub">
-					<svg class="i i-fill" viewBox="0 0 16 16" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-github"/></svg>
-				</a>
-				<a class="btn btn-primary nav-dl" href="#download" aria-label="Download">
-					<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-download-01"/></svg>
-					<span>Download</span>
-				</a>
-			</div>
-		</div>
-	</header>
+<header class="top">
+  <a class="brand" href="/" aria-label="Goon Nation home">
+    <img src="/assets/img/mark.png" alt="" width="32" height="32">
+    <span>Goon Nation</span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#tape">The tape</a>
+    <a href="#roster">Roster</a>
+    <a href="#signings">Signings</a>
+    <a href="#milestone">5,000</a>
+    <a href="#history">History</a>
+    <a href="#vc">Gen VC</a>
+    <a href="#awards">Awards</a>
+    <a href="#lexicon">Dictionary</a>
+    <a href="#goon">$GOON</a>
+    <a href="#roadmap">Roadmap</a>
+  </nav>
+</header>
 
-	<main id="main">
-		<section class="hero" id="download">
-			<div class="wrap hero-center">
-				<h1 class="in in-1"><span class="light">Pick your mods.</span> Press Play.</h1>
-				<p class="hero-sub in in-2">A Minecraft launcher made by friends, for playing with friends. Ready-made mod bundles that are <strong>free</strong>, <strong>open source</strong> and kept up to date for you.</p>
-				<div class="hero-cta in in-3">
-					<div class="dl" data-dl>
-						<a class="btn btn-lg btn-primary dl-main" href="https://github.com/SynthetixCrypto/goon-client/releases/latest" data-dl-main>
-							<svg class="i i-fill" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-windows"/></svg><span data-dl-label>Download for Windows</span>
-						</a>
-						<button type="button" class="btn btn-lg btn-primary dl-more" aria-label="More download options" aria-expanded="false" aria-controls="dl-menu-top">
-							<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-chevron-down"/></svg>
-						</button>
-						<ul class="dl-menu" id="dl-menu-top" hidden>
-							<li><a href="https://github.com/SynthetixCrypto/goon-client/releases/latest"><svg class="i i-fill" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-windows"/></svg><span>Windows<small>Installer</small></span></a></li>
-							<li><a href="https://github.com/SynthetixCrypto/goon-client/releases/latest"><svg class="i i-fill" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-apple"/></svg><span>macOS<small>Apple Silicon and Intel</small></span></a></li>
-							<li><a href="https://github.com/SynthetixCrypto/goon-client/releases"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-link-external-01"/></svg><span>All releases<small>Older versions and notes</small></span></a></li>
-						</ul>
-					</div>
-					<a class="btn btn-lg btn-outline" href="https://github.com/SynthetixCrypto/goon-client"><svg class="i i-fill" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-github"/></svg>View on GitHub</a>
-				</div>
-				<p class="hero-note in in-3">Windows and macOS (Apple Silicon and Intel). Needs <strong>Minecraft: Java Edition</strong>.</p>
-				<p class="os-note" data-os-note hidden></p>
-			</div>
-			<div class="stage in in-4">
-				<div class="stage-tilt" data-tilt>
-				<figure class="demo" data-picker>
-					<div class="win">
-						<div class="win-bar">
-							<svg class="mark" viewBox="0 0 62 62" aria-hidden="true"><use href="assets/img/icons.svg?v=3#g-mark"/></svg>
-							<span class="win-title">Goon Client</span>
-							<span class="win-account"><span class="av"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-users-01"/></svg></span><span>Signed in with Microsoft</span></span>
-						</div>
-						<div class="win-body">
-							<div class="win-head">
-								<p class="win-h">Choose your bundles</p>
-								<span class="loader" data-loader>Minecraft 26.3 · Fabric</span>
-							</div>
-							<div class="seg" role="group" aria-label="Minecraft version">
-								<button type="button" data-v="1.8.9" aria-pressed="false">1.8.9</button>
-								<button type="button" data-v="1.21.1" aria-pressed="false">1.21.1</button>
-								<button type="button" data-v="1.21.10" aria-pressed="false">1.21.10</button>
-								<button type="button" data-v="1.21.11" aria-pressed="false">1.21.11</button>
-								<button type="button" data-v="26.1.2" aria-pressed="false">26.1.2</button>
-								<button type="button" data-v="26.2" aria-pressed="false">26.2</button>
-								<button type="button" data-v="26.3" aria-pressed="true">26.3</button>
-							</div>
-							<ul class="bundle-list">
-								<li class="bundle-row is-on" data-bundle="Performance">
-									<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-rocket-02"/></svg></span>
-									<span><span class="bundle-name" id="b-perf">Performance</span><br><span class="bundle-desc">Smoother frames, shaders <span class="count-wrap"><span aria-hidden="true">·</span> <span data-count>44 packages</span></span></span></span>
-									<button type="button" class="toggle" role="switch" aria-checked="true" aria-labelledby="b-perf"></button>
-								</li>
-								<li class="bundle-row is-on" data-bundle="QoL">
-									<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-face-smile"/></svg></span>
-									<span><span class="bundle-name" id="b-qol">QoL</span><br><span class="bundle-desc">Small fixes and comforts <span class="count-wrap"><span aria-hidden="true">·</span> <span data-count>70 packages</span></span></span></span>
-									<button type="button" class="toggle" role="switch" aria-checked="true" aria-labelledby="b-qol"></button>
-								</li>
-								<li class="bundle-row is-on" data-bundle="HUD">
-									<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-layout-top"/></svg></span>
-									<span><span class="bundle-name" id="b-hud">HUD</span><br><span class="bundle-desc">Armor, hunger and info on screen <span class="count-wrap"><span aria-hidden="true">·</span> <span data-count>16 packages</span></span></span></span>
-									<button type="button" class="toggle" role="switch" aria-checked="true" aria-labelledby="b-hud"></button>
-								</li>
-								<li class="bundle-row is-on" data-bundle="Utility">
-									<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-sliders-04"/></svg></span>
-									<span><span class="bundle-name" id="b-util">Utility</span><br><span class="bundle-desc">Zoom, hitboxes, crash help <span class="count-wrap"><span aria-hidden="true">·</span> <span data-count>37 packages</span></span></span></span>
-									<button type="button" class="toggle" role="switch" aria-checked="true" aria-labelledby="b-util"></button>
-								</li>
-								<li class="bundle-row" data-bundle="SkyBlock">
-									<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-cube-01"/></svg></span>
-									<span>
-										<span class="bundle-name" id="b-sb">SkyBlock</span><br><span class="bundle-desc">For Hypixel SkyBlock <span class="count-wrap"><span aria-hidden="true">·</span> <span data-count>13 packages</span></span></span>
-										<span class="bundle-warn">Your FPS will be significantly worse with SkyBlock mods. Don't install unless you play Hypixel SkyBlock.</span>
-									</span>
-									<button type="button" class="toggle" role="switch" aria-checked="false" aria-labelledby="b-sb"></button>
-								</li>
-							</ul>
-							<div class="win-foot">
-								<div class="win-status">
-									<span data-status aria-live="polite"><strong>4 of 5</strong> selected. Bundles can be changed later.</span>
-									<div class="track" hidden><span></span></div>
-								</div>
-								<button type="button" class="btn btn-lg btn-primary play">
-									<svg class="i play-ico" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-play"/></svg>
-									<svg class="i spin" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-loading-02"/></svg>
-									<span data-play-label>Play 26.3</span>
-								</button>
-							</div>
-						</div>
-					</div>
-					<figcaption>
-						<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-info-circle"/></svg>
-						<span>An illustration of the launcher, not a screenshot. Try it: switch versions and flip bundles. Package counts are from the current bundle lists.</span>
-					</figcaption>
-				</figure>
-				</div>
-			</div>
-		</section>
+<main id="main">
 
-		<section class="section" id="tour">
-			<div class="wrap">
-				<div class="section-head center">
-					<h2>See what you're getting</h2>
-					<p>The launcher gets you in. This is what Goon Client looks like once you're there.</p>
-				</div>
-				<div class="tour-tabs" role="tablist" aria-label="Goon Client screens">
-					<button type="button" role="tab" class="tour-tab" id="tour-tab-menu" aria-controls="tour-menu" aria-selected="true"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-layout-top"/></svg><span>Main menu</span></button>
-					<button type="button" role="tab" class="tour-tab" id="tour-tab-config" aria-controls="tour-config" aria-selected="false" tabindex="-1"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-sliders-04"/></svg><span>Goon Config</span></button>
-					<button type="button" role="tab" class="tour-tab" id="tour-tab-loading" aria-controls="tour-loading" aria-selected="false" tabindex="-1"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-refresh-cw-01"/></svg><span>Loading screen</span></button>
-				</div>
-				<div class="tour-stage">
-					<div class="tour-frame">
-						<div class="tour-panel on" role="tabpanel" id="tour-menu" aria-labelledby="tour-tab-menu">
-							<div class="screen mm" aria-hidden="true">
-								<div class="world"></div>
-								<div class="mm-glow"></div>
-								<div class="mm-controls">
-									<span class="glass sq"><svg class="mi" aria-hidden="true"><use href="assets/img/icons.svg?v=3#m-minecraft-block"/></svg></span>
-									<span class="glass sq"><svg class="mi" aria-hidden="true"><use href="assets/img/icons.svg?v=3#m-maximize-02"/></svg></span>
-									<span class="glass sq danger"><svg class="mi" aria-hidden="true"><use href="assets/img/icons.svg?v=3#m-x-close"/></svg></span>
-								</div>
-								<div class="mm-center">
-									<img class="mm-logo" src="assets/img/client/menu-logo.svg" alt="">
-									<p class="mm-title">GOON CLIENT</p>
-									<div class="mm-buttons">
-										<span class="glass pill"><svg class="mi" aria-hidden="true"><use href="assets/img/icons.svg?v=3#m-user-01"/></svg>Singleplayer</span>
-										<span class="glass pill"><svg class="mi" aria-hidden="true"><use href="assets/img/icons.svg?v=3#m-users-01"/></svg>Multiplayer</span>
-										<span class="glass pill"><svg class="mi" aria-hidden="true"><use href="assets/img/icons.svg?v=3#m-globe-01"/></svg>Realms</span>
-										<div class="mm-row">
-											<span class="glass pill"><svg class="mi" aria-hidden="true"><use href="assets/img/icons.svg?v=3#m-settings-02"/></svg>Settings</span>
-											<span class="glass pill"><svg class="mi" aria-hidden="true"><use href="assets/img/icons.svg?v=3#m-settings-04"/></svg>Mods</span>
-										</div>
-									</div>
-								</div>
-								<div class="mm-foot">
-									<span class="mm-brand"><svg class="mm-g" viewBox="0 0 62 62"><use href="assets/img/icons.svg?v=3#g-mark"/></svg><b>GOON CLIENT</b><span>Fabric 26.3</span></span>
-									<span class="mm-copy">Copyright Mojang AB. Do not distribute!</span>
-								</div>
-							</div>
-							<p class="tour-cap">The game opens on Goon Client's own title screen: glass buttons over your blurred panorama, with quick buttons for the vanilla menu, fullscreen and quit.</p>
-						</div>
-						<div class="tour-panel" role="tabpanel" id="tour-config" aria-labelledby="tour-tab-config">
-							<div class="screen gc">
-								<div class="world dim" aria-hidden="true"></div>
-								<div class="gc-win">
-									<aside class="gc-side" aria-hidden="true">
-										<p class="gc-brand"><svg class="gc-g" viewBox="0 0 62 62"><use href="assets/img/icons.svg?v=3#g-mark"/></svg>Goon Config</p>
-										<span class="gc-item"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-layout-top"/></svg>Edit HUD</span>
-										<span class="gc-item"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-search-md"/></svg>Search</span>
-										<p class="gc-group">Mods &amp; Options</p>
-										<span class="gc-item on"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-sliders-04"/></svg>Mods</span>
-										<span class="gc-item"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-users-01"/></svg>Profiles</span>
-										<span class="gc-item"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-key-01"/></svg>Keybinds</span>
-										<p class="gc-group">Personalization</p>
-										<span class="gc-item"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-brush-01"/></svg>Themes</span>
-										<span class="gc-item"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-settings-01"/></svg>Preferences</span>
-										<p class="gc-group">Goon Config</p>
-										<span class="gc-item"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-info-circle"/></svg>Changelog and credits</span>
-									</aside>
-									<div class="gc-main">
-										<div class="gc-top" aria-hidden="true">
-											<span class="gc-nav"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-arrow-left"/></svg><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-arrow-right"/></svg></span>
-											<span class="gc-title">Mods</span>
-											<span class="gc-search"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-search-md"/></svg>Filter mods</span>
-											<span class="gc-close"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-x"/></svg></span>
-										</div>
-										<div class="gc-chips" role="group" aria-label="Mod categories"><button type="button" class="gc-chip on" data-filter="all" tabindex="-1">All</button><button type="button" class="gc-chip" data-filter="favorites" tabindex="-1">Favorites</button><button type="button" class="gc-chip" data-filter="hypixel" tabindex="-1">Hypixel</button><button type="button" class="gc-chip" data-filter="performance" tabindex="-1">Performance</button><button type="button" class="gc-chip" data-filter="visuals" tabindex="-1">Visuals</button><button type="button" class="gc-chip" data-filter="hud" tabindex="-1">HUD</button><button type="button" class="gc-chip" data-filter="utility" tabindex="-1">Utility</button><button type="button" class="gc-chip" data-filter="qol" tabindex="-1">Quality of Life</button><button type="button" class="gc-chip" data-filter="other" tabindex="-1">Other</button></div>
-										<div class="gc-grid">
-										<button type="button" class="gc-card on" data-cat="qol" aria-pressed="true" tabindex="-1">
-											<span class="gc-card-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-message-text-square-01"/></svg></span>
-											<span class="gc-card-name">Chatting</span>
-										</button>
-										<button type="button" class="gc-card on" data-cat="performance" aria-pressed="true" tabindex="-1">
-											<span class="gc-card-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-rocket-02"/></svg></span>
-											<span class="gc-card-name">Sodium</span>
-										</button>
-										<button type="button" class="gc-card on" data-cat="visuals" aria-pressed="true" tabindex="-1">
-											<span class="gc-card-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-brush-01"/></svg></span>
-											<span class="gc-card-name">Iris Shaders</span>
-										</button>
-										<button type="button" class="gc-card on" data-cat="hud" aria-pressed="true" tabindex="-1">
-											<span class="gc-card-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-layout-top"/></svg></span>
-											<span class="gc-card-name">AppleSkin</span>
-										</button>
-										<button type="button" class="gc-card on" data-cat="utility" aria-pressed="true" tabindex="-1">
-											<span class="gc-card-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-search-md"/></svg></span>
-											<span class="gc-card-name">Zoomify</span>
-										</button>
-										<button type="button" class="gc-card" data-cat="utility" aria-pressed="false" tabindex="-1">
-											<span class="gc-card-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-eye"/></svg></span>
-											<span class="gc-card-name">Jade</span>
-										</button>
-										<button type="button" class="gc-card on" data-cat="hud" aria-pressed="true" tabindex="-1">
-											<span class="gc-card-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-layout-top"/></svg></span>
-											<span class="gc-card-name">EvergreenHUD</span>
-										</button>
-										<button type="button" class="gc-card on" data-cat="visuals" aria-pressed="true" tabindex="-1">
-											<span class="gc-card-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-cube-01"/></svg></span>
-											<span class="gc-card-name">3D Skin Layers</span>
-										</button>
-										<button type="button" class="gc-card on" data-cat="utility" aria-pressed="true" tabindex="-1">
-											<span class="gc-card-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-alert-triangle"/></svg></span>
-											<span class="gc-card-name">CrashPatch</span>
-										</button>
-										<button type="button" class="gc-card" data-cat="utility" aria-pressed="false" tabindex="-1">
-											<span class="gc-card-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-sliders-04"/></svg></span>
-											<span class="gc-card-name">Controlify</span>
-										</button>
-										<button type="button" class="gc-card on" data-cat="other" aria-pressed="true" tabindex="-1">
-											<span class="gc-card-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-users-01"/></svg></span>
-											<span class="gc-card-name">Simple Voice Chat</span>
-										</button>
-										<button type="button" class="gc-card" data-cat="hud" aria-pressed="false" tabindex="-1">
-											<span class="gc-card-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-layout-top"/></svg></span>
-											<span class="gc-card-name">VanillaHUD</span>
-										</button>
-										<button type="button" class="gc-card" data-cat="hypixel" aria-pressed="false" tabindex="-1">
-											<span class="gc-card-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-globe-01"/></svg></span>
-											<span class="gc-card-name">Hypixel AutoTip</span>
-										</button>
-										</div>
-									</div>
-								</div>
-							</div>
-							<p class="tour-cap">Settings for most of your mods in one menu. Filter by category and switch mods on or off. Try clicking the cards.</p>
-						</div>
-						<div class="tour-panel" role="tabpanel" id="tour-loading" aria-labelledby="tour-tab-loading">
-							<div class="screen ls" aria-hidden="true">
-								<img class="ls-logo" src="assets/img/client/loading-banner.png?v=2" alt="">
-								<div class="ls-bar"><span></span></div>
-							</div>
-							<p class="tour-cap">While Minecraft loads, the Mojang logo is swapped for the Goon logo on a near-black screen.</p>
-						</div>
-					</div>
-				</div>
-				<p class="tour-note"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-info-circle"/></svg>Mockups recreated from Goon Client's source code, not screenshots. In game, your own Minecraft panorama sits behind the menu.</p>
-			</div>
-		</section>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg bleed" aria-hidden="true" data-speed="-0.12">
+      <img src="/assets/img/posters/premier-captain.webp" alt="" loading="lazy">
+      <img src="/assets/img/posters/kalshi-prophet.webp" alt="" loading="lazy">
+      <img src="/assets/img/posters/premier-coach.webp" alt="" loading="lazy">
+      <img src="/assets/img/posters/kalshi-advisor.webp" alt="" loading="lazy">
+      <img src="/assets/img/posters/premier-demon.webp" alt="" loading="lazy">
+      <img src="/assets/img/posters/kalshi-high-stakes.webp" alt="" loading="lazy">
+      <img src="/assets/img/posters/premier-mangnade.webp" alt="" loading="lazy">
+      <img src="/assets/img/posters/kalshi-memecoin.webp" alt="" loading="lazy">
+      <img src="/assets/img/posters/kalshi-compound.webp" alt="" loading="lazy">
+      <img src="/assets/img/posters/premier-carson.webp" alt="" loading="lazy">
+      <img src="/assets/img/posters/kalshi-braindead.webp" alt="" loading="lazy">
+      <img src="/assets/img/posters/kalshi-tennis.webp" alt="" loading="lazy">
+    </div>
+    <div class="hero-copy">
+      <p class="kicker">Goon Nation V4, est. March 20, 2025</p>
+      <h1>Gated community for the superior.</h1>
+      <p class="lede">61 members, 10 bots, 29,208 messages, 8,457 hours in one voice channel, one farewell letter posted three times, and a Wordle policy we take very seriously.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#roster">Meet the roster</a>
+        <a class="btn btn-quiet" href="#history">Read the history</a>
+      </div>
+    </div>
+    <a class="hero-art" href="#signings" aria-label="See all 18 signing posters">
+      <img src="/assets/img/posters/kalshi-ceo.webp" alt="" width="640" height="960">
+      <img src="/assets/img/posters/premier-owner.webp" alt="" width="640" height="800">
+      <img src="/assets/img/posters/premier-team-boss.webp" alt="" width="640" height="853">
+    </a>
+    <div class="wall-wrap">
+      <ul class="wall" id="wall" aria-label="The 24 regulars"></ul>
+      <p class="wall-note">The 24 regulars. 37 more mostly lurk.</p>
+    </div>
+  </section>
 
-		<section class="section" id="mods">
-			<div class="wrap">
-				<div class="section-head center">
-					<h2>The mods you'd pick anyway</h2>
-					<p>Performance, quality of life, HUD and utility mods, picked and set up to work together. Add your own from Modrinth or CurseForge whenever you like.</p>
-				</div>
-			</div>
-			<div class="marquees" role="group" aria-label="Some of the mods in Goon Client's bundles">
-				<div class="marquee">
-					<ul class="marquee-track"><li>Sodium</li><li>Lithium</li><li>Iris Shaders</li><li>Entity Culling</li><li>ImmediatelyFast</li><li>FerriteCore</li><li>ModernFix</li><li>C2ME</li><li>Sodium Extra</li><li>ScalableLux</li><li>3D Skin Layers</li><li>Continuity</li><li>LambDynamicLights</li><li>Entity Texture Features</li><li>Entity Model Features</li><li>Wavey Capes</li><li>Flashback</li><li>ItemPhysic Lite</li></ul>
-					<ul class="marquee-track" aria-hidden="true"><li>Sodium</li><li>Lithium</li><li>Iris Shaders</li><li>Entity Culling</li><li>ImmediatelyFast</li><li>FerriteCore</li><li>ModernFix</li><li>C2ME</li><li>Sodium Extra</li><li>ScalableLux</li><li>3D Skin Layers</li><li>Continuity</li><li>LambDynamicLights</li><li>Entity Texture Features</li><li>Entity Model Features</li><li>Wavey Capes</li><li>Flashback</li><li>ItemPhysic Lite</li></ul>
-				</div>
-				<div class="marquee rev">
-					<ul class="marquee-track"><li>AppleSkin</li><li>Zoomify</li><li>Jade</li><li>Shulker Box Tooltip</li><li>Simple Voice Chat</li><li>Controlify</li><li>Not Enough Crashes</li><li>spark</li><li>Bobby</li><li>Smooth Scrolling</li><li>Status Effect Bars</li><li>Better Statistics Screen</li><li>SkyCubed</li><li>SkyOcean</li><li>Catharsis</li><li>Skyblocker</li><li>SkyHanni</li><li>Firmament</li></ul>
-					<ul class="marquee-track" aria-hidden="true"><li>AppleSkin</li><li>Zoomify</li><li>Jade</li><li>Shulker Box Tooltip</li><li>Simple Voice Chat</li><li>Controlify</li><li>Not Enough Crashes</li><li>spark</li><li>Bobby</li><li>Smooth Scrolling</li><li>Status Effect Bars</li><li>Better Statistics Screen</li><li>SkyCubed</li><li>SkyOcean</li><li>Catharsis</li><li>Skyblocker</li><li>SkyHanni</li><li>Firmament</li></ul>
-				</div>
-			</div>
-			<div class="wrap">
-				<ul class="blurbs">
-					<li><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-layers-three-01"/></svg><h3>Picked to fit together</h3><p>Every bundle is a set of mods chosen and configured as a group, so they don't fight each other and you don't have to sort out versions.</p></li>
-					<li><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-settings-01"/></svg><h3>One settings menu</h3><p>Goon Config puts the settings for most of your mods in one place instead of a dozen separate screens.</p></li>
-					<li><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-sliders-04"/></svg><h3>Still your choice</h3><p>Turn bundles on or off, switch off any single mod, or drop in your own. It's your instance.</p></li>
-				</ul>
-			</div>
-		</section>
+  <!-- THE TAPE -->
+  <section class="tape" id="tape" aria-labelledby="tape-h">
+    <img class="stk stk-l" src="/assets/img/emoji/lethimcook.png" alt="" width="96" height="96" loading="lazy" style="--rot:-8deg" data-speed="0.1">
+    <div class="tape-panel">
+      <div class="tape-video">
+        <video id="tape-video" src="/assets/video/1118.mp4" poster="/assets/video/1118-poster.jpg"
+               width="720" height="1280" playsinline muted loop preload="metadata" controls
+               aria-describedby="tape-desc"></video>
+        <button class="btn btn-primary sound" id="tape-sound" type="button" aria-pressed="false">Play with sound</button>
+      </div>
+      <article class="release">
+        <p class="release-head"><span>For immediate release</span><span>Communication No.&nbsp;1118</span></p>
+        <h2 id="tape-h">The 11/18 tape</h2>
+        <p id="tape-desc">On November 18, 2026, at 9:39&nbsp;PM Eastern, a ten-second video went out to #announcements with an @everyone ping and nothing else. No caption. No explanation. A man in a navy suit struts down a park path, drops to his knees, and eats the pavement.</p>
+        <p>Seven minutes later, the subject issued an official statement:</p>
+        <blockquote>
+          <p>“LMAO IT GOT MY FACE WRONG”</p>
+          <footer>The subject, 9:46&nbsp;PM</footer>
+        </blockquote>
+        <p>Asked where the idea came from, the subject named two suspects. Both were wrong. The author came forward a minute later with a full confession: “me.”</p>
+        <p class="release-meta">Runtime 0:10 <span aria-hidden="true">·</span> 9:16 <span aria-hidden="true">·</span> Animated with viggle.ai</p>
+      </article>
+    </div>
+  </section>
 
-		<section class="section" id="how">
-			<div class="wrap">
-				<div class="section-head center">
-					<h2>Set up once. After that it's one button.</h2>
-					<p>No hunting for mods, no version mismatches, no copying jars into folders.</p>
-				</div>
-				<ol class="setup">
-					<li>
-						<div class="part part-account" data-part="account">
-							<p class="part-label">Account</p>
-							<button type="button" class="btn btn-primary part-signin"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-users-01"/></svg><span data-signin-label>Add Account</span></button>
-						</div>
-						<h3>Sign in</h3>
-						<p>Log in with the Microsoft account you play Minecraft on. You type your password on Microsoft's page, never in the launcher.</p>
-					</li>
-					<li>
-						<div class="part" data-part="toggle">
-							<div class="bundle-row is-on part-row">
-								<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-rocket-02"/></svg></span>
-								<span><span class="bundle-name" id="part-perf">Performance</span><br><span class="bundle-desc">44 packages</span></span>
-								<button type="button" class="toggle" role="switch" aria-checked="true" aria-labelledby="part-perf"></button>
-							</div>
-						</div>
-						<h3>Pick your bundles</h3>
-						<p>Choose a Minecraft version and turn on the bundles you want. Change your mind any time.</p>
-					</li>
-					<li>
-						<div class="part part-play" data-part="play">
-							<div class="part-play-status"><span data-part-status>Ready to play</span><div class="track"><span></span></div></div>
-							<button type="button" class="btn btn-primary"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-play"/></svg>Play</button>
-						</div>
-						<h3>Press Play</h3>
-						<p>Goon Client downloads everything, keeps it updated and starts the game.</p>
-					</li>
-				</ol>
-			</div>
-		</section>
+  <!-- DAY ONE -->
+  <section class="dayone" id="day-one" aria-labelledby="dayone-h">
+    <img class="stk stk-r" src="/assets/img/emoji/frogeread.png" alt="" width="96" height="96" loading="lazy" style="--rot:7deg" data-speed="0.18">
+    <header class="dayone-head">
+      <h2 id="dayone-h">Day one</h2>
+      <p>March 20, 2025. The server opens at 11:40&nbsp;AM. The first concern is raised 56 seconds later. This is the transcript, uncut except where noted.</p>
+      <dl class="dayone-facts">
+        <div><dt>Members at open</dt><dd>1</dd></div>
+        <div><dt>Name explained</dt><dd>11:42&nbsp;AM</dd></div>
+        <div><dt>First mod request</dt><dd>11:42&nbsp;AM</dd></div>
+      </dl>
+    </header>
+    <ol class="chat chat-card">
+      <li class="sys"><time>11:40 AM</time>pizzar posts five images in #rules. Nobody else is here.</li>
+      <li class="sys"><time>11:41 AM</time>ev joined the server.</li>
+      <li class="msg"><img class="av" src="/assets/img/members/pizza_mann1.webp" alt="" width="40" height="40" loading="lazy"><div><p class="who">pizzar <time>11:41 AM</time></p><p>so real</p><p>1 member</p><p>!</p></div></li>
+      <li class="msg"><img class="av" src="/assets/img/members/badnailbiter.webp" alt="" width="40" height="40" loading="lazy"><div><p class="who">ev <time>11:41 AM</time></p><p>naming it v4 is technically mentioning there was a v1 2 and 3</p></div></li>
+      <li class="msg"><img class="av" src="/assets/img/members/pizza_mann1.webp" alt="" width="40" height="40" loading="lazy"><div><p class="who">pizzar <time>11:41 AM</time></p><p>pls no long german text</p><p>nvm</p><p>its cuz</p><p>vape v4 minecraft cheating client</p><p>🔥</p></div></li>
+      <li class="msg"><img class="av" src="/assets/img/members/badnailbiter.webp" alt="" width="40" height="40" loading="lazy"><div><p class="who">ev <time>11:42 AM</time></p><p>I was first make me mod</p><p>I deserve it</p></div></li>
+      <li class="msg"><img class="av" src="/assets/img/members/pizza_mann1.webp" alt="" width="40" height="40" loading="lazy"><div><p class="who">pizzar <time>11:42 AM</time></p><p>ok</p><p>admin role doesnt have access to everything so idc</p></div></li>
+      <li class="msg"><img class="av" src="/assets/img/members/badnailbiter.webp" alt="" width="40" height="40" loading="lazy"><div><p class="who">ev <time>11:43 AM</time></p><p>why don’t we just make a different thing from goon nation</p></div></li>
+      <li class="msg"><img class="av" src="/assets/img/members/pizza_mann1.webp" alt="" width="40" height="40" loading="lazy"><div><p class="who">pizzar <time>11:44 AM</time></p><p>instead of goon nation</p><p>its good night</p></div></li>
+      <li class="msg"><img class="av" src="/assets/img/members/badnailbiter.webp" alt="" width="40" height="40" loading="lazy"><div><p class="who">ev <time>11:44 AM</time></p><p>ohhhh</p></div></li>
+      <li class="cut">Thirty seconds removed by legal.</li>
+      <li class="msg"><img class="av" src="/assets/img/members/pizza_mann1.webp" alt="" width="40" height="40" loading="lazy"><div><p class="who">pizzar <time>11:45 AM</time></p><p>shit sognna turn in to goon nation v1</p><p>and get me banned</p><p>😭</p></div></li>
+      <li class="msg"><img class="av" src="/assets/img/members/pizza_mann1.webp" alt="" width="40" height="40" loading="lazy"><div><p class="who">pizzar <time>11:47 AM</time></p><p>when German Herobrine the movie</p></div></li>
+      <li class="msg"><img class="av" src="/assets/img/members/badnailbiter.webp" alt="" width="40" height="40" loading="lazy"><div><p class="who">ev <time>11:47 AM</time></p><p>neva</p></div></li>
+      <li class="msg"><img class="av" src="/assets/img/members/pizza_mann1.webp" alt="" width="40" height="40" loading="lazy"><div><p class="who">pizzar <time>11:47 AM</time></p><p>nah we need to make iot</p><p>trust</p><p>i have even better pc now</p><p>so better quality</p><p>trust</p></div></li>
+      <li class="msg"><img class="av" src="/assets/img/members/badnailbiter.webp" alt="" width="40" height="40" loading="lazy"><div><p class="who">ev <time>12:00 PM</time></p><p>I got work in 5 hours</p></div></li>
+      <li class="msg"><img class="av" src="/assets/img/members/pizza_mann1.webp" alt="" width="40" height="40" loading="lazy"><div><p class="who">pizzar <time>12:00 PM</time></p><p>bro</p><p>shits gonna take longer than that 😭</p></div></li>
+      <li class="cut cut-quiet">German Herobrine: the movie has not been released.</li>
+    </ol>
+  </section>
 
-		<section class="section" id="bundles">
-			<div class="wrap">
-				<div class="section-head center">
-					<h2>Bundles you can mix</h2>
-					<p>Each bundle is a set of mods that are installed and configured together. Turn on as many as you like, and switch any single mod off. Here is what each one brings on 26.3.</p>
-				</div>
-				<div class="pk">
-					<div class="pk-tabs" role="tablist" aria-label="Bundles on Minecraft 26.3">
-						<button type="button" role="tab" class="pk-tab" id="pk-tab-performance" aria-controls="pk-performance" aria-selected="true">
-							<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-rocket-02"/></svg></span>
-							<span class="pk-tab-text"><span class="pk-tab-name">Performance</span><span class="pk-tab-count">44 packages</span></span>
-						</button>
-						<button type="button" role="tab" class="pk-tab" id="pk-tab-qol" aria-controls="pk-qol" aria-selected="false" tabindex="-1">
-							<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-face-smile"/></svg></span>
-							<span class="pk-tab-text"><span class="pk-tab-name">QoL</span><span class="pk-tab-count">70 packages</span></span>
-						</button>
-						<button type="button" role="tab" class="pk-tab" id="pk-tab-hud" aria-controls="pk-hud" aria-selected="false" tabindex="-1">
-							<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-layout-top"/></svg></span>
-							<span class="pk-tab-text"><span class="pk-tab-name">HUD</span><span class="pk-tab-count">16 packages</span></span>
-						</button>
-						<button type="button" role="tab" class="pk-tab" id="pk-tab-utility" aria-controls="pk-utility" aria-selected="false" tabindex="-1">
-							<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-sliders-04"/></svg></span>
-							<span class="pk-tab-text"><span class="pk-tab-name">Utility</span><span class="pk-tab-count">37 packages</span></span>
-						</button>
-						<button type="button" role="tab" class="pk-tab" id="pk-tab-skyblock" aria-controls="pk-skyblock" aria-selected="false" tabindex="-1">
-							<span class="bundle-ico"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-cube-01"/></svg></span>
-							<span class="pk-tab-text"><span class="pk-tab-name">SkyBlock</span><span class="pk-tab-count">13 packages</span></span>
-						</button>
-					</div>
-					<div class="pk-panel" role="tabpanel" id="pk-performance" aria-labelledby="pk-tab-performance">
-						<div class="pk-head"><h3>Performance</h3><p>Mods that help the game run smoother, plus shader support.</p></div>
-						<ul class="pk-list">
-								<li>Sodium</li>
-								<li>Sodium Extra</li>
-								<li>Lithium</li>
-								<li>Iris Shaders</li>
-								<li>Entity Culling</li>
-								<li>ImmediatelyFast</li>
-								<li>FerriteCore</li>
-								<li>ModernFix</li>
-								<li>C2ME</li>
-								<li>ScalableLux</li>
-								<li>Particle Core</li>
-								<li>Optimized Block Entities</li>
-								<li>Cull Fewer Leaves</li>
-								<li>Fast Server Pings</li>
-								<li>Very Many Players</li>
-								<li>Language Reload</li>
-								<li>Debugify</li>
-								<li>Structure Layout Optimizer</li>
-								<li>Windows Priority Boost</li>
-								<li>macOS Input Fixes</li>
-						</ul>
-						<p class="pk-more">Plus 24 more packages, mostly the libraries these mods need.</p>
-					</div>
-					<div class="pk-panel" role="tabpanel" id="pk-qol" aria-labelledby="pk-tab-qol" data-hidden>
-						<div class="pk-head"><h3>QoL</h3><p>Small fixes and comforts for everyday play.</p></div>
-						<ul class="pk-list">
-								<li>3D Skin Layers</li>
-								<li>Continuity</li>
-								<li>LambDynamicLights</li>
-								<li>LambdaBetterGrass</li>
-								<li>Entity Model Features</li>
-								<li>Entity Texture Features</li>
-								<li>Animatica Refabricated</li>
-								<li>Flashback</li>
-								<li>ItemPhysic Lite</li>
-								<li>Wavey Capes</li>
-								<li>Smooth Scrolling Refurbished</li>
-								<li>Smooth Skies</li>
-								<li>Status Effect Bars</li>
-								<li>Effect Timer Plus</li>
-								<li>Better Selection</li>
-								<li>Blur+</li>
-								<li>Controlling</li>
-								<li>Searchables</li>
-								<li>Tooltip Scroll</li>
-								<li>TNT Countdown</li>
-								<li>OptiGUI</li>
-								<li>Skyboxify</li>
-								<li>wWaypoints</li>
-								<li>Simple Nick Hider</li>
-						</ul>
-						<p class="pk-more">Plus 46 more packages, mostly the libraries these mods need.</p>
-					</div>
-					<div class="pk-panel" role="tabpanel" id="pk-hud" aria-labelledby="pk-tab-hud" data-hidden>
-						<div class="pk-head"><h3>HUD</h3><p>Your armor, hunger and status, readable at a glance.</p></div>
-						<ul class="pk-list">
-								<li>AppleSkin</li>
-								<li>Detail Armor Bar Reconstructed</li>
-								<li>uku's Armor HUD</li>
-								<li>EclipseUI</li>
-						</ul>
-						<p class="pk-more">Plus 12 more packages, mostly the libraries these mods need.</p>
-					</div>
-					<div class="pk-panel" role="tabpanel" id="pk-utility" aria-labelledby="pk-tab-utility" data-hidden>
-						<div class="pk-head"><h3>Utility</h3><p>Handy tools for building, exploring and playing on servers.</p></div>
-						<ul class="pk-list">
-								<li>Zoomify</li>
-								<li>Jade</li>
-								<li>Shulker Box Tooltip</li>
-								<li>Simple Voice Chat</li>
-								<li>Controlify</li>
-								<li>Gamma Utils (Fullbright)</li>
-								<li>Not Enough Crashes</li>
-								<li>spark</li>
-								<li>Better Statistics Screen</li>
-								<li>Better Command Block UI</li>
-								<li>Better Night Vision</li>
-								<li>Custom Block Highlight</li>
-								<li>Raise Sound Limit Simplified</li>
-								<li>Resourcify</li>
-								<li>Remember My Txt</li>
-								<li>Respackopts</li>
-						</ul>
-						<p class="pk-more">Plus 21 more packages, mostly the libraries these mods need.</p>
-					</div>
-					<div class="pk-panel" role="tabpanel" id="pk-skyblock" aria-labelledby="pk-tab-skyblock" data-hidden>
-						<div class="pk-head"><h3>SkyBlock</h3><p>Hypixel SkyBlock mods. Off by default, on 26.x only.</p></div>
-						<ul class="pk-list">
-								<li>SkyCubed</li>
-								<li>SkyOcean</li>
-								<li>Catharsis</li>
-								<li>Legacy Skyblock</li>
-								<li>SkyBlock Item List</li>
-								<li>SkyBlock Profile Viewer</li>
-						</ul>
-						<p class="pk-more">Plus 7 more packages, mostly the libraries these mods need.</p>
-					</div>
-				</div>
-				<div class="bundles-note">
-					<span><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-settings-01"/></svg>Settings for most mods in one menu</span>
-					<span><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-refresh-cw-01"/></svg>Bundles update when you press Play</span>
-					<span><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-terminal"/></svg>Lists shown are for 26.3; each version has its own</span>
-				</div>
-			</div>
-		</section>
+  <!-- ROSTER -->
+  <section class="roster" id="roster" aria-labelledby="roster-h">
+    <img class="stk stk-r" src="/assets/img/emoji/sigma.png" alt="" width="96" height="96" loading="lazy" style="--rot:-6deg" data-speed="0.18">
+    <header class="head">
+      <h2 id="roster-h">The org chart</h2>
+      <p>Everyone with 25 or more messages, by rank, then by how much they talk. Tap a card for the stats.</p>
+    </header>
+    <h3 class="tier">Owners of Goons</h3>
+    <ul class="members members-owner" id="tier-owner"></ul>
+    <h3 class="tier">Admins</h3>
+    <ul class="members" id="tier-admin"></ul>
+    <h3 class="tier">The regulars</h3>
+    <ul class="members" id="tier-member"></ul>
+    <noscript><p class="note">The roster needs JavaScript to load. It’s worth it.</p></noscript>
+  </section>
 
-		<section class="section" id="versions">
-			<div class="wrap">
-				<div class="section-head center">
-					<h2>Seven versions, one launcher</h2>
-					<p>From 1.8.9 PvP to the newest release. Each version has its own instance, so your setups never mix.</p>
-				</div>
-				<div class="table-scroll">
-					<table class="versions">
-						<thead>
-							<tr><th scope="col">Minecraft</th><th scope="col">Loader</th><th scope="col">Bundles</th></tr>
-						</thead>
-						<tbody>
-							<tr><td>26.3</td><td><span class="loader-name"><span class="dot fabric"></span>Fabric</span></td><td><div class="chips"><span class="chip">Performance</span><span class="chip">QoL</span><span class="chip">HUD</span><span class="chip">Utility</span><span class="chip sb">SkyBlock</span></div></td></tr>
-							<tr><td>26.2</td><td><span class="loader-name"><span class="dot fabric"></span>Fabric</span></td><td><div class="chips"><span class="chip">Performance</span><span class="chip">QoL</span><span class="chip">HUD</span><span class="chip">Utility</span><span class="chip sb">SkyBlock</span></div></td></tr>
-							<tr><td>26.1.2</td><td><span class="loader-name"><span class="dot fabric"></span>Fabric</span></td><td><div class="chips"><span class="chip">Performance</span><span class="chip">QoL</span><span class="chip">HUD</span><span class="chip">Utility</span><span class="chip sb">SkyBlock</span></div></td></tr>
-							<tr><td>1.21.11</td><td><span class="loader-name"><span class="dot fabric"></span>Fabric</span></td><td><div class="chips"><span class="chip">Performance</span><span class="chip">QoL</span><span class="chip">HUD</span><span class="chip">Utility</span></div></td></tr>
-							<tr><td>1.21.10</td><td><span class="loader-name"><span class="dot fabric"></span>Fabric</span></td><td><div class="chips"><span class="chip">Performance</span><span class="chip">QoL</span><span class="chip">HUD</span><span class="chip">Utility</span></div></td></tr>
-							<tr><td>1.21.1</td><td><span class="loader-name"><span class="dot fabric"></span>Fabric</span></td><td><div class="chips"><span class="chip">Performance</span><span class="chip">QoL</span><span class="chip">HUD</span><span class="chip">Utility</span></div></td></tr>
-							<tr><td>1.8.9</td><td><span class="loader-name"><span class="dot ornithe"></span>Ornithe</span></td><td><div class="chips"><span class="chip">Performance</span><span class="chip">QoL</span><span class="chip">HUD</span><span class="chip">Utility</span></div></td></tr>
-						</tbody>
-					</table>
-				</div>
-				<p class="versions-foot">The launcher installs the right loader and Java for each version. You don't need to install either yourself.</p>
-			</div>
-		</section>
+  <!-- SIGNINGS -->
+  <section class="signings" id="signings" aria-labelledby="signings-h">
+    <img class="stk stk-l" src="/assets/img/emoji/money.png" alt="" width="96" height="96" loading="lazy" style="--rot:8deg" data-speed="0.1">
+    <header class="head">
+      <h2 id="signings-h">Official signing graphics</h2>
+      <p>All 18 of them. Every signing got a poster, a tagline and its own @everyone ping. Taglines are as announced. Tap a poster to see it full size.</p>
+    </header>
 
-		<section class="section" id="ingame">
-			<div class="wrap">
-				<div class="section-head center">
-					<h2>Feels like Goon Client in game, too</h2>
-					<p>The launcher gets you in. Once you're there, the game carries the same look.</p>
-				</div>
-				<ul class="blurbs">
-					<li><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-brush-01"/></svg><h3>Goon main menu</h3><p>The game opens on Goon Client's own title screen and loading screen, with the G mark on the way in.</p></li>
-					<li><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-settings-01"/></svg><h3>Goon Config</h3><p>Settings for most of your mods live in one menu. Find a setting, change it, get back to playing.</p></li>
-					<li><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-refresh-cw-01"/></svg><h3>Always up to date</h3><p>Bundles update when you press Play, so you're never stuck hunting for the version that matches.</p></li>
-				</ul>
-			</div>
-		</section>
+    <h3 class="set-h">Goon Nation VALORANT <span>Jun 28, 2026. Eight posters in 20 hours.</span></h3>
+    <ul class="posters posters-4">
+      <li><button type="button" class="poster" data-full="/assets/img/posters/premier-demon.webp" data-caption="#1. Goon Nation has agreed to a 1-summer deal with 5 Foot 8 Demon."><img src="/assets/img/posters/premier-demon.webp" alt="Signing poster: Welcome 5 Foot 8 Demon" width="640" height="853" loading="lazy"><span><b>1</b> 5 Foot 8 Demon</span></button></li>
+      <li><button type="button" class="poster" data-full="/assets/img/posters/premier-venom.webp" data-caption="#2. Goon Nation has agreed to a 1-summer deal with VenomT1."><img src="/assets/img/posters/premier-venom.webp" alt="Signing poster: Welcome VenomT1" width="640" height="853" loading="lazy"><span><b>2</b> VenomT1</span></button></li>
+      <li><button type="button" class="poster" data-full="/assets/img/posters/premier-team-boss.webp" data-caption="#3. “Sexiest man here.” Pizza has been named the Team Boss of Goon Nation VALORANT."><img src="/assets/img/posters/premier-team-boss.webp" alt="Signing poster: Welcome Pizza, Team Boss" width="640" height="853" loading="lazy"><span><b>3</b> Sexiest man here</span></button></li>
+      <li><button type="button" class="poster" data-full="/assets/img/posters/premier-captain.webp" data-caption="#4. “The fill.” A 1-summer deal with Braedo, who was also handed the captaincy."><img src="/assets/img/posters/premier-captain.webp" alt="Signing poster: Welcome Braedo, Captain" width="640" height="800" loading="lazy"><span><b>4</b> The fill</span></button></li>
+      <li><button type="button" class="poster" data-full="/assets/img/posters/premier-coach.webp" data-caption="#5. “The sex robot.” Flux has been appointed Head Coach of the Goon Nation Premier team."><img src="/assets/img/posters/premier-coach.webp" alt="Signing poster: Welcome Flux, Coach" width="640" height="800" loading="lazy"><span><b>5</b> The sex robot</span></button></li>
+      <li><button type="button" class="poster" data-full="/assets/img/posters/premier-carson.webp" data-caption="#6. “The booty call.” Goon Nation has agreed to a 1-summer deal with Carson."><img src="/assets/img/posters/premier-carson.webp" alt="Signing poster: Welcome Carson, Player" width="640" height="800" loading="lazy"><span><b>6</b> The booty call</span></button></li>
+      <li><button type="button" class="poster" data-full="/assets/img/posters/premier-mangnade.webp" data-caption="#7. “The igl.” Goon Nation has forced Mangnade to participate in the Premier team."><img src="/assets/img/posters/premier-mangnade.webp" alt="Signing poster: Welcome Mangnade, Player" width="640" height="800" loading="lazy"><span><b>7</b> The IGL (forced)</span></button></li>
+      <li><button type="button" class="poster" data-full="/assets/img/posters/premier-owner.webp" data-caption="#8 of 8. “The crashout.” Nothing else needs to be said."><img src="/assets/img/posters/premier-owner.webp" alt="Signing poster: Welcome The Owner, Owner Crypto" width="640" height="800" loading="lazy"><span><b>8</b> The crashout</span></button></li>
+    </ul>
 
-		<section class="section" id="faq">
-			<div class="wrap">
-				<div class="section-head center">
-					<h2>Questions</h2>
-				</div>
-				<div class="faq">
-					<details>
-						<summary>Is it free?<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-chevron-down"/></svg></summary>
-						<div class="answer"><p>Yes. Goon Client is free and open source under the GPL-3.0 license. There's nothing to buy.</p></div>
-					</details>
-					<details>
-						<summary>Do I need to own Minecraft?<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-chevron-down"/></svg></summary>
-						<div class="answer"><p>Yes. You sign in with the Microsoft account that owns Minecraft: Java Edition.</p></div>
-					</details>
-					<details>
-						<summary>Is it safe?<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-chevron-down"/></svg></summary>
-						<div class="answer"><p>You sign in on Microsoft's own page, so the launcher never sees your password. Minecraft downloads from Mojang, and mods download from Modrinth.</p><p>All of the code is public on <a href="https://github.com/SynthetixCrypto/goon-client">GitHub</a> for anyone to read.</p></div>
-					</details>
-					<details>
-						<summary>Can I add my own mods?<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-chevron-down"/></svg></summary>
-						<div class="answer"><p>Yes. Add mods to any instance, switch off any mod a bundle brought in, or make an instance with no bundles at all.</p></div>
-					</details>
-					<details>
-						<summary>Are there friends, chat or cosmetics?<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-chevron-down"/></svg></summary>
-						<div class="answer"><p>Not right now. Those need a server, and Goon Client doesn't run one. There are no Goon Client accounts either; your Microsoft account is all you need.</p></div>
-					</details>
-					<details>
-						<summary>What about Linux?<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-chevron-down"/></svg></summary>
-						<div class="answer"><p>Not offered yet. Goon Client runs on Windows and on macOS, on both Intel and Apple Silicon.</p></div>
-					</details>
-					<details>
-						<summary>Where did the old Goon Client go?<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-chevron-down"/></svg></summary>
-						<div class="answer"><p>The old Goon Client (the 26.3 mod with the glass HUD and its own launcher) is retired. This launcher replaces it.</p></div>
-					</details>
-				</div>
-			</div>
-		</section>
+    <h3 class="set-h">Goon Nation Kalshi Crew <span>Jul 29, 2026. Nine posters in 14 minutes, then one more the next night.</span></h3>
+    <ul class="posters posters-5">
+      <li><button type="button" class="poster" data-full="/assets/img/posters/kalshi-braindead.webp" data-caption="#1. Braindead. Swagasaurus318 has joined the Goon Nation Kalshi Crew."><img src="/assets/img/posters/kalshi-braindead.webp" alt="Signing poster: Welcome Braindead, Swag" width="640" height="960" loading="lazy"><span><b>1</b> Braindead</span></button></li>
+      <li><button type="button" class="poster" data-full="/assets/img/posters/kalshi-memecoin.webp" data-caption="#2. Mr Memecoin. Chris has joined the Goon Nation Kalshi Crew. Per the poster: invested $500, returned -$500, outcome rug pulled."><img src="/assets/img/posters/kalshi-memecoin.webp" alt="Signing poster: Welcome Chris, Mr Memecoin" width="640" height="853" loading="lazy"><span><b>2</b> Mr Memecoin</span></button></li>
+      <li><button type="button" class="poster" data-full="/assets/img/posters/kalshi-advisor.webp" data-caption="#3. Wofie, Financial Gambling Advisor. The original title has been redacted by legal."><img src="/assets/img/posters/kalshi-advisor.webp" alt="Signing poster: Welcome Wofie, Financial Gambling Advisor, title redacted" width="640" height="800" loading="lazy"><span><b>3</b> [Redacted]</span></button></li>
+      <li><button type="button" class="poster" data-full="/assets/img/posters/kalshi-glutton.webp" data-caption="#4. The Glutton. Sebbie has joined the Goon Nation Kalshi Crew."><img src="/assets/img/posters/kalshi-glutton.webp" alt="Signing poster: Welcome Sebbie, The Glutton" width="640" height="959" loading="lazy"><span><b>4</b> The Glutton</span></button></li>
+      <li><button type="button" class="poster" data-full="/assets/img/posters/kalshi-welfare.webp" data-caption="#5. Mr Welfare. Tobias has been reassigned to the Goon Nation Kalshi Crew. Current status, per the poster: inactive."><img src="/assets/img/posters/kalshi-welfare.webp" alt="Signing poster: Welcome Tobias, Mr Welfare" width="640" height="853" loading="lazy"><span><b>5</b> Mr Welfare</span></button></li>
+      <li><button type="button" class="poster" data-full="/assets/img/posters/kalshi-high-stakes.webp" data-caption="#6. High Stakes. Carson, now signed to both the Premier team and the Kalshi Crew."><img src="/assets/img/posters/kalshi-high-stakes.webp" alt="Signing poster: Welcome Carson, title High Stakes" width="640" height="960" loading="lazy"><span><b>6</b> High Stakes</span></button></li>
+      <li><button type="button" class="poster" data-full="/assets/img/posters/kalshi-tennis.webp" data-caption="#7. Mr Tennis. Gavriie has been assigned to the Goon Nation Kalshi Crew. Listed at 5’5”."><img src="/assets/img/posters/kalshi-tennis.webp" alt="Signing poster: Welcome Gavriie, Mr Tennis" width="640" height="853" loading="lazy"><span><b>7</b> Mr Tennis</span></button></li>
+      <li><button type="button" class="poster" data-full="/assets/img/posters/kalshi-compound.webp" data-caption="#8. Mr Compound. Braedon has joined the Goon Nation Kalshi Crew."><img src="/assets/img/posters/kalshi-compound.webp" alt="Signing poster: Welcome Braedon, title Mr Compound" width="640" height="960" loading="lazy"><span><b>8</b> Mr Compound</span></button></li>
+      <li><button type="button" class="poster" data-full="/assets/img/posters/kalshi-ceo.webp" data-caption="#9. The CEO. Crypto has joined the Goon Nation Kalshi Crew."><img src="/assets/img/posters/kalshi-ceo.webp" alt="Signing poster: Welcome Crypto, title The CEO" width="640" height="960" loading="lazy"><span><b>9</b> The CEO</span></button></li>
+      <li><button type="button" class="poster" data-full="/assets/img/posters/kalshi-prophet.webp" data-caption="#10. NEW SIGNING. The Prophet. Maverick, announced the next night, after everyone else."><img src="/assets/img/posters/kalshi-prophet.webp" alt="Signing poster: Welcome Maverick, title The Prophet" width="640" height="960" loading="lazy"><span><b>10</b> The Prophet</span></button></li>
+    </ul>
+  </section>
 
-		<section class="close">
-			<div class="wrap">
-				<svg class="big-g" viewBox="0 0 62 62" aria-hidden="true"><use href="assets/img/icons.svg?v=3#g-mark"/></svg>
-				<h2>Don't take our word for it. <span class="light">Read the code.</span></h2>
-				<p>Every line of Goon Client is public on GitHub, and it's free to use under the GPL-3.0 license. Grab it, sign in and press Play.</p>
-				<div class="hero-cta">
-					<div class="dl" data-dl>
-						<a class="btn btn-lg btn-primary dl-main" href="https://github.com/SynthetixCrypto/goon-client/releases/latest" data-dl-main>
-							<svg class="i i-fill" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-windows"/></svg><span data-dl-label>Download for Windows</span>
-						</a>
-						<button type="button" class="btn btn-lg btn-primary dl-more" aria-label="More download options" aria-expanded="false" aria-controls="dl-menu-bottom">
-							<svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-chevron-down"/></svg>
-						</button>
-						<ul class="dl-menu" id="dl-menu-bottom" hidden>
-							<li><a href="https://github.com/SynthetixCrypto/goon-client/releases/latest"><svg class="i i-fill" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-windows"/></svg><span>Windows<small>Installer</small></span></a></li>
-							<li><a href="https://github.com/SynthetixCrypto/goon-client/releases/latest"><svg class="i i-fill" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-apple"/></svg><span>macOS<small>Apple Silicon and Intel</small></span></a></li>
-							<li><a href="https://github.com/SynthetixCrypto/goon-client/releases"><svg class="i" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-link-external-01"/></svg><span>All releases<small>Older versions and notes</small></span></a></li>
-						</ul>
-					</div>
-					<a class="btn btn-lg btn-outline" href="https://github.com/SynthetixCrypto/goon-client"><svg class="i i-fill" aria-hidden="true"><use href="assets/img/icons.svg?v=3#i-github"/></svg>View on GitHub</a>
-				</div>
-			</div>
-		</section>
-	</main>
+  <dialog class="lightbox" id="lightbox" aria-label="Full-size image">
+    <form method="dialog"><button class="btn btn-quiet" type="submit">Close</button></form>
+    <img id="lightbox-img" alt="">
+    <p id="lightbox-cap"></p>
+  </dialog>
 
-	<footer class="footer">
-		<div class="wrap footer-grid">
-			<div class="footer-brand">
-				<a class="brand" href="./" aria-label="Goon Client home">
-					<svg viewBox="0 0 173 32" aria-hidden="true"><use href="assets/img/icons.svg?v=3#wordmark"/></svg>
-				</a>
-				<p>Made by friends, for playing with friends.</p>
-			</div>
-			<nav class="footer-col" aria-label="Goon Client">
-				<h2>Goon Client</h2>
-				<ul>
-					<li><a href="#download">Download</a></li>
-					<li><a href="https://github.com/SynthetixCrypto/goon-client/releases">Releases</a></li>
-					<li><a href="https://github.com/SynthetixCrypto/goon-client">Source code</a></li>
-					<li><a href="https://github.com/SynthetixCrypto/goon-client/issues">Report a bug</a></li>
-				</ul>
-			</nav>
-			<nav class="footer-col" aria-label="Legal">
-				<h2>Legal</h2>
-				<ul>
-					<li><a href="https://synthetixcrypto.github.io/goon-data/legal/terms">Terms</a></li>
-					<li><a href="privacy.html">Privacy</a></li>
-					<li><a href="licenses.html">Licenses</a></li>
-				</ul>
-			</nav>
-		</div>
-		<div class="wrap footer-base">
-			<p>© <span data-year>2026</span> Goon Client</p>
-			<p>Not affiliated with Mojang or Microsoft.</p>
-		</div>
-	</footer>
+  <!-- MILESTONE -->
+  <section class="milestone" id="milestone" aria-labelledby="ms-h">
+    <img class="sec-bg sec-bg-ms" src="/assets/img/history/collection-5000.webp" alt="" aria-hidden="true" loading="lazy" data-speed="-0.08">
+    <img class="stk stk-r" src="/assets/img/emoji/wow.png" alt="" width="96" height="96" loading="lazy" style="--rot:10deg" data-speed="0.18">
+    <header class="ms-head">
+      <p class="kicker">June 16 to November 22, 2026</p>
+      <h2 id="ms-h">5,000 videos. 159&nbsp;days. One&nbsp;man.</h2>
+      <p>On June 16, 2026, Crypto started a saved-video collection on TikTok. This is how he kept the server updated, in order, exactly as posted. The people in the thumbnails have been pixelated.</p>
+    </header>
 
-	<script src="assets/js/site.js?v=2.3.0" defer></script>
+    <ol class="ms-steps">
+      <li class="ms-step">
+        <div class="ms-meta"><span class="ms-count">3,000</span><span>Sep 1, 2026, 1:54&nbsp;AM</span><span>#announcements</span></div>
+        <ol class="chat ms-body">
+          <li class="msg"><img class="av" src="/assets/img/members/crypto.webp" alt="" width="40" height="40" loading="lazy"><div>
+            <p class="who">Crypto <time>1:54 AM</time></p>
+            <p><span class="mention">@everyone</span></p>
+            <button type="button" class="shot shot-s" data-full="/assets/img/history/collection-3000.webp" data-caption="Sep 1, 2026, 1:54 AM: the collection at 3,000 posts."><img src="/assets/img/history/collection-3000.webp" alt="TikTok collection screen showing 3000 posts" width="410" height="412" loading="lazy"></button>
+            <p>Whoever estimated 1k-1.5</p>
+            <p>You underestimated me</p>
+            <p>Since June 16th I’ve collected 3000 videos <span class="react"><span aria-hidden="true">🔥</span> 2<span class="sr-only"> fire reactions</span></span></p>
+            <p>Including a 55 hour week on TikTok</p>
+            <button type="button" class="shot shot-wide" data-full="/assets/img/history/screen-time-55h.webp" data-caption="Sep 1, 2026, 1:55 AM: You spent 54h 48m on TikTok this past week (59% more than the previous week)."><img src="/assets/img/history/screen-time-55h.webp" alt="Notification: You spent 54h 48m on TikTok this past week, 59% more than the previous week" width="1200" height="172" loading="lazy"></button>
+            <p>I’m dedicated to the craft <span class="react"><span aria-hidden="true">😭</span> 1<span class="sr-only"> crying reaction</span></span></p>
+          </div></li>
+        </ol>
+      </li>
+
+      <li class="ms-step">
+        <div class="ms-meta"><span class="ms-count">4,000</span><span>Oct 16, 2026, 10:20&nbsp;PM</span><span>#announcements</span></div>
+        <ol class="chat ms-body">
+          <li class="msg"><img class="av" src="/assets/img/members/crypto.webp" alt="" width="40" height="40" loading="lazy"><div>
+            <p class="who">Crypto <time>10:20 PM</time></p>
+            <p><span class="mention">@everyone</span> <span class="react"><span aria-hidden="true">👀</span> 1<span class="sr-only"> eyes reaction</span></span></p>
+            <button type="button" class="shot shot-wide" data-full="/assets/img/history/collection-4000.webp" data-caption="Oct 16, 2026: the collection at 4,000 videos."><img src="/assets/img/history/collection-4000.webp" alt="TikTok collection header: 4000 videos, created by .Kardel" width="900" height="195" loading="lazy"></button>
+            <p>Lets wager on when I hit 5k</p>
+          </div></li>
+        </ol>
+      </li>
+
+      <li class="ms-step ms-final">
+        <div class="ms-meta"><span class="ms-count">5,000</span><span>Nov 22, 2026, 2:43&nbsp;PM</span><span>#announcements</span></div>
+        <div class="ms-body ms-split">
+          <article class="announcement" aria-label="The original announcement">
+            <div class="msg"><img class="av" src="/assets/img/members/crypto.webp" alt="" width="40" height="40" loading="lazy"><div>
+              <p class="who">Crypto <time>2:43 PM</time></p>
+              <p class="md-h1">🚨 GOON NATION: HISTORIC MILESTONE 🚨</p>
+              <p><span class="mention">@everyone</span></p>
+              <p><b>Gentlemen, today marks a historic achievement in Goon Nation history.</b> 🏆</p>
+              <p>On <b>June 16th, 2026</b>, I established a collection with a simple vision: to build an archive unlike any other. Today, November 22nd, just <b>159 days later</b>, that collection has officially reached <b>5,000 videos.</b></p>
+              <p><b>📊 OFFICIAL MILESTONE REPORT</b></p>
+              <ul class="md-list">
+                <li>🎬 <b>5,000 Videos Archived</b></li>
+                <li>📅 <b>Established June 16th, 2026</b></li>
+                <li>⏳ <b>159 Days of Operation</b></li>
+                <li>📈 <b>31.4 Videos Added Daily on Average</b></li>
+                <li>👑 <b>One Sole Contributor</b></li>
+                <li>🏛️ <b>One Unprecedented Achievement</b></li>
+              </ul>
+              <p>Every single addition to this collection has been personally curated and archived by yours truly. No team, no outside contributors. Just one man’s unwavering dedication to preserving the finest content for Goon Nation.</p>
+              <p>While Goon Nation has stood strong for years, this collection represents a new chapter in our server’s legacy.</p>
+              <p><b>5,000 videos. 159 days. One man. One mission.</b> The road to <b>10,000</b> begins now.</p>
+              <p><b>LONG LIVE GOON NATION.</b> 🫡🏆</p>
+              <p><i>Goon Nation High Command</i></p>
+              <p><span class="react"><span aria-hidden="true">🔥</span> 2<span class="sr-only"> fire reactions</span></span></p>
+            </div></div>
+            <div class="msg msg-cont"><time class="cont-time">2:44</time><div>
+              <button type="button" class="shot shot-s" data-full="/assets/img/history/collection-5000.webp" data-caption="Nov 22, 2026, 2:44 PM: the collection at 5,000 posts. Everyone in the thumbnails has been pixelated."><img src="/assets/img/history/collection-5000.webp" alt="TikTok collection screen showing 5000 posts, with the video thumbnails pixelated" width="582" height="879" loading="lazy"></button>
+              <p><span class="react"><span aria-hidden="true">🔥</span> 2<span class="sr-only"> fire reactions</span></span></p>
+            </div></div>
+          </article>
+
+          <div class="ms-after">
+            <ol class="chat">
+              <li class="sys"><time>3:57 PM</time>Meanwhile, in #general-chat</li>
+              <li class="msg"><img class="av" src="/assets/img/members/kenichi36x8.webp" alt="" width="40" height="40" loading="lazy"><div><p class="who">Kenichi36x8 <time>3:57 PM</time></p><p>AMAZING ACHIEVEMENT <span class="mention">@Crypto</span></p><p>Everyone applaud and congratulate his hard work!</p><p>Doing gods work out here</p></div></li>
+              <li class="msg"><img class="av" src="/assets/img/members/crypto.webp" alt="" width="40" height="40" loading="lazy"><div><p class="who">Crypto <time>3:57 PM</time></p><p>Thank you! <span class="react"><span aria-hidden="true">❤️</span> 1<span class="sr-only"> heart reaction</span></span></p></div></li>
+              <li class="msg"><img class="av" src="/assets/img/members/crypto.webp" alt="" width="40" height="40" loading="lazy"><div><p class="who">Crypto <time>3:59 PM</time></p><p class="aside">A screen recording, no caption:</p></div></li>
+            </ol>
+            <figure class="phone">
+              <video src="/assets/video/milestone-screen-time.mp4" poster="/assets/video/milestone-screen-time.jpg" width="480" height="1040" muted loop playsinline controls preload="none" aria-label="Screen recording scrolling through weekly TikTok screen time notifications"></video>
+              <figcaption>Eight seconds of scrolling through weekly screen-time reports. No sound in the original.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- HISTORY -->
+  <section class="history" id="history" aria-labelledby="history-h">
+    <img class="stk stk-l" src="/assets/img/emoji/25174moyai.png" alt="" width="96" height="96" loading="lazy" style="--rot:-7deg" data-speed="0.1">
+    <header class="head">
+      <h2 id="history-h">The complete history</h2>
+      <p>Twenty-one months, from #announcements and the rest of the archive. Everything below happened. Quotes keep their original spelling. Dates are Eastern time.</p>
+    </header>
+
+    <div class="year">
+      <h3 class="year-no">2025</h3>
+      <ol class="events">
+        <li><time datetime="2025-03-20">Mar 20</time><div><p>Goon Nation V4 opens. The V4 comes from a Minecraft cheating client. See <a href="#day-one">Day one</a>.</p></div></li>
+        <li><time datetime="2025-04-06">Apr 6</time><div><p>Crypto publishes a poem about LeBron James in #announcements.</p><blockquote>“in history: my King 👑 in science: my oxygen 💨 in geography: my world 🌎”</blockquote></div></li>
+        <li><time datetime="2025-04-15">Apr 15</time><div><p>The first “727” in server history is sent. At 7:27&nbsp;PM.</p></div></li>
+        <li><time datetime="2025-04-20">Apr 20</time><div><p>Crypto, to @everyone: “merry Christmas.” It is April.</p></div></li>
+        <li><time datetime="2025-05">May</time><div><p>Busiest month ever: 2,650 messages. Nothing since has beaten it.</p></div></li>
+        <li><time datetime="2025-06-04">Jun 4</time><div><p>The first Wordle result is posted. It is a failure. Six guesses, same pattern every time.</p>
+          <figure class="wordle" aria-label="Wordle 1446, X out of 6. Six rows, each with four gray squares and one yellow square in the last position.">
+            <p class="wordle-t">Wordle 1446 X/6</p>
+            <div class="wordle-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="y"></i><i></i><i></i><i></i><i></i><i class="y"></i><i></i><i></i><i></i><i></i><i class="y"></i><i></i><i></i><i></i><i></i><i class="y"></i><i></i><i></i><i></i><i></i><i class="y"></i><i></i><i></i><i></i><i></i><i class="y"></i></div>
+            <figcaption>Crypto, the man who would later make Wordle law.</figcaption>
+          </figure></div></li>
+        <li><time datetime="2025-06-16">Jun 16</time><div><p>pizzar posts a farewell letter and leaves Discord forever. See <a href="#farewell">The farewell letter</a>.</p></div></li>
+        <li><time datetime="2025-07-11">Jul 11</time><div><p>braedo.: “I hate clankers.” The word’s first appearance. By August it’s in 16 messages a month.</p></div></li>
+        <li><time datetime="2025-07-27">Jul 27</time><div><p>727 day. Three 727 gifs in a row, then the explanation: “Over a year ago I sent a 727 pp play on Milk Crown On Sonnetica.”</p></div></li>
+        <li><time datetime="2025-07-31">Jul 31</time><div><p>Rule 0 is passed. See <a href="#laws">the laws</a>.</p></div></li>
+        <li><time datetime="2025-09-13">Sep 13</time><div><p>The Office Christmas Party invitation goes out. The party is on December 20. That’s 98 days’ notice. “THE GRINCH IS COMING.”</p>
+          <button type="button" class="shot shot-s" data-full="/assets/img/history/christmas-invite.webp" data-caption="Goon Nation Office Christmas Party invitation, posted Sep 13, 2025."><img src="/assets/img/history/christmas-invite.webp" alt="Poster: You're invited, Goon Nation Office Christmas Party, December 20th at 4:30 PM, The Grinch is coming" width="900" height="1350" loading="lazy"></button></div></li>
+        <li><time datetime="2025-09-30">Sep 30</time><div><p>“Thoughts on a clanker role?” Five yes, one no.</p></div></li>
+        <li><time datetime="2025-10-01">Oct 1</time><div><p>pizzar: “my goodbye message 💔.” Crypto: “You ain’t leaving g.” Crypto was right.</p></div></li>
+        <li><time datetime="2025-10-07">Oct 7</time><div><p>The Goon server tag arrives, sort of. Discord filters the word, so it reads GN. “well its GN until it can be goon.” That night Crypto announces a Minecraft client, adding: “Probably majority of the client will be skidded (80-90%).”</p></div></li>
+        <li><time datetime="2025-10-18">Oct 18</time><div><p>It can be goon now. “Goon tag has been updated. reapply it.”</p>
+          <img class="tag-img" src="/assets/img/history/goon-tag.webp" alt="The GOON server tag, with a lightning bolt icon" width="123" height="87" loading="lazy"></div></li>
+        <li><time datetime="2025-11-15">Nov 15</time><div><p>First successful camera-on event. Six or seven people in the call. Next one set for December 20 at “4:30 PM normal time.”</p></div></li>
+        <li><time datetime="2025-12-07">Dec 7</time><div><p>The great low taper fade revival.</p></div></li>
+        <li><time datetime="2025-12-13">Dec 13</time><div><p>Crypto: “The clock is ticking.” No follow-up was ever issued.</p></div></li>
+        <li><time datetime="2025-12-31">Dec 31</time><div><p>Screenshots of the Gen VC call timer start appearing: 24:00:01. Then 48:02:53 on New Year’s Day.</p></div></li>
+      </ol>
+    </div>
+
+    <div class="year">
+      <h3 class="year-no">2026</h3>
+      <ol class="events">
+        <li><time datetime="2026-01-03">Jan 3</time><div><p>Call timer: 106:32:18.</p></div></li>
+        <li><time datetime="2026-01-16">Jan 16</time><div><p>swagasaurus318 and The Big Ragu commit to a 1,000-hour call. An end date is posted. “Good luck gng 🙏.”</p></div></li>
+        <li><time datetime="2026-01-21">Jan 21</time><div><p>An open letter, signed King of Goon, is posted to @everyone. Five reactions. pizzar’s response: “good thing that i made the server this time / so if you do get banned, you can just come back on a diff account.”</p>
+          <button type="button" class="shot" data-full="/assets/img/history/king-of-goon.webp" data-caption="The King of Goon letter, posted Jan 21, 2026."><img src="/assets/img/history/king-of-goon.webp" alt="Note: Goon Nation, over the past 2 days I've had 3 discord accounts all deleted. I expect this one to get fried as well. If the whole thing starts again just know I'll be back gooning everyday until a cease and desist arrives in my mail. King of Goon." width="900" height="615" loading="lazy"></button></div></li>
+        <li><time datetime="2026-01-23">Jan 23</time><div><p>pizzar posts the farewell letter again. Same letter. Crypto: “Bro sent the same thing months ago.”</p></div></li>
+        <li><time datetime="2026-01-25">Jan 25</time><div><p>Crypto proposes a Goon Nation ARK server. pizzar: “one of the worst ideas of ever heard of.” Then: “itll die iwthin 3 days.” It was never built, so technically it never died.</p></div></li>
+        <li><time datetime="2026-02-10">Feb 10</time><div><p>“The 1000 goon call is over, again.” Blame is formally assigned to The Big Ragu. Same day, a vote on leaving Discord for another app. It loses 3 to 4.</p></div></li>
+        <li><time datetime="2026-02-16">Feb 16</time><div><p>broadfeather is declared the first International Gooner. “He has Gooned in the US, and Peru.” Six reactions.</p></div></li>
+        <li><time datetime="2026-02-21">Feb 21</time><div><p>GoonAI goes live on a server. “The way I have it set up prevents any memory loss too.” And: “Have fun or dont use it idrc.”</p></div></li>
+        <li><time datetime="2026-02-27">Feb 27</time><div><p>“Be prepared for Goon V5.” braedo.: “Bro are we deadass 😭.” Crypto: “im crafting it rn actually.” Goon V5 has not shipped.</p></div></li>
+        <li><time datetime="2026-02-28">Feb 28</time><div><p>pizzer, braedo. and swag release a song on SoundCloud: “Fifty Deep.” Crypto, 28 minutes later: “Why does this shit happen when I’m not home.”</p></div></li>
+        <li><time datetime="2026-03-04">Mar 4</time><div><p>“Terrible terrible news.” A doctor has told Crypto to stop eating ice cream. “I’m not kidding either.” Later that morning: “Pizza I eat half a gallon in 2 days.”</p></div></li>
+        <li><time datetime="2026-03-14">Mar 14</time><div><p>The voice log starts recording who joins Gen VC. Everything in <a href="#vc">Gen VC</a> is counted from here.</p></div></li>
+        <li><time datetime="2026-04-13">Apr 13</time><div><p>Rule 1: don’t cheat in the Wordle. Rule 2 follows two days later.</p></div></li>
+        <li><time datetime="2026-04-25">Apr 25</time><div><p>The farewell letter, third edition. This time Crypto posts it, including the line about passing the server to Crypto. Nine reactions, the most it ever got.</p></div></li>
+        <li><time datetime="2026-05-11">May 11</time><div><p>braedo.: “Braedo is no longer griefed.” Two reactions.</p></div></li>
+        <li><time datetime="2026-06-11">Jun 11</time><div><p>The busiest day in server history. See <a href="#jun-11">the front page</a>.</p></div></li>
+        <li><time datetime="2026-06-16">Jun 16</time><div><p>braedo.: “val 5 stack is tonight.” Crypto: “BUT IM NOT STACKING WITH SHITTERS.” Later that night: “We have to record a goon song.” Fifty Deep apparently doesn’t count. Same day, the <a href="#milestone">collection</a> is established.</p></div></li>
+        <li><time datetime="2026-06-23">Jun 23</time><div><p>Crypto joins Gen VC at 11:14&nbsp;AM and stays 19 hours, 36 minutes. Still the record.</p></div></li>
+        <li><time datetime="2026-06-28">Jun 28</time><div><p>Goon Nation VALORANT Premier. <a href="#signings">Eight signing posters</a> in 20 hours.</p></div></li>
+        <li><time datetime="2026-07-11">Jul 11</time><div><p>pizzer, on Premier attendance: anyone who doesn’t show up “owes crypto 5 bucks.” Crypto: “And then after the $5 payment u guys have to play the goon cup.”</p></div></li>
+        <li><time datetime="2026-07-28">Jul 28</time><div><p>11:24&nbsp;PM: eleven people in Gen VC at once, the most ever. A few hours later the Kalshi Crew posters start going out.</p></div></li>
+        <li><time datetime="2026-07-29">Jul 29</time><div><p>“After careful consideration,” Goon Nation shifts its primary focus from VALORANT Premier to Kalshi. Nine Kalshi posters in 14 minutes. goonnation.xyz is posted for the first time.</p></div></li>
+        <li><time datetime="2026-08-10">Aug 10</time><div><p>Crypto asks everyone to join outside servers for 24 to 48 hours, for a giveaway of a $500+ Rise of Kingdoms account. Result: “I didn’t win, they reset my invites lmao.”</p></div></li>
+        <li><time datetime="2026-09-01">Sep 1</time><div><p>The collection passes 3,000 videos. “You underestimated me.” <a href="#milestone">Read the updates.</a></p></div></li>
+        <li><time datetime="2026-09-06">Sep 6</time><div><p>Summer report: “12 days and 20 hours out of 82 days of summer break were dedicated to TikTok.” The receipts were attached.</p>
+          <div class="shot-row">
+            <button type="button" class="shot" data-full="/assets/img/history/screen-time.webp" data-caption="Weekly TikTok screen time, posted with the summer report on Sep 6, 2026."><img src="/assets/img/history/screen-time.webp" alt="Phone notifications: You spent 54h 48m on TikTok this past week, then 34h 16m, 41h 36m and 30h 14m in other weeks" width="900" height="1951" loading="lazy"></button>
+            <button type="button" class="shot" data-full="/assets/img/history/screen-time-2.webp" data-caption="More weekly TikTok screen time, also posted Sep 6, 2026."><img src="/assets/img/history/screen-time-2.webp" alt="Phone notifications: You spent 43h 20m on TikTok this past week, then 39h 34m, 31h 44m and 33h 5m in other weeks" width="900" height="1951" loading="lazy"></button>
+          </div></div></li>
+        <li><time datetime="2026-10-07">Oct 7</time><div><p>Goon Client screenshots are posted in #goon-client. Then the decision to rebuild it from scratch. The rebuild gets a logo six days later.</p>
+          <div class="shot-row">
+            <button type="button" class="shot" data-full="/assets/img/history/goon-client.webp" data-caption="Goon Client launcher, Oct 7, 2026."><img src="/assets/img/history/goon-client.webp" alt="Goon Client launcher home screen with a Play button" width="900" height="555" loading="lazy"></button>
+            <button type="button" class="shot" data-full="/assets/img/history/goon-client-logo.webp" data-caption="Goon Client: better builds, bigger dreams. Posted Oct 13, 2026."><img src="/assets/img/history/goon-client-logo.webp" alt="Goon Client logo screen: better builds, bigger dreams" width="900" height="410" loading="lazy"></button>
+          </div></div></li>
+        <li><time datetime="2026-10-15">Oct 15</time><div><p>1:39&nbsp;AM: pizzer bans going offline. See <a href="#quotes">the hall of fame</a>.</p></div></li>
+        <li><time datetime="2026-10-16">Oct 16</time><div><p>4,000 videos. “Lets wager on when I hit 5k.”</p></div></li>
+        <li><time datetime="2026-10-21">Oct 21</time><div><p>TheGOAT is suspended from Discord for one full day. The announcement comes from TheGOAT personally. See <a href="#press">the press office</a>.</p></div></li>
+        <li><time datetime="2026-11-01">Nov 1</time><div><p>braedo. receives a 365-day Fortnite ban notice. Statement: “I haven’t even launched the game in a long ass time.” Followed by: “I’m going to appeal if it’s my account.”</p></div></li>
+        <li><time datetime="2026-11-02">Nov 2</time><div><p>Crypto: “I have fell for the bait. And now my checking acc is down $755.” The bait was a laptop.</p></div></li>
+        <li><time datetime="2026-11-07">Nov 7</time><div><p>Daily Wordle becomes mandatory for everyone. See <a href="#laws">Rule 1a</a>.</p></div></li>
+        <li><time datetime="2026-11-18">Nov 18</time><div><p><a href="#tape">The 11/18 tape.</a></p></div></li>
+        <li><time datetime="2026-11-22">Nov 22</time><div><p>5,000 videos. <a href="#milestone">The full announcement.</a></p></div></li>
+        <li><time datetime="2026-11-30">Nov 30</time><div><p>pizzer, to @everyone: “i got a job, praise me and give me attention.” Crypto: “what do you do for work.” pizzer: “chef.” That afternoon, Crypto: “I miss the old goon nation.”</p></div></li>
+        <li><time datetime="2026-12-06">Dec 6</time><div><p>“Would anyone buy a goon nation jersey.” Four yes, two no, one thinking.</p></div></li>
+        <li><time datetime="2026-12-07">Dec 7</time><div><p>The whole server is archived to build this website. You are here.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FAREWELL -->
+  <section class="farewell" id="farewell" aria-labelledby="farewell-h">
+    <img class="stk stk-r" src="/assets/img/emoji/sad_sponge.png" alt="" width="96" height="96" loading="lazy" style="--rot:6deg" data-speed="0.18">
+    <div class="farewell-copy">
+      <h2 id="farewell-h">The farewell letter</h2>
+      <p class="lede">Posted three times, word for word, by two different people. Number of people who left: zero.</p>
+      <ol class="editions">
+        <li><img class="av" src="/assets/img/members/pizza_mann1.webp" alt="" width="40" height="40" loading="lazy"><div><b>Jun 16, 2025, 6:21&nbsp;PM</b><p>Posted by pizzar. Zero reactions.</p></div></li>
+        <li><img class="av" src="/assets/img/members/pizza_mann1.webp" alt="" width="40" height="40" loading="lazy"><div><b>Jan 23, 2026, 7:46&nbsp;PM</b><p>Posted by pizzar. Zero reactions. Crypto: “Bro sent the same thing months ago.”</p></div></li>
+        <li><img class="av" src="/assets/img/members/crypto.webp" alt="" width="40" height="40" loading="lazy"><div><b>Apr 25, 2026, 11:55&nbsp;AM</b><p>Posted by Crypto, who passes the server to his trusted friend Crypto. Nine reactions.</p></div></li>
+      </ol>
+      <p class="note">pizzar’s message count as of today: 1,074. There was also a separate “my goodbye message 💔” in October 2025, which doesn’t count.</p>
+    </div>
+    <figure class="letter">
+      <p class="stamp" aria-hidden="true">Posted 3×</p>
+      <blockquote>
+        <p>Hello everyone,</p>
+        <p>After much reflection, I’ve decided that it’s time for me to step away from Discord. […] This will be my final message here.</p>
+        <p>[…] It’s time for me to focus on the next chapter of my life and pursue things in the real world 🌍. As I leave, I want to assure you that this community will be in good hands. I’m passing the server to my trusted friend Crypto. […]</p>
+        <p>Please continue to support each other, be kind, and keep making incredible memories.</p>
+        <p>Wishing you all the very best,<br>Goodbye. 💫</p>
+      </blockquote>
+      <figcaption>Excerpt. The full letter is 233 words.</figcaption>
+    </figure>
+  </section>
+
+  <!-- GEN VC -->
+  <section class="vc" id="vc" aria-labelledby="vc-h">
+    <img class="stk stk-l" src="/assets/img/emoji/b_ssshhhhhhh.png" alt="" width="96" height="96" loading="lazy" style="--rot:-9deg" data-speed="0.1">
+    <header class="head">
+      <h2 id="vc-h">8,457 hours in Gen&nbsp;VC</h2>
+      <p>That’s person-hours since the voice log started on March 14, 2026, counted from 5,348 joins. It works out to about 1.3 people in the call at every moment for 268 days straight.</p>
+    </header>
+    <div class="vc-grid">
+      <div class="panel">
+        <h3>Hours logged, top 10</h3>
+        <ol class="vc-list">
+          <li><img class="av" src="/assets/img/members/crypto.webp" alt="" width="36" height="36" loading="lazy"><span class="vn">Crypto</span><span class="vb"><i style="--w:100%"></i></span><span class="vh">2,120</span></li>
+          <li><img class="av" src="/assets/img/members/wofie.webp" alt="" width="36" height="36" loading="lazy"><span class="vn">Wofie</span><span class="vb"><i style="--w:70%"></i></span><span class="vh">1,485</span></li>
+          <li><img class="av" src="/assets/img/members/braedo.webp" alt="" width="36" height="36" loading="lazy"><span class="vn">braedo.</span><span class="vb"><i style="--w:62.5%"></i></span><span class="vh">1,325</span></li>
+          <li><img class="av" src="/assets/img/members/swagasaurus318.webp" alt="" width="36" height="36" loading="lazy"><span class="vn">swagasaurus318</span><span class="vb"><i style="--w:48.1%"></i></span><span class="vh">1,019</span></li>
+          <li><img class="av" src="/assets/img/members/ceerson.webp" alt="" width="36" height="36" loading="lazy"><span class="vn">carson</span><span class="vb"><i style="--w:16.5%"></i></span><span class="vh">349</span></li>
+          <li><img class="av" src="/assets/img/members/zevsbetter.webp" alt="" width="36" height="36" loading="lazy"><span class="vn">Zev!</span><span class="vb"><i style="--w:12.9%"></i></span><span class="vh">273</span></li>
+          <li><img class="av" src="/assets/img/members/zort3xx.webp" alt="" width="36" height="36" loading="lazy"><span class="vn">chris</span><span class="vb"><i style="--w:12.6%"></i></span><span class="vh">267</span></li>
+          <li><img class="av" src="/assets/img/members/pizzarmann.webp" alt="" width="36" height="36" loading="lazy"><span class="vn">pizzer</span><span class="vb"><i style="--w:12.4%"></i></span><span class="vh">263</span></li>
+          <li><img class="av" src="/assets/img/members/kenichi36x8.webp" alt="" width="36" height="36" loading="lazy"><span class="vn">Kenichi36x8</span><span class="vb"><i style="--w:11.4%"></i></span><span class="vh">242</span></li>
+          <li><img class="av" src="/assets/img/members/mangnade.webp" alt="" width="36" height="36" loading="lazy"><span class="vn">mangnade</span><span class="vb"><i style="--w:11.2%"></i></span><span class="vh">237</span></li>
+        </ol>
+        <p class="note">Crypto’s 2,120 hours is 88 full days. Wofie has 339 messages and 1,485 hours, so Wofie mostly communicates by being there.</p>
+      </div>
+      <dl class="facts">
+        <div class="fact fact-wide"><dt>Longest single session</dt><dd><b>19h 36m</b>Crypto, from 11:14&nbsp;AM on June 23, 2026, until the next morning.</dd></div>
+        <div class="fact"><dt>Most in the call at once</dt><dd><b>11</b>July 28, 2026, 11:24&nbsp;PM, the night the Kalshi Crew was signed.</dd></div>
+        <div class="fact"><dt>Times dragged to another channel</dt><dd><b>199</b>Since Oct 24, when the audit log starts. Crypto 109, braedo. 63, swag 27. Plus 13 forced disconnects.</dd></div>
+        <div class="fact fact-wide"><dt>Joins to the channel called THE GREIF</dt><dd><b>36</b>On May 11: “Braedo is no longer griefed.”</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- JUNE 11 -->
+  <section class="extra" id="jun-11" aria-labelledby="extra-h">
+    <div class="paper">
+      <p class="masthead"><span>The Goon Nation Daily</span><span>Thursday, June 11, 2026</span><span>Extra</span></p>
+      <h2 id="extra-h">472 messages</h2>
+      <p class="deck">World Cup opens with Mexico in the first match. Goon Nation has its busiest day ever, mostly arguing about money.</p>
+      <div class="paper-cols">
+        <div class="paper-story">
+          <p><b>2:08&nbsp;AM.</b> The day starts quietly. Kenichi36x8: “Green.”</p>
+          <p><b>2:31&nbsp;PM.</b> Kenichi36x8: “You betting on Mexico?”</p>
+          <p><b>2:52&nbsp;PM.</b> pizzer proposes a transfer: “for example ill send u 20usd.” Crypto: “Does that include bank transfer fees.” Kenichi36x8: “You might have to send like $21.”</p>
+          <p><b>3:41&nbsp;PM.</b> Kenichi36x8: “MEXICO.”</p>
+          <p><b>3:48&nbsp;PM.</b> Kenichi36x8: “BROOO.”</p>
+          <p><b>7:05&nbsp;PM.</b> Ace Tetson: “whos watching 20 minutes of this unironically.”</p>
+          <p><b>9:28&nbsp;PM.</b> chris, unrelated: “Buying my own WiFi was NOT worth it 😭.”</p>
+        </div>
+        <aside class="paper-box">
+          <h3>Who talked</h3>
+          <p>In #general-chat, 463 of the 472.</p>
+          <table>
+            <tbody>
+              <tr><th scope="row">Kenichi36x8</th><td>121</td></tr>
+              <tr><th scope="row">pizzer</th><td>111</td></tr>
+              <tr><th scope="row">Crypto</th><td>100</td></tr>
+              <tr><th scope="row">Ace Tetson</th><td>71</td></tr>
+              <tr><th scope="row">braedo.</th><td>30</td></tr>
+              <tr><th scope="row">chris</th><td>22</td></tr>
+              <tr><th scope="row">Four others</th><td>8</td></tr>
+            </tbody>
+          </table>
+          <p>Runner-up: May 30, 2025, with 310.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- AWARDS -->
+  <section class="awards" id="awards" aria-labelledby="awards-h">
+    <img class="stk stk-r" src="/assets/img/emoji/agreed.png" alt="" width="96" height="96" loading="lazy" style="--rot:8deg" data-speed="0.18">
+    <header class="head">
+      <h2 id="awards-h">The Goon Nation Awards</h2>
+      <p>No voting. No campaigning. Every award is decided by the full message archive, counted December 7, 2026.</p>
+    </header>
+    <div class="award-grid">
+      <article class="award award-main">
+        <img src="/assets/img/members/crypto.webp" alt="" width="192" height="192" loading="lazy">
+        <div>
+          <p class="award-name">Voice of the Nation</p>
+          <h3>Crypto</h3>
+          <p class="award-stat"><b>11,696</b> messages</p>
+          <p>That’s 40% of everything ever said in this server, by one person. Also 385 @everyone pings, a 142-day posting streak and 2,120 hours in voice.</p>
+        </div>
+      </article>
+      <article class="award">
+        <img src="/assets/img/members/zort3xx.webp" alt="" width="192" height="192" loading="lazy">
+        <p class="award-name">The Night Shift</p>
+        <h3>chris</h3>
+        <p class="award-stat"><b>366</b> messages between 1 and 5&nbsp;AM</p>
+        <p>Eastern time. Second-most messages overall too, at 4,243.</p>
+      </article>
+      <article class="award">
+        <img src="/assets/img/members/kenichi36x8.webp" alt="" width="192" height="192" loading="lazy">
+        <p class="award-name">Caps Lock Champion</p>
+        <h3>Kenichi36x8</h3>
+        <p class="award-stat"><b>202</b> messages in all caps</p>
+        <p>Plus 101 messages containing “lmao” and 121 messages on the busiest day ever.</p>
+      </article>
+      <article class="award">
+        <img src="/assets/img/members/braedo.webp" alt="" width="192" height="192" loading="lazy">
+        <p class="award-name">Crowd Favorite</p>
+        <h3>braedo.</h3>
+        <p class="award-stat"><b>16</b> different reactions on one message</p>
+        <p>The second most-reacted message in server history. <a href="#quotes">Read it.</a></p>
+      </article>
+      <article class="award">
+        <img src="/assets/img/members/wofie.webp" alt="" width="192" height="192" loading="lazy">
+        <p class="award-name">Gif Merchant</p>
+        <h3>Wofie</h3>
+        <p class="award-stat"><b>10.6%</b> of messages are gifs</p>
+        <p>The highest rate of anyone with 300 or more messages. Also second in voice hours.</p>
+      </article>
+      <article class="award">
+        <img src="/assets/img/members/broadfeather.webp" alt="" width="192" height="192" loading="lazy">
+        <p class="award-name">Laugh Track</p>
+        <h3>broadfeather</h3>
+        <p class="award-stat">About <b>1 in 22</b> messages is “lmao”</p>
+        <p>82 of 1,802. A steady, reliable audience. Also the first International Gooner.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- PRESS OFFICE -->
+  <section class="press" id="press" aria-labelledby="press-h">
+    <img class="stk stk-l" src="/assets/img/emoji/angryman.png" alt="" width="96" height="96" loading="lazy" style="--rot:-6deg" data-speed="0.1">
+    <header class="head">
+      <h2 id="press-h">The press office</h2>
+      <p>Goon Nation communicates through official statements. Two more that went out to @everyone, reproduced as issued, minus some emoji and one line that legal would not approve.</p>
+    </header>
+    <div class="memos">
+      <article class="memo">
+        <p class="memo-from"><img class="av" src="/assets/img/members/kardel.webp" alt="" width="32" height="32" loading="lazy"><span>Goon Nation Administration</span><time datetime="2026-10-21">Oct 21, 2026</time></p>
+        <h3>Goon Nation does not fold</h3>
+        <p>Greetings, Goon Nation Citizens. 🫡</p>
+        <p>It is with profound sadness, immeasurable disappointment, and an unwavering commitment to organizational transparency that I announce a devastating development affecting our nation’s leadership.</p>
+        <p>Effective immediately, my main Discord account has been temporarily suspended for <b>ONE (1) FULL DAY</b> due to alleged acts of harassment and bullying.</p>
+        <p>The incident in question involved a Rise of Kingdoms scammer and a series of GIFs that our legal department has described as “deeply concerning” and “absolutely diabolical.” 💀</p>
+        <p>While we respect Discord’s decision, we would like to remind the public that Goon Nation does not officially endorse the sending of questionable animated images to individuals involved in mobile strategy gaming disputes.</p>
+        <p>This is a difficult time for our nation. Our leader has been silenced. Our communication infrastructure has been compromised. Our enemies are celebrating.</p>
+        <p class="shout">Goon Nation does not fold. Goon Nation does not break. Goon Nation simply waits 24 hours.</p>
+        <p>I shall return to this platform a changed man. A reformed leader. A symbol of resilience in the face of adversity.</p>
+        <p class="sign">Goon Nation Administration<br>Department of Digital Diplomacy &amp; GIF-Related Affairs<br>Issued by TheGOAT</p>
+      </article>
+      <article class="memo">
+        <p class="memo-from"><img class="av" src="/assets/img/members/crypto.webp" alt="" width="32" height="32" loading="lazy"><span>Goon Nation Announcement</span><time datetime="2026-11-07">Nov 7, 2026</time></p>
+        <h3>Lock in</h3>
+        <p>Effective immediately, EVERYONE is expected to complete the daily Wordle. No cheating, no outside assistance, no excuses. We want to see some intellectual integrity in this community.</p>
+        <p><span class="redact">One line redacted by legal.</span></p>
+        <p>Currently, the only people upholding this sacred tradition are me and internetic. That’s honestly embarrassing for the rest of you.</p>
+        <p>Get your daily Wordle done. We expect participation from EVERYONE going forward.</p>
+        <p class="shout">Lock in. 🫡</p>
+        <p class="sign">Issued by Crypto</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- QUOTES -->
+  <section class="quotes" id="quotes" aria-labelledby="quotes-h">
+    <img class="stk stk-r" src="/assets/img/emoji/joe_shocked_2.png" alt="" width="96" height="96" loading="lazy" style="--rot:9deg" data-speed="0.18">
+    <header class="head">
+      <h2 id="quotes-h">Hall of fame</h2>
+      <p>The most-reacted messages that can be repeated in public, then the rest of the record.</p>
+    </header>
+    <figure class="q-hero">
+      <blockquote>I HATE AND I MEAN HATE BOSS BANDIT</blockquote>
+      <figcaption><img class="av" src="/assets/img/members/braedo.webp" alt="" width="40" height="40" loading="lazy"><span><b>braedo.</b> Jun 3, 2025, #general-chat. 16 reactions, every one a different emoji. No further context was provided.</span></figcaption>
+    </figure>
+    <ul class="q-grid">
+      <li class="q q-long">
+        <blockquote>It has come to my Attention that some of you Guys keep Going offline, even tough it is NOT permitted to go Offline here in the Goon Nation… I’ve mainly noticed that People keep going Offline to go to “Sleep” or to “Work” or have a “Social LIfe”. Which is Strictly against the Goon Nation Rules…</blockquote>
+        <p class="q-by"><img class="av" src="/assets/img/members/pizzarmann.webp" alt="" width="32" height="32" loading="lazy"><span><b>pizzer</b> Oct 15, 2026, 1:39&nbsp;AM, #announcements</span></p>
+        <p class="q-note"><span class="react"><span aria-hidden="true">🔥</span> 5<span class="sr-only"> fire reactions</span></span> Posted at 1:39 in the morning, which tracks. Six weeks later, pizzer got a job.</p>
+      </li>
+      <li class="q">
+        <blockquote>Is anyone interested in moving Goon Nation to a different communication app similar to discord?</blockquote>
+        <p class="q-by"><img class="av" src="/assets/img/members/crypto.webp" alt="" width="32" height="32" loading="lazy"><span><b>Crypto</b> Feb 10, 2026, #announcements</span></p>
+        <p class="q-note"><span class="react"><span aria-hidden="true">👍</span> 3<span class="sr-only"> yes</span></span><span class="react"><span aria-hidden="true">👎</span> 4<span class="sr-only"> no</span></span> Motion fails. Still on Discord.</p>
+      </li>
+      <li class="q">
+        <blockquote>Would anyone buy a goon nation jersey</blockquote>
+        <p class="q-by"><img class="av" src="/assets/img/members/crypto.webp" alt="" width="32" height="32" loading="lazy"><span><b>Crypto</b> Dec 6, 2026, #announcements</span></p>
+        <p class="q-note"><span class="react"><span aria-hidden="true">👍</span> 4<span class="sr-only"> yes</span></span><span class="react"><span aria-hidden="true">👎</span> 2<span class="sr-only"> no</span></span><span class="react"><span aria-hidden="true">🤔</span> 1<span class="sr-only"> thinking</span></span> Demand confirmed.</p>
+      </li>
+      <li class="q">
+        <blockquote>We have to record a goon song</blockquote>
+        <p class="q-by"><img class="av" src="/assets/img/members/crypto.webp" alt="" width="32" height="32" loading="lazy"><span><b>Crypto</b> Jun 16, 2026, #announcements</span></p>
+        <p class="q-note"><span class="react"><span aria-hidden="true">❤️</span> 3<span class="sr-only"> hearts</span></span><span class="react"><span aria-hidden="true">🔥</span> 1<span class="sr-only"> fire</span></span><span class="react"><span aria-hidden="true">✅</span> 1<span class="sr-only"> check</span></span><span class="react"><span aria-hidden="true">🚀</span> 1<span class="sr-only"> rocket</span></span> Song not yet recorded.</p>
+      </li>
+      <li class="q">
+        <blockquote>Thoughts on a clanker role?</blockquote>
+        <p class="q-by"><img class="av" src="/assets/img/members/crypto.webp" alt="" width="32" height="32" loading="lazy"><span><b>Crypto</b> Sep 30, 2025, #announcements</span></p>
+        <p class="q-note"><span class="react"><span aria-hidden="true">👍</span> 5<span class="sr-only"> yes</span></span><span class="react"><span aria-hidden="true">👎</span> 1<span class="sr-only"> no</span></span> Overwhelming mandate.</p>
+      </li>
+    </ul>
+
+    <h3 class="sub-h">Also on the record</h3>
+    <ul class="record">
+      <li><blockquote>I have fell for the bait. And now my checking acc is down $755</blockquote><p>Crypto, Nov 2, 2026</p></li>
+      <li><blockquote>itll die iwthin 3 days</blockquote><p>pizzar, on the ARK server, Jan 25, 2026</p></li>
+      <li><blockquote>BUT IM NOT STACKING WITH SHITTERS</blockquote><p>Crypto, replying to “val 5 stack is tonight,” Jun 16, 2026</p></li>
+      <li><blockquote>I didn’t win, they reset my invites lmao</blockquote><p>Crypto, after making everyone join the giveaway servers, Aug 10, 2026</p></li>
+      <li><blockquote>I miss the old goon nation</blockquote><p>Crypto, after learning two members have jobs, Nov 30, 2026</p></li>
+      <li><blockquote>Why does this shit happen when I’m not home</blockquote><p>Crypto, on the release of Fifty Deep, Feb 28, 2026</p></li>
+      <li><blockquote>Pizza I eat half a gallon in 2 days</blockquote><p>Crypto, on ice cream, Mar 4, 2026</p></li>
+      <li><blockquote>Doing gods work out here</blockquote><p>Kenichi36x8, on the 5,000 videos, Nov 22, 2026</p></li>
+      <li><blockquote>I was first make me mod</blockquote><p>ev, one minute after the server opened. ev is an admin now.</p></li>
+    </ul>
+  </section>
+
+  <!-- LAWS -->
+  <section class="laws" id="laws" aria-labelledby="laws-h">
+    <img class="stk stk-l" src="/assets/img/emoji/stare.png" alt="" width="96" height="96" loading="lazy" style="--rot:-8deg" data-speed="0.1">
+    <div class="laws-panel">
+      <img class="sec-bg sec-bg-laws" src="/assets/img/stickers/brick-wall.webp" alt="" aria-hidden="true" loading="lazy">
+      <header class="laws-head">
+        <h2 id="laws-h">No rules. Except these.</h2>
+        <p>The server description says “No rules.” The announcements channel disagrees. Every law below was announced with an @everyone ping.</p>
+      </header>
+      <ol class="law-list">
+        <li><span class="law-no" aria-hidden="true">0</span><div><h3>Do not purchase a Logitech G&nbsp;Pro Superlight.</h3><p>“It is by far the worst mouse in existence, you’re getting scammed.” Passed before the first rule existed. Still counts.</p><p class="law-meta"><span>Enacted Jul 31, 2025</span><span>Penalty: public shaming</span></p></div></li>
+        <li><span class="law-no" aria-hidden="true">1</span><div><h3>Don’t cheat in the Wordle.</h3><p>Officially the first rule of Goon Nation, adopted “after discussing it with everyone.” Some of the guess-in-one activity was getting out of hand.</p><p class="law-meta"><span>Enacted Apr 13, 2026</span><span>Penalty: loss of all text channel perms</span></p></div></li>
+        <li><span class="law-no" aria-hidden="true">1a</span><div><h3>Do the Wordle. Every day. Everyone.</h3><p>Not cheating was no longer enough. “We want to see some intellectual integrity in this community.” At the time of passing, two people were compliant.</p><p class="law-meta"><span>Enacted Nov 7, 2026</span><span>Penalty: being “honestly embarrassing”</span></p></div></li>
+        <li><span class="law-no" aria-hidden="true">2</span><div><h3>No Wordle hints.</h3><p>Added two days after Rule 1 to close the obvious loophole.</p><p class="law-meta"><span>Enacted Apr 15, 2026</span><span>Penalty: limbs removed</span></p></div></li>
+        <li><span class="law-no" aria-hidden="true">3</span><div><h3>If it belongs in the hole, it goes in the hole.</h3><p>Don’t post it in general unless you’re going to delete it. The only exception is an active gif battle.</p><p class="law-meta"><span>Enacted Jun 6, 2026</span><span>Penalty: unspecified</span></p></div></li>
+        <li><span class="law-no" aria-hidden="true">∅</span><div><h3>Do not go offline.</h3><p>Not technically a numbered rule. Sleep, work and a social life are all named as violations.</p><p class="law-meta"><span>Decreed Oct 15, 2026, 1:39&nbsp;AM</span><span>Penalty: not stated</span></p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- LEXICON -->
+  <section class="lexicon" id="lexicon" aria-labelledby="lexicon-h">
+    <img class="stk stk-r" src="/assets/img/emoji/nerdge.png" alt="" width="96" height="96" loading="lazy" style="--rot:6deg" data-speed="0.18">
+    <header class="head">
+      <h2 id="lexicon-h">The Goon Nation dictionary</h2>
+      <p>The words this server runs on, with how many messages use them, who said each one first and who says it most.</p>
+    </header>
+    <dl class="dict">
+      <div class="entry entry-lead"><dt>goon <i>n., v., adj., way of life</i></dt><dd>The name of the nation and most of what happens in it. In 255 messages.</dd><dd class="meta">First: ev, Mar 20, 2025, three minutes after the server opened: “why don’t we just make a different thing from goon nation.” Most: Crypto, 141.</dd></div>
+      <div class="entry"><dt>tuff <i>adj.</i></dt><dd>Impressive. Hard. In 103 messages.</dd><dd class="meta">First: Crypto, May 7, 2025: “he sounds tuff.” Most: Crypto, 50.</dd></div>
+      <div class="entry"><dt>lowkey <i>adv.</i></dt><dd>Somewhat, honestly, or nothing at all. In 78 messages.</dd><dd class="meta">First: braedo., Mar 29, 2025, by itself as a full message. Most: Kenichi36x8, 47.</dd></div>
+      <div class="entry"><dt>mog <i>v.</i></dt><dd>To outclass someone, usually on looks. In 57 messages.</dd><dd class="meta">First: Crypto, May 30, 2025: “aznd mog you.” Most: chris, 30.</dd></div>
+      <div class="entry"><dt>wordle <i>n.</i></dt><dd>A daily word game, the subject of three laws. In 47 messages.</dd><dd class="meta">First: Crypto, Jun 4, 2025, posting an X/6. Most: chris, 16.</dd></div>
+      <div class="entry"><dt>727 <i>n.</i></dt><dd>An osu! number. When you see it. In 41 messages.</dd><dd class="meta">First: Crypto, Apr 15, 2025, at 7:27&nbsp;PM. Most: Crypto, 30.</dd></div>
+      <div class="entry"><dt>clanker <i>n.</i></dt><dd>A robot or AI. Not a compliment. In 33 messages, half of them in August 2025.</dd><dd class="meta">First: braedo., Jul 11, 2025: “I hate clankers.” Most: Crypto, 15. This website was built by one.</dd></div>
+      <div class="entry"><dt>kalshi <i>n.</i></dt><dd>A prediction market. Later, the primary focus of the nation. In 30 messages.</dd><dd class="meta">First: Kenichi36x8, Jan 19, 2026, with a referral link. Most: Kenichi36x8, 13.</dd></div>
+      <div class="entry"><dt>aura <i>n.</i></dt><dd>Social standing. Gained rarely, lost constantly. In 22 messages.</dd><dd class="meta">First: chris, Jun 8, 2025, the word alone. Most: Crypto, 15.</dd></div>
+      <div class="entry"><dt>chud <i>n.</i></dt><dd>A sad, unwashed man. Printed on chris’s Kalshi poster. In 16 messages.</dd><dd class="meta">First: chris, Dec 11, 2025. Most: chris, 5.</dd></div>
+      <div class="entry"><dt>corn, cornball <i>n.</i></dt><dd>Someone trying way too hard. In 11 messages.</dd><dd class="meta">First: chris, Jul 5, 2025, at 2:43&nbsp;AM. Most: Crypto, 7.</dd></div>
+      <div class="entry"><dt>skid <i>v.</i></dt><dd>To copy someone else’s code and call it yours. In 3 messages.</dd><dd class="meta">First: Crypto, Oct 7, 2025: “Probably majority of the client will be skidded (80-90%).”</dd></div>
+    </dl>
+  </section>
+
+  <!-- $GOON -->
+  <section class="goon" id="goon" aria-labelledby="goon-h">
+    <img class="stk stk-l" src="/assets/img/emoji/132176bet.png" alt="" width="96" height="96" loading="lazy" style="--rot:-10deg" data-speed="0.1">
+    <header class="head">
+      <h2 id="goon-h">$GOON tokenomics</h2>
+      <p>There is no coin. Do not ask about the coin. This is the supply of messages and who minted them.</p>
+    </header>
+    <div class="panel goon-top">
+      <figure class="donut-wrap">
+        <div class="donut" id="donut" role="img" aria-label="Share of all 29,208 member messages: Crypto 40.0%, chris 14.5%, Kenichi36x8 11.4%, braedo. 6.5%, broadfeather 6.2%, pizzer 5.2%, Ace Tetson 3.8%, pizzar 3.7%, everyone else 8.6%."></div>
+        <figcaption><b>29,208</b><span>total supply</span></figcaption>
+      </figure>
+      <div>
+        <h3>Top holders</h3>
+        <p class="panel-sub">Member messages, March 2025 to December 2026.</p>
+        <ol class="holders" id="holders"></ol>
+      </div>
+    </div>
+
+    <figure class="panel chart">
+      <figcaption>
+        <h3>$GOON price chart</h3>
+        <p class="panel-sub">Messages per month. All-time high: May 2025. The summer 2026 Premier era came close.</p>
+      </figcaption>
+      <div class="chart-plot" id="chart" role="img" aria-label="Bar chart of member messages per month from March 2025 to December 2026. Peak of 2,650 in May 2025, second peak of 2,377 in June 2026, 155 so far in December 2026."></div>
+    </figure>
+
+    <div class="market">
+      <div class="panel">
+        <h3>Trading volume by game</h3>
+        <p class="panel-sub">Messages that mention each game by name.</p>
+        <ol class="game-list" id="games"></ol>
+      </div>
+      <div class="panel">
+        <h3>Most-traded reactions</h3>
+        <p class="panel-sub">Total times each reaction was added, all channels.</p>
+        <ol class="react-list">
+          <li><span class="re" aria-hidden="true">🔥</span><b>194</b><span class="sr-only">fire</span></li>
+          <li><span class="re" aria-hidden="true">✅</span><b>104</b><span class="sr-only">check mark</span></li>
+          <li><span class="re" aria-hidden="true">😂</span><b>98</b><span class="sr-only">tears of joy</span></li>
+          <li><span class="re" aria-hidden="true">❤️</span><b>86</b><span class="sr-only">heart</span></li>
+          <li><span class="re" aria-hidden="true">😭</span><b>75</b><span class="sr-only">loudly crying</span></li>
+          <li><span class="re" aria-hidden="true">💀</span><b>70</b><span class="sr-only">skull</span></li>
+          <li><span class="re" aria-hidden="true">👍</span><b>49</b><span class="sr-only">thumbs up</span></li>
+          <li><span class="re" aria-hidden="true">🤣</span><b>45</b><span class="sr-only">rolling on the floor laughing</span></li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h3>Exchange listings</h3>
+        <p class="panel-sub">Where $GOON trades. #general-chat handles 92.3% of all volume.</p>
+        <ol class="ex-list">
+          <li><span>#general-chat</span><b>26,953</b></li>
+          <li><span>#bot-commands-yes</span><b>512</b></li>
+          <li><span>#announcements</span><b>498</b></li>
+          <li><span>#the-hole</span><b>443</b></li>
+          <li><span>#xenith</span><b>237</b></li>
+          <li><span>#welcome</span><b>171</b></li>
+          <li><span>#losers</span><b>129</b></li>
+          <li><span>#sacred-videos</span><b>62</b></li>
+          <li><span>#zev-is-swags-daddy</span><b>19</b></li>
+          <li><span>#goon-client</span><b>18</b></li>
+          <li><span>#kalshi-crew</span><b>15</b></li>
+          <li><span>#goon-nation-premier-team</span><b>8</b></li>
+          <li><span>#recovery</span><b>7</b></li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h3>Trading days</h3>
+        <p class="panel-sub">Messages by day of the week. Saturday is busiest. Monday, nobody wants to talk.</p>
+        <ol class="day-list">
+          <li><span class="db"><i style="--h:76.5%"></i></span><b>3,781</b><span>Sun</span></li>
+          <li><span class="db"><i style="--h:69.6%"></i></span><b>3,442</b><span>Mon</span></li>
+          <li><span class="db"><i style="--h:84%"></i></span><b>4,155</b><span>Tue</span></li>
+          <li><span class="db"><i style="--h:87.7%"></i></span><b>4,338</b><span>Wed</span></li>
+          <li><span class="db"><i style="--h:94.1%"></i></span><b>4,651</b><span>Thu</span></li>
+          <li><span class="db"><i style="--h:78.8%"></i></span><b>3,897</b><span>Fri</span></li>
+          <li class="hi"><span class="db"><i style="--h:100%"></i></span><b>4,944</b><span>Sat</span></li>
+        </ol>
+      </div>
+    </div>
+    <p class="note">Not financial advice. Not any kind of advice. Ask Crypto’s checking account.</p>
+  </section>
+
+  <!-- ROADMAP -->
+  <section class="roadmap" id="roadmap" aria-labelledby="roadmap-h">
+    <img class="stk stk-r" src="/assets/img/emoji/shrug.png" alt="" width="96" height="96" loading="lazy" style="--rot:7deg" data-speed="0.18">
+    <header class="head">
+      <h2 id="roadmap-h">Roadmap</h2>
+      <p>Every serious project has one. Ours is mostly in the past tense.</p>
+    </header>
+    <div class="phases">
+      <div class="phase panel">
+        <h3>2025</h3>
+        <ul>
+          <li><b class="st st-done">Shipped</b><span><time datetime="2025-03-20">Mar 20</time> Goon Nation V4 opens. Nobody talks about one through three.</span></li>
+          <li><b class="st st-done">Shipped</b><span><time datetime="2025-07-27">Jul 27</time> 727 day. When you see it.</span></li>
+          <li><b class="st st-done">Shipped</b><span><time datetime="2025-09-13">Sep 13</time> Christmas party invitation, 98 days early.</span></li>
+          <li><b class="st st-done">Shipped</b><span><time datetime="2025-10-07">Oct 7</time> The Goon tag. Discord filters the word “goon,” so it reads GN. Fixed Oct 18.</span></li>
+          <li><b class="st st-done">Shipped</b><span><time datetime="2025-11-15">Nov 15</time> First successful camera-on event. Six or seven people.</span></li>
+          <li><b class="st st-done">Shipped</b><span><time datetime="2025-12-07">Dec 7</time> The great low taper fade revival.</span></li>
+        </ul>
+      </div>
+      <div class="phase panel">
+        <h3>2026</h3>
+        <ul>
+          <li><b class="st st-fail">Failed</b><span><time datetime="2026-01-16">Jan 16</time> The 1,000-hour call. Ended Feb 10, short of the goal. Again.</span></li>
+          <li><b class="st st-fail">Failed</b><span><time datetime="2026-02-10">Feb 10</time> Leaving Discord. 3 to 4.</span></li>
+          <li><b class="st st-done">Shipped</b><span><time datetime="2026-02-21">Feb 21</time> GoonAI goes live, set up so it never loses its memory.</span></li>
+          <li><b class="st st-done">Shipped</b><span><time datetime="2026-02-28">Feb 28</time> Fifty Deep, on SoundCloud.</span></li>
+          <li><b class="st st-done">Shipped</b><span><time datetime="2026-04-13">Apr 13</time> Rule 1. See <a href="#laws">the laws</a>.</span></li>
+          <li><b class="st st-done">Shipped</b><span><time datetime="2026-06-28">Jun 28</time> Goon Nation VALORANT Premier. <a href="#signings">Eight signing posters.</a></span></li>
+          <li><b class="st st-done">Pivoted</b><span><time datetime="2026-07-29">Jul 29</time> “After careful consideration,” focus moves from Premier to Kalshi.</span></li>
+          <li><b class="st st-fail">Failed</b><span><time datetime="2026-08-10">Aug 10</time> The Rise of Kingdoms giveaway. Invites reset.</span></li>
+          <li><b class="st st-done">Shipped</b><span><time datetime="2026-09-06">Sep 6</time> 308 hours of TikTok over one summer break.</span></li>
+          <li><b class="st st-done">Shipped</b><span><time datetime="2026-10-07">Oct 7</time> Goon Client for Minecraft. Then the decision to rebuild it from scratch.</span></li>
+          <li><b class="st st-done">Shipped</b><span><time datetime="2026-11-18">Nov 18</time> <a href="#tape">The 11/18 tape.</a></span></li>
+          <li><b class="st st-done">Shipped</b><span><time datetime="2026-11-22">Nov 22</time> 5,000 videos. <a href="#milestone">One man. One mission.</a></span></li>
+        </ul>
+      </div>
+      <div class="phase panel">
+        <h3>Next</h3>
+        <ul>
+          <li><b class="st st-next">Scheduled</b><span><time datetime="2026-12-20">Dec 20</time> Office Christmas Party, 4:30&nbsp;PM. Food assignments have been posted. “Do not be late.”</span></li>
+          <li><b class="st st-next">Scheduled</b><span><time datetime="2026-12-23">Dec 23</time> Christmas Party. “We ight do the rocket league tournament.”</span></li>
+          <li><b class="st st-next">Polling</b><span><time datetime="2026-12-06">Dec 6</time> Goon Nation jersey. 4 yes, 2 no, 1 thinking.</span></li>
+          <li><b class="st st-next">In progress</b><span>Goon Client launcher. <a href="https://github.com/SynthetixCrypto/goon-client">Source on GitHub</a>, first release not out yet.</span></li>
+          <li><b class="st st-wait">Pending</b><span>10,000 videos. “The road to 10,000 begins now.”</span></li>
+          <li><b class="st st-wait">Pending</b><span>The goon song. Requested Jun 16, 2026. Fifty Deep apparently doesn’t count.</span></li>
+          <li><b class="st st-wait">Pending</b><span>German Herobrine: the movie. Promised Mar 20, 2025.</span></li>
+          <li><b class="st st-wait">Threatened</b><span>Goon V5. “Be prepared.” Feb 27, 2026.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOIN -->
+  <section class="join" id="join" aria-labelledby="join-h">
+    <ul class="join-bg bleed" id="join-bg" aria-hidden="true" data-speed="-0.1"></ul>
+    <div class="join-top">
+      <h2 id="join-h">How to get&nbsp;in</h2>
+      <p class="join-lede">You don’t. It’s a gated community. Unless somebody already inside sends you the link, this is as close as you get. If they do, here is the drill.</p>
+    </div>
+    <div class="join-body">
+      <ol class="join-steps">
+        <li><span class="js-no" aria-hidden="true">1</span><div><h3>Get the link</h3><p>Somebody already inside has to send it. There is no application, no waitlist and no form.</p></div></li>
+        <li><span class="js-no" aria-hidden="true">2</span><div><h3>Read #rules</h3><p>pizzar posted five images in there at 11:40 AM on day one, before anyone else had joined. They are still the rules.</p></div></li>
+        <li><span class="js-no" aria-hidden="true">3</span><div><h3>Do the Wordle</h3><p>Every day. Law 1a. Not doing it is “honestly embarrassing for the rest of you.”</p></div></li>
+        <li><span class="js-no" aria-hidden="true">4</span><div><h3>Put the tag on</h3><p>“Goon tag has been updated. reapply it.” Oct 18, 2025. It still applies.</p></div></li>
+        <li><span class="js-no" aria-hidden="true">5</span><div><h3>Never leave</h3><p>pizzar posted the same farewell letter three times. You’ll be back. Ask pizzar.</p></div></li>
+      </ol>
+      <figure class="lebron">
+        <img src="/assets/img/stickers/lebron-discord.webp" alt="Sticker: LeBron James, captioned: At the end of the day, it’s just Discord." width="512" height="508" loading="lazy">
+        <img class="lebron-corn" src="/assets/img/stickers/cornball.webp" alt="" width="240" height="240" loading="lazy">
+        <figcaption>Server sticker “Discord”, added by Crypto, Aug 16, 2026.</figcaption>
+      </figure>
+    </div>
+    <blockquote class="join-quote" id="join-quote"><p>At the end of the day, it’s just Discord.</p><footer>LeBron James, via a Goon Nation sticker</footer></blockquote>
+    <a class="btn btn-primary join-back" href="#main">Back to the top</a>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p class="foot-row"><img src="/assets/img/mark.png" alt="" width="32" height="32"><span>Goon Nation V4 <span aria-hidden="true">·</span> goonnation.xyz</span></p>
+  <p class="fine">Not affiliated with Riot Games, Mojang, Microsoft, Supercell, Epic Games, Kalshi, TikTok, FIFA, or Logitech. Especially not Logitech. Signing posters are fan-made. Every number on this page was counted from the server archive on Dec 7, 2026. <a href="/assets/fonts/OFL.txt">Font license</a></p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <img src="/assets/img/emoji/caught.png" alt="" width="40" height="40">
+  <p id="toast-text"></p>
+  <button type="button" class="btn btn-light" id="toast-close">Dismiss</button>
+</div>
+
+<script src="/assets/js/site.js" defer></script>
 </body>
 </html>
