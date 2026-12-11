@@ -261,6 +261,7 @@ function wireEasterEggs() {
   if (!toast) return;
   const LINES = {
     wordle: "Rule 1 detected. Cheating in the Wordle costs you all text channel perms.",
+    "yes king": "Long live the King. 👑",
     superlight: "Rule 0 violation. Superlight owners will be shamed.",
   };
   let buf = "", timer = null;
@@ -274,11 +275,44 @@ function wireEasterEggs() {
     for (const [word, line] of Object.entries(LINES)) {
       if (buf.endsWith(word)) {
         text.textContent = line;
+        if (word === "yes king") emoteRain();
         toast.hidden = false;
         clearTimeout(timer);
         timer = setTimeout(hide, 6000);
         buf = "";
       }
+    }
+  });
+}
+
+/* Emote rain: type "yes king" anywhere, or press Pay respects */
+const RAIN = ["praying", "salute", "innocent", "wow", "sigma", "agreed", "money", "lethimcook", "gato_elegante", "frogeread", "joe_shocked_2", "132176bet", "lilith", "mrfrogirl"];
+function emoteRain() {
+  if (reduceMotion || document.querySelector(".rain")) return;
+  const box = h("div", { class: "rain", "aria-hidden": "true" });
+  for (let i = 0; i < 34; i++) {
+    const img = h("img", { src: `/assets/img/emoji/${RAIN[i % RAIN.length]}.png`, alt: "" });
+    img.style.left = `${Math.random() * 96}vw`;
+    img.style.setProperty("--delay", `${(Math.random() * 1.4).toFixed(2)}s`);
+    img.style.setProperty("--dur", `${(2.2 + Math.random() * 1.6).toFixed(2)}s`);
+    img.style.setProperty("--spin", `${Math.round(Math.random() * 540 - 270)}deg`);
+    box.append(img);
+  }
+  document.body.append(box);
+  setTimeout(() => box.remove(), 5600);
+}
+function wireRespects() {
+  const btn = document.getElementById("yk-respect");
+  const toast = document.getElementById("toast");
+  const text = document.getElementById("toast-text");
+  if (!btn) return;
+  btn.addEventListener("click", () => {
+    emoteRain();
+    if (toast && text) {
+      text.textContent = "Respects paid. Long live the King. Psst: type “yes king” anywhere on the page.";
+      toast.hidden = false;
+      clearTimeout(btn._t);
+      btn._t = setTimeout(() => { toast.hidden = true; }, 6000);
     }
   });
 }
@@ -446,6 +480,14 @@ if (games) drawGames(games);
 wireLightbox();
 wireEasterEggs();
 wireTape();
+wireRespects();
+
+/* Only one clip plays at a time. The muted tape autoplay is left alone. */
+document.addEventListener("play", (e) => {
+  const v = e.target;
+  if (!(v instanceof HTMLVideoElement) || v.muted) return;
+  for (const other of document.querySelectorAll("video")) if (other !== v && !other.paused && !other.muted) other.pause();
+}, true);
 
 /* Join finale background: every regular's avatar, faded into the page */
 function drawJoinBg() {
